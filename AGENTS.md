@@ -1,0 +1,93 @@
+# AGENTS.md — Contrato Técnico de Coingenya
+
+Contrato raíz para cualquier agente o desarrollador que trabaje en este repositorio. Lee y aplica los documentos normativos citados aquí antes de crear, editar o revisar código.
+
+## Documentación Normativa (Lectura Obligatoria)
+
+| Documento | Alcance | Regla Principal |
+|---|---|---|
+| [docs/commit.md](docs/commit.md) | Control de versiones | Commits atómicos por unidad de trabajo en formato Conventional Commits, sin atribución de IA. |
+| [docs/design.md](docs/design.md) | Sistema visual y motion | Paleta oficial Coingenya, tipografía `Space Grotesk` + `Inter`, geometría ortogonal `0px` y vocabulario de animación. |
+| [docs/atomicdesign.md](docs/atomicdesign.md) | Arquitectura de componentes | Jerarquía estricta en 4 capas (`atoms` → `molecules` → `organisms` → `templates`) y patrón DRY con props dinámicas. |
+
+---
+
+## Stack Tecnológico
+
+- **Framework:** Next.js 16 (App Router, `output: 'export'`, TypeScript estricto).
+- **Estilos:** Tailwind CSS v4 (`@theme` CSS-first en `src/app/globals.css`, sin `tailwind.config.js`).
+- **Animación:** Híbrido ligero con CSS/Tailwind + `motion` (`framer-motion` v12 / `motion/react`) aislada en Client Components puntuales (`PinnedMethodology`, `NumberTicker`, modales), respetando `prefers-reduced-motion`.
+- **CMS:** **Sveltia CMS** (`@sveltia/cms` instalado como dependencia npm en `package.json`, sin CDN externo; bundle copiado a `public/admin/vendor/` mediante `predev` y `prebuild`).
+- **Hosting y OAuth:** **Cloudflare Pages** con **Cloudflare Pages Functions** en `functions/api/auth.ts` y `functions/api/callback.ts` para OAuth con GitHub.
+- **Contacto Placeholder:** `@emailjs/browser` (`NEXT_PUBLIC_EMAILJS_*`) + enlace dinámico a WhatsApp. El cotizador paramétrico queda fuera de alcance para una fase posterior.
+- **Pipeline de Imágenes:** `ImageMagick` (`magick`) procesando fuentes hacia `images-optimizado/` (AVIF `q62` + variantes `480` / `960`), sincronizado a `public/images/catalog/` en `prebuild` y servido vía *custom loader* de `next/image` (`src/lib/image/loader.ts`).
+
+---
+
+## Estructura del Repositorio
+
+```text
+AGENTS.md                   Contrato raíz del proyecto
+docs/
+  commit.md                 Política de commits atómicos y Conventional Commits
+  design.md                 Tokens visuales, tipografía, geometría 0px y motion
+  atomicdesign.md           Reglas de capas Atomic Design y patrón DRY
+content/                    Fuente de verdad editable por Sveltia CMS (JSON)
+  pages/                    Singletons globales (site, home, about, technical, contact)
+  projects/                 Casos de estudio y galerías dinámicas
+  services/                 Especialidades y división Coingenya Serv
+  methodology/              Pasos del bloque Pinned Scrollytelling
+  alliances/                Clientes y alianzas estratégicas
+  testimonials/             Testimonios (con bandera de validación cliente)
+functions/
+  api/                      Cloudflare Pages Functions para OAuth GitHub (auth + callback)
+public/
+  admin/                    Panel Sveltia CMS (index.html, config.yml, vendor/ gitignored)
+  brand/                    Logotipos oficiales de Coingenya
+  images/
+    catalog/                Espejo AVIF generado por tools/sync-images.mjs (gitignored)
+    uploads/                Medios cargados desde Sveltia CMS (rastreados en Git)
+images/                     Fuentes crudas curadas (gitignored, solo entrada al pipeline)
+images-optimizado/          Salida AVIF q62 y variantes generadas por tools/
+tools/                      Scripts del pipeline de imágenes, sync CMS y validadores
+src/
+  app/                      Rutas App Router (6 rutas públicas + layout, sitemap, robots)
+  components/               Capas Atomic Design (atoms, molecules, organisms, templates)
+  lib/                      Lectores build-time (content/), loader de imágenes y EmailJS
+  types/                    Contratos TypeScript estrictos del dominio CMS
+```
+
+---
+
+## Mapa de Rutas Públicas (6 Rutas)
+
+1. `/` — Inicio (9 bloques del brief: Hero, Quiénes somos, Cifras clave, Servicios destacados, Proyectos destacados, Metodología *Pinned Scrollytelling*, Clientes/Alianzas, Testimonios, Contacto rápido / WhatsApp).
+2. `/nosotros` — La Firma, metodología PMI/LEAN/BIM, cifras, Clientes/Alianzas y proceso de trabajo.
+3. `/servicios` — Especialidades técnicas (MEP, Arquitectura & Biofilia, Construcción & BIM), división `COINGENYA SERV & Consultoría` y modal de alcances.
+4. `/proyectos` — Portafolio filtrable con galería dinámica y modal de expediente in-page (sin cambio de URL).
+5. `/enfoque-tecnico` — Preconstrucción financiera, BIM/Revit/Neodata, sustentabilidad y biofilia.
+6. `/contacto` — Formulario placeholder conectado a EmailJS, directorio de socios y WhatsApp directo.
+
+*(El panel administrativo vive fuera del router de Next.js en `public/admin/`, accesible en `/admin/` en producción y `/admin/index.html` en desarrollo local).*
+
+---
+
+## Invariantes de Arquitectura
+
+1. **Separación Content Seam:** Ningún componente bajo `src/components/**` puede importar `fs`, `src/lib/content/**` ni definir textos narrativos, métricas o rutas de imágenes hardcodeadas. Solo `src/app/**/page.tsx` y `src/app/layout.tsx` leen `src/lib/content/` y pasan datos por *props*.
+2. **Exportación Estática Estrica (`output: 'export'`):** Prohibido usar `src/app/api/**`, `headers()`, `cookies()` en runtime o loaders de imagen dinámicos de servidor. Toda lógica de OAuth vive en `functions/api/` (Cloudflare Pages Functions).
+3. **Integridad de Imágenes:** Toda ruta emitida por `out/` debe existir en disco. Las imágenes subidas por Sveltia CMS en `/images/uploads/` deben resolverse sin error a través del *fallback* de `src/lib/image/loader.ts`.
+4. **Higiene Git:** Cada unidad lógica de implementación se valida (`pnpm typecheck && pnpm lint`) y se registra con un commit atómico según [docs/commit.md](docs/commit.md).
+
+---
+
+## Skills Activas del Proyecto
+
+Las skills instaladas en `.agents/skills/` son referencia directa durante diseño, código y revisión:
+- `design-taste-frontend` — Dirección de acabado profesional, layout y compuerta visual.
+- `animation-vocabulary` — Terminología exacta de motion y transiciones.
+- `framer-motion-animator` — Patrones de `motion` con aceleración GPU y `prefers-reduced-motion`.
+- `nextjs-app-router-patterns` — Convenciones de Server/Client Components en App Router.
+- `tailwind-design-system` — Tokens CSS-first y variantes en Tailwind CSS v4.
+- `sveltia-cms` — Esquema de `config.yml`, campos y OAuth en Sveltia CMS.
+- `seo-audit` — Metadatos, jerarquía semántica, `sitemap.xml` y `robots.txt`.
