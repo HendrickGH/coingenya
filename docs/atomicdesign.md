@@ -39,6 +39,10 @@ atoms  ──▶  molecules  ──▶  organisms  ──▶  templates  ──�
 - `Section.tsx`: Wrapper semántico con `tone="canvas" | "bone" | "ink"` y densidad vertical (`default` / `compact`).
 - `Photo.tsx`: Envoltorio único sobre `next/image` con soporte a relaciones de aspecto (`16/9`, `16/10`, `4/3`, `4/5`, `1/1`), zoom interno opcional y `sizes` explícito.
 - `NumberTicker.tsx`: Client atom con `tabular-nums` y respeto a `prefers-reduced-motion`.
+- `MotionProvider.tsx`: Envoltorio raíz `<MotionConfig reducedMotion="user">` para respetar preferencias del sistema.
+- `ScrollProgress.tsx`: Indicador superior de lectura acoplado al scroll mediante `useScroll` + `useSpring`.
+- `Reveal.tsx`: Átomo de entrada declarativa (`up`, `left`, `right`, `scale`, `clip`) compatible con Server Components padres y umbrales seguros en viewport.
+- `StaggerGrid.tsx`: Par de átomos (`StaggerGroup` + `StaggerItem`) para orquestar cascadas ordenadas en grillas y listas.
 - `Icon.tsx`, `Logo.tsx`, `Rule.tsx`.
 
 ### `molecules/`

@@ -58,19 +58,23 @@ Se utiliza una pareja arquitectónica moderna cargada mediante `next/font/google
 
 ## 4. Vocabulario y Contrato de Motion
 
-Basado en `.agents/skills/animation-vocabulary/SKILL.md` y `.agents/skills/design-taste-frontend/SKILL.md`:
+Basado en `.agents/skills/animation-vocabulary/SKILL.md` y `.agents/skills/framer-motion-animator/SKILL.md`:
 
 | Momento UI | Término de Motion | Especificación Técnica |
 |---|---|---|
-| **Entrada de Hero** | *Fade in* + *Translate* + *Stagger* | Única vez al montar (`ease-out`, duración `400–600ms`, desplazamiento corto `12px–16px`). Sin parpadeos al volver a scrollear. |
-| **Metodología paso a paso** | *Pinned scrollytelling* / *Scroll-driven animation* | En desktop (`lg+`): columna izquierda con pasos `01..N` y columna derecha `sticky` con fotografía contextual sincronizada al paso activo. En móvil: apilamiento vertical limpio sin márgenes negativos ni scroll-jacking. |
-| **Cifras Clave** | *Number ticker* + *Tabular numbers* | Conteo ascendente suave al entrar en viewport (`once: true`) con dígitos tabulares para evitar salto horizontal. |
-| **Tarjetas y Fotos** | *Hover effect* + *Scale* | La fotografía hace `scale(1.03)` dentro de su contenedor `overflow-hidden` (`duration-500 ease-out`); las tarjetas interactivas responden con paso tonal o elevación sutil de `2px`. |
-| **Botones** | *Press / Tap feedback* | Transición rápida de color y sutil `active:scale-[0.98]`. Área táctil mínima `44×44px`. |
-| **Modales y Lightbox** | *Enter / Exit* (`AnimatePresence`) | Transición de opacidad/escala breve (`200ms ease-out`), bloqueo de scroll del body, foco atrapado y cierre con `Escape`. |
+| **Transición de página y progreso** | *Page transition* + *Scroll-driven progress bar* | En `src/app/template.tsx`, entrada suave (`Fade in` + `Translate Y` corto `10px`, `360ms` con curva arquitectónica `[0.22, 1, 0.36, 1]`). Barra superior de lectura (`2px`) impulsada por `useScroll` + `useSpring`. |
+| **Entrada de Hero y Parallax** | *Orchestration* + *Parallax* + *Reveal* | Aparición escalonada de eyebrow, titular, bajada y CTAs al montar (`80ms` entre bloques); fondo fotográfico con *Parallax* vertical sutil (`useScroll` + `useTransform`) y cruce entre slides con transición suave. |
+| **Encabezados y Secciones** | *Scroll reveal* + *Clip-path Reveal* + *Slide in* | Encabezados y bloques editoriales revelados al entrar en viewport (`once: true, amount: "some"`). Las imágenes clave y comparativas 3D/obra utilizan *Reveal* geométrico por `clipPath` o *Slide in* horizontal alternado sin ocultar contenido en pantallas móviles altas. |
+| **Grids, Tarjetas y Galerías** | *Stagger* + *Hover effect* + *Scale* | Tarjetas de servicios, proyectos, alianzas, testimonios y mosaicos de galería aparecen en cascada (`staggerChildren: 0.06–0.08`). Al hover, `Photo` escala a `1.03–1.05` y la tarjeta eleva suavemente con feedback táctil. |
+| **Navegación, Tabs y Filtros** | *Layout animation* (`layoutId`) | Indicador activo compartido en barra de navegación, pestañas de categorías y selector de metodología mediante `layoutId` dentro de `LayoutGroup`. Drawer móvil y chips con *AnimatePresence* y resorte táctil. |
+| **Metodología paso a paso** | *Pinned scrollytelling* / *Scroll-driven animation* | En desktop (`lg+`): columna izquierda con pasos `01..N`, línea de progreso vertical y marcador activo compartido (`layoutId`), más columna derecha `sticky` sincronizada al paso activo. En móvil: apilamiento vertical con *Scroll reveal* limpio por paso. |
+| **Cifras Clave** | *Number ticker* + *Tabular numbers* | Conteo ascendente suave al entrar en viewport (`once: true`) con dígitos tabulares para evitar salto horizontal y *Stagger* en la grilla de métricas. |
+| **Botones y Disparador Flotante** | *Press / Tap feedback* + *Pop in* + *Pulse* | Respuesta inmediata en botones (`scale: 0.98` al presionar) y área táctil mínima `44×44px`. `WhatsAppFloat` entra con *Pop in* amortiguado y mantiene un anillo *Pulse* sutil de disponibilidad. |
+| **Modales y Lightbox** | *Enter / Exit* (`AnimatePresence`) | Transición de opacidad/escala breve (`200–260ms`) y cruce direccional en Lightbox, bloqueo de scroll del body, foco atrapado y cierre con `Escape`. |
 
 ### Guardrails de Rendimiento y Accesibilidad
 
-- **Aceleración por Hardware:** Animar únicamente `transform` y `opacity`. Prohibido animar `width`, `height`, `top` o `left` que disparen *layout thrashing*.
-- **Reduced Motion:** Respetar estrictamente `@media (prefers-reduced-motion: reduce)` en CSS y `useReducedMotion()` en `motion`, dejando todo contenido visible sin desplazamientos ni tickers cuando esté activo.
-- **Sin efectos fuera de dominio:** Prohibido usar `tilt` 3D en tarjetas, shaders decorativos de plantilla tech, o fade-ins repetitivos en cada bloque de la página.
+- **Aceleración por Hardware:** Animar únicamente propiedades compuestas (`transform`, `opacity` y `clipPath` acotado a reveals iniciales). Prohibido animar `width`, `height`, `top` o `left` que disparen *layout thrashing*.
+- **Umbrales Seguros en Viewport:** Todo *Scroll reveal* usa `viewport={{ once: true, amount: "some" }}` para garantizar visibilidad completa incluso en secciones más altas que el viewport móvil (`390×844`).
+- **Reduced Motion:** `MotionProvider` monta `<MotionConfig reducedMotion="user">` en toda la aplicación, complementado con `useReducedMotion()` en tickers y transiciones personalizadas, y `@media (prefers-reduced-motion: reduce)` en CSS.
+- **Coherencia Geométrica:** Ninguna animación altera los radios ortogonales (`0px`) ni añade *tilt* 3D o ruido decorativo ajeno al carácter arquitectónico.
