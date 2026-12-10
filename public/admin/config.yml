@@ -1,0 +1,407 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: HendrickGH/coingenya
+  branch: main
+  auth_endpoint: api/auth
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+output:
+  omit_empty_optional_fields: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: projects
+    label: Proyectos / Obras
+    label_singular: Proyecto
+    icon: apartment
+    folder: content/projects
+    create: true
+    format: json
+    identifier_field: title
+    slug: "{{slug}}"
+    sortable_fields:
+      fields: ["order", "year", "title"]
+      default:
+        field: order
+        direction: ascending
+    summary: "{{order}} · {{title}} ({{category}})"
+    fields:
+      - { name: slug, label: Slug URL, widget: string }
+      - { name: title, label: Título del Proyecto, widget: string }
+      - name: category
+        label: Categoría
+        widget: select
+        options:
+          - { label: Corporativo, value: corporativo }
+          - { label: Comercial & Hospitality, value: comercial }
+          - { label: Residencial, value: residencial }
+          - { label: Ingeniería MEP, value: ingenieria }
+      - { name: categoryLabel, label: Etiqueta de Especialidad, widget: string }
+      - { name: sector, label: Sector, widget: string }
+      - { name: location, label: Ubicación, widget: string }
+      - { name: year, label: Año, widget: string }
+      - { name: areaM2, label: Superficie (m²), widget: string, required: false }
+      - { name: featured, label: Destacado en Inicio, widget: boolean, default: true }
+      - { name: order, label: Orden, widget: number, value_type: int, default: 10 }
+      - name: coverImage
+        label: Imagen Principal
+        widget: object
+        fields:
+          - { name: src, label: Archivo, widget: image }
+          - { name: alt, label: Texto Alternativo, widget: string }
+      - name: wideCoverImage
+        label: Imagen Panorámica (Opcional)
+        widget: object
+        required: false
+        fields:
+          - { name: src, label: Archivo, widget: image }
+          - { name: alt, label: Texto Alternativo, widget: string }
+      - { name: summary, label: Resumen Corto, widget: text }
+      - { name: descriptiveMemory, label: Memoria Descriptiva, widget: text }
+      - name: technicalSpecs
+        label: Ficha Técnica
+        widget: list
+        fields:
+          - { name: label, label: Concepto, widget: string }
+          - { name: value, label: Especificación, widget: string }
+      - name: gallery
+        label: Galería del Expediente
+        widget: list
+        fields:
+          - { name: src, label: Imagen, widget: image }
+          - { name: alt, label: Descripción accesible, widget: string }
+          - { name: stage, label: Etapa (Opcional), widget: string, required: false }
+
+  - name: services
+    label: Servicios y Divisiones
+    label_singular: Servicio
+    icon: engineering
+    folder: content/services
+    create: true
+    format: json
+    identifier_field: title
+    slug: "{{slug}}"
+    summary: "{{order}} · {{title}}"
+    fields:
+      - { name: slug, label: Slug, widget: string }
+      - name: division
+        label: División
+        widget: select
+        options:
+          - { label: Especialidad Principal, value: especialidad }
+          - { label: COINGENYA SERV & Consultoría, value: coingenya-serv }
+      - { name: eyebrow, label: Kicker / Etiqueta, widget: string }
+      - { name: title, label: Título del Servicio, widget: string }
+      - { name: summary, label: Descripción Resumida, widget: text }
+      - { name: details, label: Alcance Detallado, widget: text }
+      - name: coverImage
+        label: Imagen de Servicio
+        widget: object
+        fields:
+          - { name: src, label: Archivo, widget: image }
+          - { name: alt, label: Texto Alternativo, widget: string }
+      - name: deliverables
+        label: Alcances y Entregables
+        widget: list
+        field: { name: item, label: Entregable, widget: string }
+      - { name: featured, label: Mostrar en Inicio, widget: boolean, default: true }
+      - { name: order, label: Orden, widget: number, value_type: int, default: 10 }
+
+  - name: methodology
+    label: Proceso de Trabajo (Scrollytelling)
+    label_singular: Paso
+    icon: timeline
+    folder: content/methodology
+    create: true
+    format: json
+    identifier_field: title
+    slug: "{{stepNumber}}-{{slug}}"
+    summary: "{{stepNumber}} · {{title}}"
+    fields:
+      - { name: stepNumber, label: Número de Paso (ej. 01), widget: string }
+      - { name: eyebrow, label: Fase / Subtítulo, widget: string }
+      - { name: title, label: Título del Paso, widget: string }
+      - { name: description, label: Descripción Técnica, widget: text }
+      - name: deliverables
+        label: Entregables Clave
+        widget: list
+        field: { name: item, label: Entregable, widget: string }
+      - name: image
+        label: Fotografía Contextual
+        widget: object
+        fields:
+          - { name: src, label: Imagen, widget: image }
+          - { name: alt, label: Texto Alternativo, widget: string }
+      - { name: order, label: Orden, widget: number, value_type: int, default: 1 }
+
+  - name: alliances
+    label: Clientes y Alianzas
+    label_singular: Alianza
+    icon: handshake
+    folder: content/alliances
+    create: true
+    format: json
+    identifier_field: name
+    slug: "{{slug}}"
+    summary: "{{order}} · {{name}}"
+    fields:
+      - { name: name, label: Cliente o Alianza, widget: string }
+      - { name: sector, label: Sector, widget: string }
+      - { name: scope, label: Alcance Ejecutado, widget: text }
+      - { name: order, label: Orden, widget: number, value_type: int, default: 1 }
+
+  - name: testimonials
+    label: Testimonios
+    label_singular: Testimonio
+    icon: format_quote
+    folder: content/testimonials
+    create: true
+    format: json
+    identifier_field: author
+    slug: "{{slug}}"
+    summary: "{{author}} — {{company}}"
+    fields:
+      - { name: quote, label: Testimonio, widget: text }
+      - { name: author, label: Nombre, widget: string }
+      - { name: role, label: Cargo, widget: string }
+      - { name: company, label: Empresa / Proyecto, widget: string }
+      - { name: projectRef, label: Proyecto Relacionado, widget: string, required: false }
+      - { name: isPlaceholder, label: Pendiente de Validación Cliente, widget: boolean, default: false }
+      - { name: order, label: Orden, widget: number, value_type: int, default: 1 }
+
+  - divider: true
+
+  - name: pages
+    label: Páginas y Configuración Global
+    icon: web
+    files:
+      - name: site
+        label: Configuración Global y Contacto
+        file: content/pages/site.json
+        format: json
+        fields:
+          - { name: brandName, label: Nombre de Marca, widget: string }
+          - { name: tagline, label: Especialidades Cortas, widget: string }
+          - { name: valueStatement, label: Frase de Valor, widget: string }
+          - { name: logoLightGround, label: Logo Fondo Claro, widget: image }
+          - { name: logoDarkGround, label: Logo Fondo Oscuro, widget: image }
+          - { name: whatsappNumber, label: Número WhatsApp (solo dígitos, ej. 525561365772), widget: string }
+          - { name: whatsappDefaultMessage, label: Mensaje Inicial WhatsApp, widget: string }
+          - { name: coverage, label: Cobertura Geográfica, widget: string }
+          - { name: instagramHandle, label: Instagram, widget: string }
+          - { name: tiktokHandle, label: TikTok, widget: string }
+          - { name: copyright, label: Copyright, widget: string }
+          - name: navigation
+            label: Enlaces de Navegación
+            widget: list
+            fields:
+              - { name: label, label: Etiqueta, widget: string }
+              - { name: href, label: Ruta, widget: string }
+          - name: directors
+            label: Directorio de Socios
+            widget: list
+            fields:
+              - { name: name, label: Nombre, widget: string }
+              - { name: role, label: Cargo / Área, widget: string }
+              - { name: phone, label: Teléfono, widget: string }
+              - { name: email, label: Correo, widget: string }
+          - name: sectors
+            label: Sectores Atendidos
+            widget: list
+            field: { name: sector, label: Sector, widget: string }
+
+      - name: home
+        label: Página de Inicio
+        file: content/pages/home.json
+        format: json
+        fields:
+          - name: hero
+            label: Portada Principal
+            widget: object
+            fields:
+              - { name: eyebrow, label: Kicker Superior, widget: string }
+              - { name: headline, label: Titular Principal (H1), widget: string }
+              - { name: subheadline, label: Subtítulo / Frase Clave, widget: text }
+              - { name: primaryCtaLabel, label: Botón Primario, widget: string }
+              - { name: primaryCtaHref, label: Ruta Botón Primario, widget: string }
+              - { name: secondaryCtaLabel, label: Botón Secundario, widget: string }
+              - { name: secondaryCtaHref, label: Ruta Botón Secundario, widget: string }
+              - name: slides
+                label: Fotografías / Renders de Portada
+                widget: list
+                fields:
+                  - { name: src, label: Imagen, widget: image }
+                  - { name: alt, label: Texto Alternativo, widget: string }
+                  - { name: captionLabel, label: Etiqueta Discreta de Obra, widget: string }
+          - name: aboutSummary
+            label: Resumen Quiénes Somos
+            widget: object
+            fields:
+              - { name: eyebrow, label: Kicker, widget: string }
+              - { name: heading, label: Título, widget: string }
+              - { name: lead, label: Párrafo Principal, widget: text }
+              - { name: supporting, label: Párrafo Técnico, widget: text }
+              - { name: ctaLabel, label: Texto Enlace, widget: string }
+              - { name: ctaHref, label: Ruta Enlace, widget: string }
+              - name: leftImage
+                label: Imagen Izquierda (Modelo / Planeación)
+                widget: object
+                fields:
+                  - { name: src, label: Imagen, widget: image }
+                  - { name: alt, label: Alt, widget: string }
+              - name: rightImage
+                label: Imagen Derecha (Obra Ejecutada)
+                widget: object
+                fields:
+                  - { name: src, label: Imagen, widget: image }
+                  - { name: alt, label: Alt, widget: string }
+          - name: metrics
+            label: Cifras Clave
+            widget: object
+            fields:
+              - { name: eyebrow, label: Kicker, widget: string }
+              - { name: heading, label: Título, widget: string }
+              - name: items
+                label: Indicadores
+                widget: list
+                fields:
+                  - { name: value, label: Valor Numérico, widget: number, value_type: int }
+                  - { name: prefix, label: Prefijo (Opcional), widget: string, required: false }
+                  - { name: suffix, label: Sufijo (ej. +, m²), widget: string, required: false }
+                  - { name: label, label: Etiqueta, widget: string }
+                  - { name: detail, label: Detalle, widget: string }
+                  - { name: isPlaceholder, label: Pendiente de Validación Cliente, widget: boolean, default: false }
+          - name: sectionsCopy
+            label: Encabezados de Bloques en Inicio
+            widget: object
+            fields:
+              - { name: servicesEyebrow, label: Servicios — Kicker, widget: string }
+              - { name: servicesHeading, label: Servicios — Título, widget: string }
+              - { name: servicesBody, label: Servicios — Bajada, widget: text }
+              - { name: projectsEyebrow, label: Proyectos — Kicker, widget: string }
+              - { name: projectsHeading, label: Proyectos — Título, widget: string }
+              - { name: projectsBody, label: Proyectos — Bajada, widget: text }
+              - { name: methodologyEyebrow, label: Metodología — Kicker, widget: string }
+              - { name: methodologyHeading, label: Metodología — Título, widget: string }
+              - { name: methodologyBody, label: Metodología — Bajada, widget: text }
+              - { name: alliancesEyebrow, label: Alianzas — Kicker, widget: string }
+              - { name: alliancesHeading, label: Alianzas — Título, widget: string }
+              - { name: alliancesBody, label: Alianzas — Bajada, widget: text }
+              - { name: testimonialsEyebrow, label: Testimonios — Kicker, widget: string }
+              - { name: testimonialsHeading, label: Testimonios — Título, widget: string }
+              - { name: testimonialsBody, label: Testimonios — Bajada, widget: text }
+              - { name: contactEyebrow, label: Contacto — Kicker, widget: string }
+              - { name: contactHeading, label: Contacto — Título, widget: string }
+              - { name: contactBody, label: Contacto — Bajada, widget: text }
+
+      - name: about
+        label: Página Nosotros / La Firma
+        file: content/pages/about.json
+        format: json
+        fields:
+          - name: hero
+            label: Hero de Página
+            widget: object
+            fields:
+              - { name: eyebrow, label: Kicker, widget: string }
+              - { name: heading, label: Título (H1), widget: string }
+              - { name: subheadline, label: Subtítulo, widget: text }
+              - name: image
+                label: Fotografía de Portada
+                widget: object
+                fields:
+                  - { name: src, label: Imagen, widget: image }
+                  - { name: alt, label: Alt, widget: string }
+          - { name: missionTitle, label: Título Misión, widget: string }
+          - { name: missionText, label: Texto Misión, widget: text }
+          - { name: visionTitle, label: Título Visión, widget: string }
+          - { name: visionText, label: Texto Visión, widget: text }
+          - name: pillars
+            label: Pilares de Valor
+            widget: list
+            fields:
+              - { name: code, label: Código (ej. 01), widget: string }
+              - { name: title, label: Título, widget: string }
+              - { name: description, label: Descripción, widget: text }
+
+      - name: technical
+        label: Página Enfoque Técnico y Sustentabilidad
+        file: content/pages/technical.json
+        format: json
+        fields:
+          - name: hero
+            label: Hero de Página
+            widget: object
+            fields:
+              - { name: eyebrow, label: Kicker, widget: string }
+              - { name: heading, label: Título (H1), widget: string }
+              - { name: subheadline, label: Subtítulo, widget: text }
+              - name: image
+                label: Fotografía de Portada
+                widget: object
+                fields:
+                  - { name: src, label: Imagen, widget: image }
+                  - { name: alt, label: Alt, widget: string }
+          - { name: introEyebrow, label: Introducción — Kicker, widget: string }
+          - { name: introHeading, label: Introducción — Título, widget: string }
+          - { name: introBody, label: Introducción — Texto, widget: text }
+          - name: disciplines
+            label: Pilares Técnicos y Sustentables
+            widget: list
+            fields:
+              - { name: code, label: Código, widget: string }
+              - { name: tag, label: Etiqueta, widget: string }
+              - { name: title, label: Título, widget: string }
+              - { name: description, label: Descripción, widget: text }
+              - name: metrics
+                label: Puntos Clave
+                widget: list
+                field: { name: point, label: Punto, widget: string }
+              - name: image
+                label: Imagen de Respaldo
+                widget: object
+                fields:
+                  - { name: src, label: Imagen, widget: image }
+                  - { name: alt, label: Alt, widget: string }
+
+      - name: contact
+        label: Página Contacto / Cotizador Placeholder
+        file: content/pages/contact.json
+        format: json
+        fields:
+          - name: hero
+            label: Hero de Página
+            widget: object
+            fields:
+              - { name: eyebrow, label: Kicker, widget: string }
+              - { name: heading, label: Título (H1), widget: string }
+              - { name: subheadline, label: Subtítulo, widget: text }
+              - name: image
+                label: Fotografía de Portada
+                widget: object
+                fields:
+                  - { name: src, label: Imagen, widget: image }
+                  - { name: alt, label: Alt, widget: string }
+          - { name: formEyebrow, label: Formulario — Kicker, widget: string }
+          - { name: formHeading, label: Formulario — Título, widget: string }
+          - { name: formDescription, label: Formulario — Descripción, widget: text }
+          - { name: estimatorNotice, label: Aviso Cotizador Fase 2, widget: text }
+          - name: clientSegments
+            label: Tipos de Cliente
+            widget: list
+            field: { name: segment, label: Segmento, widget: string }
+          - name: serviceOptions
+            label: Opciones de Especialidad
+            widget: list
+            field: { name: option, label: Especialidad, widget: string }
+          - name: timelineOptions
+            label: Plazos Proyectados
+            widget: list
+            field: { name: timeline, label: Plazo, widget: string }

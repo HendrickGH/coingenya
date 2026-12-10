@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Coingenya — Sveltia CMS</title>
+  </head>
+  <body>
+    <script>
+      window.CMS_MANUAL_INIT = true;
+    </script>
+    <script data-cfasync="false" src="/admin/vendor/sveltia-cms.js"></script>
+    <script>
+      if (window.CMS) {
+        window.CMS.init({
+          config: {
+            backend: {
+              name: "github",
+              repo: "HendrickGH/coingenya",
+              branch: "main",
+              base_url: window.location.origin,
+              auth_endpoint: "api/auth",
+            },
+          },
+        });
+      }
+    </script>
+  </body>
+</html>

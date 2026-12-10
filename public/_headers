@@ -1,0 +1,7 @@
+/admin/*
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  X-Robots-Tag: noindex, nofollow
+
+/api/*
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cache-Control: no-store
