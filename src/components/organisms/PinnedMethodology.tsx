@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import { cx } from "@/lib/cx";
 import { Container } from "@/components/atoms/Container";
 import { Photo } from "@/components/atoms/Photo";
 import { Section, type SectionTone } from "@/components/atoms/Section";
@@ -115,27 +116,30 @@ export function PinnedMethodology({
           {/* Columna sticky desktop */}
           <div className="hidden lg:col-span-6 lg:sticky lg:top-[calc(var(--chrome-h)+2rem)] lg:block">
             <div className="bg-ink p-4 text-canvas">
-              <div className="relative overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeStep.image.src}
-                    initial={reduceMotion ? false : { opacity: 0.25 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0.25 }}
-                    transition={{
-                      duration: reduceMotion ? 0 : 0.35,
-                      ease: "easeOut",
-                    }}
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-elevated">
+                {steps.map((step, idx) => (
+                  <div
+                    key={step.stepNumber}
+                    aria-hidden={idx !== activeIndex}
+                    className={cx(
+                      "absolute inset-0",
+                      reduceMotion
+                        ? idx === activeIndex
+                          ? "opacity-100"
+                          : "opacity-0"
+                        : "transition-opacity duration-300 ease-out",
+                      idx === activeIndex ? "opacity-100 z-10" : "opacity-0 z-0",
+                    )}
                   >
                     <Photo
-                      src={activeStep.image.src}
-                      alt={activeStep.image.alt}
+                      src={step.image.src}
+                      alt={step.image.alt}
                       aspect="4/3"
                       sizes="50vw"
                       surface="ink"
                     />
-                  </motion.div>
-                </AnimatePresence>
+                  </div>
+                ))}
               </div>
 
               <div className="flex items-center justify-between gap-4 px-2 pt-4 pb-1">
