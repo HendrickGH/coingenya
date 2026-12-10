@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { SiteChrome } from "@/components/templates/SiteChrome";
+import { getSiteConfig } from "@/lib/content";
 import "./globals.css";
 
 const inter = Inter({
@@ -14,13 +16,29 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://coingenya.pages.dev";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "COINGENYA — Construcción, Ingeniería y Arquitectura",
+    default: "COINGENYA | Construcción, Ingeniería MEP y Arquitectura",
     template: "%s | COINGENYA",
   },
   description:
-    "Diseñamos para construir, presupuestamos para decidir, gestionamos para cumplir. Construcción, Ingeniería MEP y Arquitectura con más de 18 años de rigor técnico.",
+    "Diseñamos para construir, presupuestamos para decidir, gestionamos para cumplir. Más de 18 años en arquitectura, preconstrucción BIM e ingeniería MEP en México.",
+  icons: {
+    icon: "/brand/logo-coingenya.png",
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_MX",
+    siteName: "COINGENYA",
+    title: "COINGENYA — Construcción, Ingeniería y Arquitectura",
+    description:
+      "Proyectos residenciales de alta gama, adecuaciones corporativas, coordinación BIM e ingeniería MEP con control físico-financiero.",
+    images: ["/images/catalog/hero/01-hero-corporativo-nielsen.avif"],
+  },
 };
 
 export default function RootLayout({
@@ -28,13 +46,42 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const site = getSiteConfig();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: site.brandName,
+    description: site.valueStatement,
+    url: SITE_URL,
+    areaServed: "MX",
+    telephone: site.directors[0]?.phone.split("·")[0]?.trim(),
+    email: site.directors[0]?.email,
+    sameAs: [
+      `https://www.instagram.com/${site.instagramHandle.replace(/^@/, "")}/`,
+      `https://www.tiktok.com/${site.tiktokHandle}`,
+    ],
+  };
+
   return (
     <html
       lang="es"
       className={`${inter.variable} ${spaceGrotesk.variable}`}
     >
       <body className="min-h-screen bg-canvas text-ink antialiased">
-        {children}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-brand-navy focus:px-4 focus:py-3 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-white"
+        >
+          Saltar al contenido principal
+        </a>
+
+        <SiteChrome site={site}>{children}</SiteChrome>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </body>
     </html>
   );
