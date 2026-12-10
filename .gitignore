@@ -12,12 +12,12 @@ tsconfig.tsbuildinfo
 
 # Material fuente crudo (solo insumo local para pipeline)
 wetransfer_aire_2026-10-28_1453
-images/
+/images/
 
 # Salidas sincronizadas en predev / prebuild
-public/images/catalog/
-public/admin/vendor/
-src/lib/image/variants.generated.json
+/public/images/catalog/
+/public/admin/vendor/
+/src/lib/image/variants.generated.json
 
 # Sistema operativo
 .DS_Store

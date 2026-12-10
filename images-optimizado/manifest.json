@@ -1,0 +1,695 @@
+{
+  "generatedAt": "2026-12-10T22:38:09.196Z",
+  "images": {
+    "01-corporativo-nielseniq/01-open-space-operaciones": {
+      "width": 1600,
+      "height": 648,
+      "variants": [
+        [
+          480,
+          "01-open-space-operaciones-480.avif"
+        ],
+        [
+          960,
+          "01-open-space-operaciones-960.avif"
+        ],
+        [
+          1600,
+          "01-open-space-operaciones.avif"
+        ]
+      ]
+    },
+    "01-corporativo-nielseniq/02-kitchenette-biofilica": {
+      "width": 1600,
+      "height": 648,
+      "variants": [
+        [
+          480,
+          "02-kitchenette-biofilica-480.avif"
+        ],
+        [
+          960,
+          "02-kitchenette-biofilica-960.avif"
+        ],
+        [
+          1600,
+          "02-kitchenette-biofilica.avif"
+        ]
+      ]
+    },
+    "01-corporativo-nielseniq/03-comedor-colaborativo": {
+      "width": 1600,
+      "height": 648,
+      "variants": [
+        [
+          480,
+          "03-comedor-colaborativo-480.avif"
+        ],
+        [
+          960,
+          "03-comedor-colaborativo-960.avif"
+        ],
+        [
+          1600,
+          "03-comedor-colaborativo.avif"
+        ]
+      ]
+    },
+    "01-corporativo-nielseniq/04-estacion-micro-market": {
+      "width": 1600,
+      "height": 648,
+      "variants": [
+        [
+          480,
+          "04-estacion-micro-market-480.avif"
+        ],
+        [
+          960,
+          "04-estacion-micro-market-960.avif"
+        ],
+        [
+          1600,
+          "04-estacion-micro-market.avif"
+        ]
+      ]
+    },
+    "01-corporativo-nielseniq/05-sala-juntas-acustica": {
+      "width": 1600,
+      "height": 720,
+      "variants": [
+        [
+          480,
+          "05-sala-juntas-acustica-480.avif"
+        ],
+        [
+          960,
+          "05-sala-juntas-acustica-960.avif"
+        ],
+        [
+          1600,
+          "05-sala-juntas-acustica.avif"
+        ]
+      ]
+    },
+    "01-corporativo-nielseniq/06-estaciones-trabajo-iluminacion": {
+      "width": 1600,
+      "height": 720,
+      "variants": [
+        [
+          480,
+          "06-estaciones-trabajo-iluminacion-480.avif"
+        ],
+        [
+          960,
+          "06-estaciones-trabajo-iluminacion-960.avif"
+        ],
+        [
+          1600,
+          "06-estaciones-trabajo-iluminacion.avif"
+        ]
+      ]
+    },
+    "01-corporativo-nielseniq/07-proteccion-pisos-obra": {
+      "width": 720,
+      "height": 1600,
+      "variants": [
+        [
+          216,
+          "07-proteccion-pisos-obra-480.avif"
+        ],
+        [
+          432,
+          "07-proteccion-pisos-obra-960.avif"
+        ],
+        [
+          720,
+          "07-proteccion-pisos-obra.avif"
+        ]
+      ]
+    },
+    "01-corporativo-nielseniq/08-maniobra-nocturna-coingenya-serv": {
+      "width": 1600,
+      "height": 720,
+      "variants": [
+        [
+          480,
+          "08-maniobra-nocturna-coingenya-serv-480.avif"
+        ],
+        [
+          960,
+          "08-maniobra-nocturna-coingenya-serv-960.avif"
+        ],
+        [
+          1600,
+          "08-maniobra-nocturna-coingenya-serv.avif"
+        ]
+      ]
+    },
+    "01-corporativo-nielseniq/09-ducteria-plafon-mep": {
+      "width": 720,
+      "height": 1600,
+      "variants": [
+        [
+          216,
+          "09-ducteria-plafon-mep-480.avif"
+        ],
+        [
+          432,
+          "09-ducteria-plafon-mep-960.avif"
+        ],
+        [
+          720,
+          "09-ducteria-plafon-mep.avif"
+        ]
+      ]
+    },
+    "01-corporativo-nielseniq/10-recubrimiento-muros-pasillo": {
+      "width": 1600,
+      "height": 720,
+      "variants": [
+        [
+          480,
+          "10-recubrimiento-muros-pasillo-480.avif"
+        ],
+        [
+          960,
+          "10-recubrimiento-muros-pasillo-960.avif"
+        ],
+        [
+          1600,
+          "10-recubrimiento-muros-pasillo.avif"
+        ]
+      ]
+    },
+    "02-restaurante-el-sabor/01-muro-verde-terraza-piedra": {
+      "width": 2000,
+      "height": 1500,
+      "variants": [
+        [
+          480,
+          "01-muro-verde-terraza-piedra-480.avif"
+        ],
+        [
+          960,
+          "01-muro-verde-terraza-piedra-960.avif"
+        ],
+        [
+          2000,
+          "01-muro-verde-terraza-piedra.avif"
+        ]
+      ]
+    },
+    "02-restaurante-el-sabor/02-comedor-privado-jardin": {
+      "width": 2000,
+      "height": 1500,
+      "variants": [
+        [
+          480,
+          "02-comedor-privado-jardin-480.avif"
+        ],
+        [
+          960,
+          "02-comedor-privado-jardin-960.avif"
+        ],
+        [
+          2000,
+          "02-comedor-privado-jardin.avif"
+        ]
+      ]
+    },
+    "02-restaurante-el-sabor/03-render-patio-doble-altura": {
+      "width": 1600,
+      "height": 1119,
+      "variants": [
+        [
+          480,
+          "03-render-patio-doble-altura-480.avif"
+        ],
+        [
+          960,
+          "03-render-patio-doble-altura-960.avif"
+        ],
+        [
+          1600,
+          "03-render-patio-doble-altura.avif"
+        ]
+      ]
+    },
+    "02-restaurante-el-sabor/04-salon-principal-comercial": {
+      "width": 2000,
+      "height": 1500,
+      "variants": [
+        [
+          480,
+          "04-salon-principal-comercial-480.avif"
+        ],
+        [
+          960,
+          "04-salon-principal-comercial-960.avif"
+        ],
+        [
+          2000,
+          "04-salon-principal-comercial.avif"
+        ]
+      ]
+    },
+    "02-restaurante-el-sabor/05-escalera-madera-banca": {
+      "width": 2000,
+      "height": 1500,
+      "variants": [
+        [
+          480,
+          "05-escalera-madera-banca-480.avif"
+        ],
+        [
+          960,
+          "05-escalera-madera-banca-960.avif"
+        ],
+        [
+          2000,
+          "05-escalera-madera-banca.avif"
+        ]
+      ]
+    },
+    "02-restaurante-el-sabor/06-fachada-comercial-el-sabor": {
+      "width": 1500,
+      "height": 2000,
+      "variants": [
+        [
+          360,
+          "06-fachada-comercial-el-sabor-480.avif"
+        ],
+        [
+          720,
+          "06-fachada-comercial-el-sabor-960.avif"
+        ],
+        [
+          1500,
+          "06-fachada-comercial-el-sabor.avif"
+        ]
+      ]
+    },
+    "02-restaurante-el-sabor/07-render-nocturno-muro-verde": {
+      "width": 1600,
+      "height": 1200,
+      "variants": [
+        [
+          480,
+          "07-render-nocturno-muro-verde-480.avif"
+        ],
+        [
+          960,
+          "07-render-nocturno-muro-verde-960.avif"
+        ],
+        [
+          1600,
+          "07-render-nocturno-muro-verde.avif"
+        ]
+      ]
+    },
+    "02-restaurante-el-sabor/08-render-salon-interior": {
+      "width": 1600,
+      "height": 1099,
+      "variants": [
+        [
+          480,
+          "08-render-salon-interior-480.avif"
+        ],
+        [
+          960,
+          "08-render-salon-interior-960.avif"
+        ],
+        [
+          1600,
+          "08-render-salon-interior.avif"
+        ]
+      ]
+    },
+    "02-restaurante-el-sabor/09-obra-terraza-carpinteria": {
+      "width": 2000,
+      "height": 1500,
+      "variants": [
+        [
+          480,
+          "09-obra-terraza-carpinteria-480.avif"
+        ],
+        [
+          960,
+          "09-obra-terraza-carpinteria-960.avif"
+        ],
+        [
+          2000,
+          "09-obra-terraza-carpinteria.avif"
+        ]
+      ]
+    },
+    "02-restaurante-el-sabor/10-fachada-ventanales-terraza": {
+      "width": 2000,
+      "height": 1500,
+      "variants": [
+        [
+          480,
+          "10-fachada-ventanales-terraza-480.avif"
+        ],
+        [
+          960,
+          "10-fachada-ventanales-terraza-960.avif"
+        ],
+        [
+          2000,
+          "10-fachada-ventanales-terraza.avif"
+        ]
+      ]
+    },
+    "03-torre-playa-del-carmen/01-fachada-volumetria-brutalista": {
+      "width": 759,
+      "height": 1023,
+      "variants": [
+        [
+          356,
+          "01-fachada-volumetria-brutalista-480.avif"
+        ],
+        [
+          759,
+          "01-fachada-volumetria-brutalista.avif"
+        ]
+      ]
+    },
+    "03-torre-playa-del-carmen/02-elevacion-nocturna-biofilia": {
+      "width": 729,
+      "height": 1019,
+      "variants": [
+        [
+          343,
+          "02-elevacion-nocturna-biofilia-480.avif"
+        ],
+        [
+          729,
+          "02-elevacion-nocturna-biofilia.avif"
+        ]
+      ]
+    },
+    "03-torre-playa-del-carmen/03-estudio-volumetrico-fachada": {
+      "width": 769,
+      "height": 719,
+      "variants": [
+        [
+          480,
+          "03-estudio-volumetrico-fachada-480.avif"
+        ],
+        [
+          769,
+          "03-estudio-volumetrico-fachada.avif"
+        ]
+      ]
+    },
+    "04-ingenieria-mep-hvac/01-calibracion-termografia-difusor": {
+      "width": 1512,
+      "height": 1345,
+      "variants": [
+        [
+          480,
+          "01-calibracion-termografia-difusor-480.avif"
+        ],
+        [
+          960,
+          "01-calibracion-termografia-difusor-960.avif"
+        ],
+        [
+          1512,
+          "01-calibracion-termografia-difusor.avif"
+        ]
+      ]
+    },
+    "04-ingenieria-mep-hvac/02-ajuste-difusor-iluminacion-lineal": {
+      "width": 1512,
+      "height": 1345,
+      "variants": [
+        [
+          480,
+          "02-ajuste-difusor-iluminacion-lineal-480.avif"
+        ],
+        [
+          960,
+          "02-ajuste-difusor-iluminacion-lineal-960.avif"
+        ],
+        [
+          1512,
+          "02-ajuste-difusor-iluminacion-lineal.avif"
+        ]
+      ]
+    },
+    "04-ingenieria-mep-hvac/03-ducteria-espiral-plafon": {
+      "width": 1600,
+      "height": 1200,
+      "variants": [
+        [
+          480,
+          "03-ducteria-espiral-plafon-480.avif"
+        ],
+        [
+          960,
+          "03-ducteria-espiral-plafon-960.avif"
+        ],
+        [
+          1600,
+          "03-ducteria-espiral-plafon.avif"
+        ]
+      ]
+    },
+    "04-ingenieria-mep-hvac/04-medicion-caudal-aire-hvac": {
+      "width": 1512,
+      "height": 1512,
+      "variants": [
+        [
+          480,
+          "04-medicion-caudal-aire-hvac-480.avif"
+        ],
+        [
+          960,
+          "04-medicion-caudal-aire-hvac-960.avif"
+        ],
+        [
+          1512,
+          "04-medicion-caudal-aire-hvac.avif"
+        ]
+      ]
+    },
+    "04-ingenieria-mep-hvac/05-tablero-control-electromecanico": {
+      "width": 1200,
+      "height": 1600,
+      "variants": [
+        [
+          360,
+          "05-tablero-control-electromecanico-480.avif"
+        ],
+        [
+          720,
+          "05-tablero-control-electromecanico-960.avif"
+        ],
+        [
+          1200,
+          "05-tablero-control-electromecanico.avif"
+        ]
+      ]
+    },
+    "04-ingenieria-mep-hvac/06-aislamiento-ducto-soporteria": {
+      "width": 1600,
+      "height": 720,
+      "variants": [
+        [
+          480,
+          "06-aislamiento-ducto-soporteria-480.avif"
+        ],
+        [
+          960,
+          "06-aislamiento-ducto-soporteria-960.avif"
+        ],
+        [
+          1600,
+          "06-aislamiento-ducto-soporteria.avif"
+        ]
+      ]
+    },
+    "05-residencial-cocina-granito/01-cocina-integral-peninsula-granito": {
+      "width": 2000,
+      "height": 972,
+      "variants": [
+        [
+          480,
+          "01-cocina-integral-peninsula-granito-480.avif"
+        ],
+        [
+          960,
+          "01-cocina-integral-peninsula-granito-960.avif"
+        ],
+        [
+          2000,
+          "01-cocina-integral-peninsula-granito.avif"
+        ]
+      ]
+    },
+    "05-residencial-cocina-granito/02-vista-general-cubierta-tarja": {
+      "width": 2000,
+      "height": 972,
+      "variants": [
+        [
+          480,
+          "02-vista-general-cubierta-tarja-480.avif"
+        ],
+        [
+          960,
+          "02-vista-general-cubierta-tarja-960.avif"
+        ],
+        [
+          2000,
+          "02-vista-general-cubierta-tarja.avif"
+        ]
+      ]
+    },
+    "05-residencial-cocina-granito/03-carpinteria-vinera-granito": {
+      "width": 2000,
+      "height": 972,
+      "variants": [
+        [
+          480,
+          "03-carpinteria-vinera-granito-480.avif"
+        ],
+        [
+          960,
+          "03-carpinteria-vinera-granito-960.avif"
+        ],
+        [
+          2000,
+          "03-carpinteria-vinera-granito.avif"
+        ]
+      ]
+    },
+    "05-residencial-cocina-granito/04-detalle-estufa-cubierta": {
+      "width": 2000,
+      "height": 972,
+      "variants": [
+        [
+          480,
+          "04-detalle-estufa-cubierta-480.avif"
+        ],
+        [
+          960,
+          "04-detalle-estufa-cubierta-960.avif"
+        ],
+        [
+          2000,
+          "04-detalle-estufa-cubierta.avif"
+        ]
+      ]
+    },
+    "05-residencial-cocina-granito/05-detalle-ensamble-granito": {
+      "width": 2000,
+      "height": 972,
+      "variants": [
+        [
+          480,
+          "05-detalle-ensamble-granito-480.avif"
+        ],
+        [
+          960,
+          "05-detalle-ensamble-granito-960.avif"
+        ],
+        [
+          2000,
+          "05-detalle-ensamble-granito.avif"
+        ]
+      ]
+    },
+    "05-residencial-cocina-granito/06-montaje-mobiliario-obra": {
+      "width": 2000,
+      "height": 1500,
+      "variants": [
+        [
+          480,
+          "06-montaje-mobiliario-obra-480.avif"
+        ],
+        [
+          960,
+          "06-montaje-mobiliario-obra-960.avif"
+        ],
+        [
+          2000,
+          "06-montaje-mobiliario-obra.avif"
+        ]
+      ]
+    },
+    "hero/01-hero-corporativo-nielsen": {
+      "width": 1600,
+      "height": 648,
+      "variants": [
+        [
+          480,
+          "01-hero-corporativo-nielsen-480.avif"
+        ],
+        [
+          960,
+          "01-hero-corporativo-nielsen-960.avif"
+        ],
+        [
+          1600,
+          "01-hero-corporativo-nielsen.avif"
+        ]
+      ]
+    },
+    "hero/02-hero-biofilia-sabor": {
+      "width": 2000,
+      "height": 1500,
+      "variants": [
+        [
+          480,
+          "02-hero-biofilia-sabor-480.avif"
+        ],
+        [
+          960,
+          "02-hero-biofilia-sabor-960.avif"
+        ],
+        [
+          2000,
+          "02-hero-biofilia-sabor.avif"
+        ]
+      ]
+    },
+    "hero/03-hero-residencial-granito": {
+      "width": 2000,
+      "height": 972,
+      "variants": [
+        [
+          480,
+          "03-hero-residencial-granito-480.avif"
+        ],
+        [
+          960,
+          "03-hero-residencial-granito-960.avif"
+        ],
+        [
+          2000,
+          "03-hero-residencial-granito.avif"
+        ]
+      ]
+    },
+    "hero/04-hero-ingenieria-mep": {
+      "width": 1600,
+      "height": 1200,
+      "variants": [
+        [
+          480,
+          "04-hero-ingenieria-mep-480.avif"
+        ],
+        [
+          960,
+          "04-hero-ingenieria-mep-960.avif"
+        ],
+        [
+          1600,
+          "04-hero-ingenieria-mep.avif"
+        ]
+      ]
+    }
+  }
+}
