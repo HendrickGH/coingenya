@@ -2,7 +2,9 @@ import { Container } from "@/components/atoms/Container";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
 import { Photo } from "@/components/atoms/Photo";
+import { Reveal } from "@/components/atoms/Reveal";
 import { Section, type SectionTone } from "@/components/atoms/Section";
+import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { Text } from "@/components/atoms/Text";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
 import type { TechnicalDiscipline } from "@/types/content";
@@ -16,7 +18,8 @@ interface TechnicalPillarsProps {
 }
 
 /**
- * Pilares alternados de enfoque técnico BIM, MEP, sustentabilidad y biofilia.
+ * Pilares alternados de enfoque técnico BIM, MEP, sustentabilidad y biofilia
+ * con entradas horizontales alternadas y Reveal geométrico fotográfico.
  */
 export function TechnicalPillars({
   eyebrow,
@@ -26,7 +29,7 @@ export function TechnicalPillars({
   tone = "canvas",
 }: TechnicalPillarsProps) {
   return (
-    <Section tone={tone}>
+    <Section tone={tone} className="overflow-x-clip">
       <Container>
         <SectionHeading
           eyebrow={eyebrow}
@@ -43,7 +46,8 @@ export function TechnicalPillars({
                 key={item.code}
                 className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12"
               >
-                <div
+                <Reveal
+                  variant={reversed ? "right" : "left"}
                   className={
                     reversed
                       ? "space-y-5 lg:order-2 lg:col-span-6"
@@ -67,23 +71,24 @@ export function TechnicalPillars({
                     {item.description}
                   </Text>
 
-                  <ul className="space-y-2 pt-2">
+                  <StaggerGroup stagger={0.05} delayChildren={0.1} className="space-y-2 pt-2">
                     {item.metrics.map((m) => (
-                      <li
-                        key={m}
-                        className="flex items-start gap-2.5 text-sm text-ink"
-                      >
-                        <Icon
-                          name="check"
-                          className="mt-0.5 h-4 w-4 text-brand-navy"
-                        />
-                        <span>{m}</span>
-                      </li>
+                      <StaggerItem key={m}>
+                        <div className="flex items-start gap-2.5 text-sm text-ink">
+                          <Icon
+                            name="check"
+                            className="mt-0.5 h-4 w-4 text-brand-navy"
+                          />
+                          <span>{m}</span>
+                        </div>
+                      </StaggerItem>
                     ))}
-                  </ul>
-                </div>
+                  </StaggerGroup>
+                </Reveal>
 
-                <div
+                <Reveal
+                  variant="clip"
+                  delay={0.12}
                   className={
                     reversed ? "lg:order-1 lg:col-span-6" : "lg:col-span-6"
                   }
@@ -93,8 +98,9 @@ export function TechnicalPillars({
                     alt={item.image.alt}
                     aspect="4/3"
                     sizes="(max-width: 1024px) 100vw, 50vw"
+                    zoomOnHover
                   />
-                </div>
+                </Reveal>
               </div>
             );
           })}

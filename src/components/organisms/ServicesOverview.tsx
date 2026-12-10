@@ -1,17 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { cx } from "@/lib/cx";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
 import { Photo } from "@/components/atoms/Photo";
+import { Reveal } from "@/components/atoms/Reveal";
 import { Section, type SectionTone } from "@/components/atoms/Section";
+import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { Text } from "@/components/atoms/Text";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
 import { ServiceCard } from "@/components/molecules/ServiceCard";
 import { ServiceScopeModal } from "@/components/organisms/ServiceScopeModal";
+import { TACTILE_SPRING } from "@/lib/motion/presets";
 import type { ServiceItem } from "@/types/content";
 
 interface ServicesOverviewProps {
@@ -27,8 +31,7 @@ interface ServicesOverviewProps {
 
 /**
  * Catálogo modular de especialidades técnicas y división COINGENYA SERV.
- * Adapta su grilla automáticamente (split 12 cols para 1 ítem, 3 cols para 3 ítems,
- * 2 cols para pares) evitando huecos huérfanos en la composición.
+ * Adapta su grilla automáticamente y orquesta la aparición por tarjetas.
  */
 export function ServicesOverview({
   eyebrow,
@@ -40,6 +43,7 @@ export function ServicesOverview({
   ctaLabel,
   ctaHref,
 }: ServicesOverviewProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [selected, setSelected] = useState<ServiceItem | null>(null);
   const isDark = tone === "ink";
 
@@ -48,58 +52,63 @@ export function ServicesOverview({
       const featured = services[0];
       const surfaceClass = isDark ? "bg-surface-elevated" : "bg-canvas";
       return (
-        <article className={cx("group", surfaceClass)}>
-          <button
-            type="button"
-            onClick={() => setSelected(featured)}
-            className="grid w-full grid-cols-1 items-center text-left lg:grid-cols-12 cursor-pointer"
-          >
-            <div className="lg:col-span-6">
-              <Photo
-                src={featured.coverImage.src}
-                alt={featured.coverImage.alt}
-                aspect="16/10"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                zoomOnHover
-                surface={isDark ? "ink" : "bone"}
-              />
-            </div>
-
-            <div className="space-y-4 p-6 sm:p-10 lg:col-span-6">
-              <Text
-                variant="label"
-                className={isDark ? "text-brand-sand" : "text-brand-navy"}
-              >
-                {featured.eyebrow}
-              </Text>
-              <Heading
-                as="h3"
-                size="lg"
-                className={isDark ? "text-canvas" : "text-ink"}
-              >
-                {featured.title}
-              </Heading>
-              <Text
-                variant="base"
-                className={isDark ? "text-canvas/80" : "text-ink-muted"}
-              >
-                {featured.details}
-              </Text>
-              <span
-                className={cx(
-                  "inline-flex min-h-[44px] items-center gap-2 pt-2 font-display text-xs uppercase tracking-[0.12em] font-semibold",
-                  isDark ? "text-canvas" : "text-brand-navy",
-                )}
-              >
-                <span>Ver alcances y entregables</span>
-                <Icon
-                  name="arrow-right"
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+        <Reveal variant="scale" duration={0.62}>
+          <article className={cx("group", surfaceClass)}>
+            <motion.button
+              type="button"
+              onClick={() => setSelected(featured)}
+              whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+              transition={TACTILE_SPRING}
+              className="grid w-full grid-cols-1 items-center text-left lg:grid-cols-12 cursor-pointer"
+            >
+              <div className="lg:col-span-6">
+                <Photo
+                  src={featured.coverImage.src}
+                  alt={featured.coverImage.alt}
+                  aspect="16/10"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  zoomOnHover
+                  surface={isDark ? "ink" : "bone"}
                 />
-              </span>
-            </div>
-          </button>
-        </article>
+              </div>
+
+              <div className="space-y-4 p-6 sm:p-10 lg:col-span-6">
+                <Text
+                  variant="label"
+                  className={isDark ? "text-brand-sand" : "text-brand-navy"}
+                >
+                  {featured.eyebrow}
+                </Text>
+                <Heading
+                  as="h3"
+                  size="lg"
+                  className={isDark ? "text-canvas" : "text-ink"}
+                >
+                  {featured.title}
+                </Heading>
+                <Text
+                  variant="base"
+                  className={isDark ? "text-canvas/80" : "text-ink-muted"}
+                >
+                  {featured.details}
+                </Text>
+                <span
+                  className={cx(
+                    "inline-flex min-h-[44px] items-center gap-2 pt-2 font-display text-xs uppercase tracking-[0.12em] font-semibold",
+                    isDark ? "text-canvas" : "text-brand-navy",
+                  )}
+                >
+                  <span>Ver alcances y entregables</span>
+                  <Icon
+                    name="arrow-right"
+                    className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5"
+                  />
+                </span>
+              </div>
+            </motion.button>
+          </article>
+        </Reveal>
       );
     }
 
@@ -109,16 +118,18 @@ export function ServicesOverview({
         : "grid-cols-1 md:grid-cols-2";
 
     return (
-      <div className={cx("grid gap-6", colsClass)}>
+      <StaggerGroup stagger={0.08} className={cx("grid gap-6", colsClass)}>
         {services.map((service) => (
-          <ServiceCard
-            key={service.slug}
-            service={service}
-            tone={isDark ? "dark" : "light"}
-            onSelect={setSelected}
-          />
+          <StaggerItem key={service.slug} className="h-full">
+            <ServiceCard
+              service={service}
+              tone={isDark ? "dark" : "light"}
+              onSelect={setSelected}
+              className="h-full"
+            />
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGroup>
     );
   };
 

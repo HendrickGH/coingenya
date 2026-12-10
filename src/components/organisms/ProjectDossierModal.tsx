@@ -175,6 +175,7 @@ export function ProjectDossierModal({
                 <DynamicGallery
                   items={project.gallery}
                   layout="mosaic"
+                  trigger="mount"
                   onItemClick={(_media, idx) => setLightboxIdx(idx)}
                 />
               </div>

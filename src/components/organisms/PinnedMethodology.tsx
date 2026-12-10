@@ -1,14 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
+import {
+  LayoutGroup,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "motion/react";
 import { cx } from "@/lib/cx";
 import { Container } from "@/components/atoms/Container";
 import { Photo } from "@/components/atoms/Photo";
+import { Reveal } from "@/components/atoms/Reveal";
 import { Section, type SectionTone } from "@/components/atoms/Section";
 import { Text } from "@/components/atoms/Text";
 import { ProcessStepCard } from "@/components/molecules/ProcessStepCard";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
+import { ARCHITECTURAL_EASE } from "@/lib/motion/presets";
 import type { MethodologyStep } from "@/types/content";
 
 interface PinnedMethodologyProps {
@@ -21,8 +29,8 @@ interface PinnedMethodologyProps {
 
 /**
  * Bloque Pinned Scrollytelling ("Cómo trabajamos"): en desktop fija la fotografía
- * contextual a la derecha mientras los pasos 01..N avanzan por scroll en la
- * columna izquierda; en móvil fluye verticalmente sin superposiciones.
+ * contextual a la derecha mientras una línea de progreso vinculada al scroll
+ * y un indicador `layoutId` acompañan los pasos `01..N`.
  */
 export function PinnedMethodology({
   eyebrow,
@@ -33,7 +41,18 @@ export function PinnedMethodology({
 }: PinnedMethodologyProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const stepsColRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: stepsColRef,
+    offset: ["start center", "end center"],
+  });
+  const railScaleY = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     if (steps.length === 0) return;
@@ -85,78 +104,111 @@ export function PinnedMethodology({
         />
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Columna de pasos */}
-          <div className="space-y-6 lg:col-span-6 lg:space-y-12">
-            {steps.map((step, idx) => (
+          {/* Columna de pasos con riel de avance acoplado al scroll */}
+          <LayoutGroup id="methodology-steps">
+            <div
+              ref={stepsColRef}
+              className="relative lg:col-span-6 lg:pl-6"
+            >
+              {/* Riel de lectura vertical (desktop) */}
               <div
-                key={step.stepNumber}
-                ref={(el) => {
-                  stepRefs.current[idx] = el;
-                }}
-                data-step-index={idx}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 bottom-0 left-0 hidden w-[2px] bg-ink/10 lg:block"
               >
-                <ProcessStepCard
-                  step={step}
-                  active={idx === activeIndex}
-                  onActivate={() => handleSelectStep(idx)}
-                />
-                {/* Vista móvil: fotografía inline junto a su paso */}
-                <div className="mt-3 lg:hidden">
-                  <Photo
-                    src={step.image.src}
-                    alt={step.image.alt}
-                    aspect="16/10"
-                    sizes="100vw"
+                {!reduceMotion ? (
+                  <motion.div
+                    className="h-full w-full origin-top bg-brand-navy will-change-transform"
+                    style={{ scaleY: railScaleY }}
                   />
-                </div>
+                ) : null}
               </div>
-            ))}
-          </div>
+
+              <div className="space-y-6 lg:space-y-12">
+                {steps.map((step, idx) => (
+                  <Reveal
+                    key={step.stepNumber}
+                    variant="up"
+                    delay={Math.min(idx * 0.06, 0.24)}
+                  >
+                    <div
+                      ref={(el) => {
+                        stepRefs.current[idx] = el;
+                      }}
+                      data-step-index={idx}
+                    >
+                      <ProcessStepCard
+                        step={step}
+                        active={idx === activeIndex}
+                        layoutId="methodology-active-bar"
+                        onActivate={() => handleSelectStep(idx)}
+                      />
+                      {/* Vista móvil: fotografía inline junto a su paso */}
+                      <Reveal variant="clip" className="mt-3 lg:hidden">
+                        <Photo
+                          src={step.image.src}
+                          alt={step.image.alt}
+                          aspect="16/10"
+                          sizes="100vw"
+                        />
+                      </Reveal>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </LayoutGroup>
 
           {/* Columna sticky desktop */}
           <div className="hidden lg:col-span-6 lg:sticky lg:top-[calc(var(--chrome-h)+2rem)] lg:block">
-            <div className="bg-ink p-4 text-canvas">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-elevated">
-                {steps.map((step, idx) => (
-                  <div
-                    key={step.stepNumber}
-                    aria-hidden={idx !== activeIndex}
-                    className={cx(
-                      "absolute inset-0",
-                      reduceMotion
-                        ? idx === activeIndex
-                          ? "opacity-100"
-                          : "opacity-0"
-                        : "transition-opacity duration-300 ease-out",
-                      idx === activeIndex ? "opacity-100 z-10" : "opacity-0 z-0",
-                    )}
-                  >
-                    <Photo
-                      src={step.image.src}
-                      alt={step.image.alt}
-                      aspect="4/3"
-                      sizes="50vw"
-                      surface="ink"
-                    />
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex items-center justify-between gap-4 px-2 pt-4 pb-1">
-                <div>
-                  <Text variant="label" className="text-brand-sand">
-                    {activeStep.eyebrow}
-                  </Text>
-                  <p className="mt-1 font-display text-sm font-medium text-white">
-                    {activeStep.title}
-                  </p>
+            <Reveal variant="scale" delay={0.1}>
+              <div className="bg-ink p-4 text-canvas">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-elevated">
+                  {steps.map((step, idx) => (
+                    <div
+                      key={step.stepNumber}
+                      aria-hidden={idx !== activeIndex}
+                      className={cx(
+                        "absolute inset-0",
+                        reduceMotion
+                          ? idx === activeIndex
+                            ? "opacity-100"
+                            : "opacity-0"
+                          : "transition-opacity duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                        idx === activeIndex ? "opacity-100 z-10" : "opacity-0 z-0",
+                      )}
+                    >
+                      <Photo
+                        src={step.image.src}
+                        alt={step.image.alt}
+                        aspect="4/3"
+                        sizes="50vw"
+                        surface="ink"
+                      />
+                    </div>
+                  ))}
                 </div>
-                <span className="font-display text-lg font-semibold tabular-nums text-brand-sand">
-                  {activeStep.stepNumber} /{" "}
-                  {String(steps.length).padStart(2, "0")}
-                </span>
+
+                <div className="flex items-center justify-between gap-4 px-2 pt-4 pb-1">
+                  <motion.div
+                    key={activeStep.stepNumber}
+                    initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.28, ease: ARCHITECTURAL_EASE }}
+                  >
+                    <Text variant="label" className="text-brand-sand">
+                      {activeStep.eyebrow}
+                    </Text>
+                    <p className="mt-1 font-display text-sm font-medium text-white">
+                      {activeStep.title}
+                    </p>
+                  </motion.div>
+                  <span className="font-display text-lg font-semibold tabular-nums text-brand-sand">
+                    {activeStep.stepNumber} /{" "}
+                    {String(steps.length).padStart(2, "0")}
+                  </span>
+                </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </Container>

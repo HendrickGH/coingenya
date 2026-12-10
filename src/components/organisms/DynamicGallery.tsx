@@ -1,6 +1,7 @@
 "use client";
 
 import { cx } from "@/lib/cx";
+import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { GalleryTile } from "@/components/molecules/GalleryTile";
 import type { MediaAsset } from "@/types/content";
 
@@ -9,18 +10,20 @@ export type GalleryLayout = "grid" | "mosaic" | "horizontal-strip";
 interface DynamicGalleryProps {
   items: MediaAsset[];
   layout?: GalleryLayout;
+  trigger?: "inView" | "mount";
   onItemClick?: (media: MediaAsset, index: number) => void;
   emptyMessage?: string;
   className?: string;
 }
 
 /**
- * Galería dinámica reusable alimentada por props (`items`, `layout`, `onItemClick`).
- * Se utiliza tanto en expedientes de obra como en vistas de portafolio.
+ * Galería dinámica reusable alimentada por props (`items`, `layout`, `onItemClick`),
+ * con aparición escalonada para cuadrículas y mosaicos.
  */
 export function DynamicGallery({
   items,
   layout = "grid",
+  trigger = "inView",
   onItemClick,
   emptyMessage = "Sin fotografías disponibles por el momento.",
   className,
@@ -35,15 +38,18 @@ export function DynamicGallery({
 
   if (layout === "horizontal-strip") {
     return (
-      <div
+      <StaggerGroup
+        trigger={trigger}
+        stagger={0.06}
         className={cx(
           "flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-none",
           className,
         )}
       >
         {items.map((media, idx) => (
-          <div
+          <StaggerItem
             key={`${media.src}-${idx}`}
+            variant="scale"
             className="w-[80vw] shrink-0 snap-start sm:w-[48vw] lg:w-[360px]"
           >
             <GalleryTile
@@ -54,15 +60,17 @@ export function DynamicGallery({
                 onItemClick ? (item) => onItemClick(item, idx) : undefined
               }
             />
-          </div>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGroup>
     );
   }
 
   if (layout === "mosaic") {
     return (
-      <div
+      <StaggerGroup
+        trigger={trigger}
+        stagger={0.055}
         className={cx(
           "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12",
           className,
@@ -71,8 +79,9 @@ export function DynamicGallery({
         {items.map((media, idx) => {
           const isWide = idx % 5 === 0;
           return (
-            <div
+            <StaggerItem
               key={`${media.src}-${idx}`}
+              variant={isWide ? "clip" : "up"}
               className={isWide ? "lg:col-span-6" : "lg:col-span-3"}
             >
               <GalleryTile
@@ -87,31 +96,34 @@ export function DynamicGallery({
                   onItemClick ? (item) => onItemClick(item, idx) : undefined
                 }
               />
-            </div>
+            </StaggerItem>
           );
         })}
-      </div>
+      </StaggerGroup>
     );
   }
 
   return (
-    <div
+    <StaggerGroup
+      trigger={trigger}
+      stagger={0.06}
       className={cx(
         "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
         className,
       )}
     >
       {items.map((media, idx) => (
-        <GalleryTile
-          key={`${media.src}-${idx}`}
-          media={media}
-          aspect="4/3"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          onSelect={
-            onItemClick ? (item) => onItemClick(item, idx) : undefined
-          }
-        />
+        <StaggerItem key={`${media.src}-${idx}`} variant="clip">
+          <GalleryTile
+            media={media}
+            aspect="4/3"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            onSelect={
+              onItemClick ? (item) => onItemClick(item, idx) : undefined
+            }
+          />
+        </StaggerItem>
       ))}
-    </div>
+    </StaggerGroup>
   );
 }

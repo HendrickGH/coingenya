@@ -1,5 +1,6 @@
 import { Container } from "@/components/atoms/Container";
 import { Section, type SectionTone } from "@/components/atoms/Section";
+import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
 import { TestimonialCard } from "@/components/molecules/TestimonialCard";
 import type { TestimonialItem } from "@/types/content";
@@ -13,7 +14,7 @@ interface TestimonialsBandProps {
 }
 
 /**
- * Banda de testimonios de clientes con soporte para registros pendientes de validación.
+ * Banda de testimonios de clientes con cascada Stagger y soporte para registros pendientes.
  */
 export function TestimonialsBand({
   eyebrow,
@@ -34,11 +35,16 @@ export function TestimonialsBand({
           className="mb-12"
         />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <StaggerGroup
+          stagger={0.09}
+          className="grid grid-cols-1 gap-6 md:grid-cols-3"
+        >
           {testimonials.map((item) => (
-            <TestimonialCard key={item.slug} testimonial={item} />
+            <StaggerItem key={item.slug} className="h-full">
+              <TestimonialCard testimonial={item} />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </Container>
     </Section>
   );

@@ -1,13 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Section, type SectionTone } from "@/components/atoms/Section";
+import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { ProjectCard } from "@/components/molecules/ProjectCard";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
 import { Tabs, type TabOption } from "@/components/molecules/Tabs";
 import { ProjectDossierModal } from "@/components/organisms/ProjectDossierModal";
+import { ARCHITECTURAL_EASE } from "@/lib/motion/presets";
 import type { ProjectCategory, ProjectItem } from "@/types/content";
 
 type FilterValue = "todos" | ProjectCategory;
@@ -32,8 +35,8 @@ const CATEGORY_LABELS: Record<ProjectCategory, string> = {
 };
 
 /**
- * Muestra filtrable de proyectos reutilizada tanto en la portada (`featured`)
- * como en `/proyectos` (`catalog`) con apertura de expediente in-page.
+ * Muestra filtrable de proyectos con transición animada al cambiar categoría
+ * y cascada Stagger en las tarjetas visibles.
  */
 export function ProjectsShowcase({
   eyebrow,
@@ -46,7 +49,9 @@ export function ProjectsShowcase({
   ctaLabel,
   ctaHref,
 }: ProjectsShowcaseProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [filter, setFilter] = useState<FilterValue>("todos");
+  const [hasFiltered, setHasFiltered] = useState(false);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
   const tabOptions: TabOption<FilterValue>[] = useMemo(() => {
@@ -85,6 +90,11 @@ export function ProjectsShowcase({
     return projects.filter((p) => p.category === filter);
   }, [filter, mode, projects]);
 
+  const handleFilterChange = (next: FilterValue) => {
+    setHasFiltered(true);
+    setFilter(next);
+  };
+
   return (
     <Section id="obras" tone={tone}>
       <Container>
@@ -107,23 +117,37 @@ export function ProjectsShowcase({
             <Tabs
               options={tabOptions}
               activeId={filter}
-              onChange={setFilter}
+              onChange={handleFilterChange}
               ariaLabel="Filtrar portafolio por especialidad"
             />
           </div>
         ) : null}
 
-        <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2">
-          {visibleProjects.map((project, idx) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              aspect={idx < 2 ? "16/10" : "4/3"}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              onSelect={setActiveProject}
-            />
-          ))}
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={mode === "catalog" ? filter : "featured"}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: ARCHITECTURAL_EASE }}
+          >
+            <StaggerGroup
+              trigger={hasFiltered ? "mount" : "inView"}
+              stagger={0.07}
+              delayChildren={0.03}
+              className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2"
+            >
+              {visibleProjects.map((project, idx) => (
+                <StaggerItem key={project.slug}>
+                  <ProjectCard
+                    project={project}
+                    aspect={idx < 2 ? "16/10" : "4/3"}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    onSelect={setActiveProject}
+                  />
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+          </motion.div>
+        </AnimatePresence>
       </Container>
 
       <ProjectDossierModal
