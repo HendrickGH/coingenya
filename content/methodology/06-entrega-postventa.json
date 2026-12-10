@@ -1,0 +1,16 @@
+{
+  "stepNumber": "06",
+  "eyebrow": "Post-Entrega",
+  "title": "Entrega llave en mano y mantenimiento con SLAs",
+  "description": "Entregamos el espacio operando y acompañamos su vida útil mediante planes de mantenimiento preventivo, correctivo y predictivo multi-sitio.",
+  "deliverables": [
+    "Acta de entrega-recepción y garantías contractuales",
+    "Planes de mantenimiento HVAC / MEP por SLAs y KPIs",
+    "Respuesta rápida ante adecuaciones o expansiones futuras"
+  ],
+  "image": {
+    "src": "/images/catalog/01-corporativo-nielseniq/01-open-space-operaciones.avif",
+    "alt": "Oficinas corporativas entregadas y en operación continua"
+  },
+  "order": 6
+}

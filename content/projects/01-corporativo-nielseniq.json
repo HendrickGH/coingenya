@@ -1,0 +1,80 @@
+{
+  "slug": "corporativo-nielseniq",
+  "title": "Corporativo NielsenIQ — Planta Operativa y Amenidades",
+  "category": "corporativo",
+  "categoryLabel": "Corporativo & Workplace",
+  "sector": "Oficinas Multinacionales",
+  "location": "Ciudad de México",
+  "year": "2026",
+  "areaM2": "Pendiente de validación cliente",
+  "featured": true,
+  "order": 1,
+  "coverImage": {
+    "src": "/images/catalog/01-corporativo-nielseniq/01-open-space-operaciones.avif",
+    "alt": "Open space corporativo de operaciones en oficinas NielsenIQ"
+  },
+  "wideCoverImage": {
+    "src": "/images/catalog/01-corporativo-nielseniq/01-open-space-operaciones.avif",
+    "alt": "Vista panorámica de estaciones de trabajo e iluminación en NielsenIQ"
+  },
+  "summary": "Adecuación integral de oficinas operativas, salas acústicas, comedor colaborativo, kitchenette biofílica y micro-market en inmueble corporativo activo.",
+  "descriptiveMemory": "Intervención llave en mano ejecutada por etapas con cuadrillas nocturnas para proteger la continuidad operativa del edificio. Incluyó demolición controlada, adecuación de ductería HVAC y red de voz y datos, pisos en espiga, cancelería acústica, carpintería a medida para micro-market y zonas de convivencia con jardinería biofílica integrada.",
+  "technicalSpecs": [
+    { "label": "Modalidad", "value": "Design & Build + Coingenya Serv" },
+    { "label": "Alcance MEP", "value": "HVAC en plafón, iluminación LED y voz/datos" },
+    { "label": "Logística", "value": "Protección de mármoles y maniobras nocturnas" },
+    { "label": "Estado", "value": "Entregado y operando" }
+  ],
+  "gallery": [
+    {
+      "src": "/images/catalog/01-corporativo-nielseniq/01-open-space-operaciones.avif",
+      "alt": "Planta operativa terminada con estaciones modulares y alfombra en espiga",
+      "stage": "Entrega final"
+    },
+    {
+      "src": "/images/catalog/01-corporativo-nielseniq/02-kitchenette-biofilica.avif",
+      "alt": "Kitchenette corporativa con barra y jardinería biofílica integrada",
+      "stage": "Amenidades"
+    },
+    {
+      "src": "/images/catalog/01-corporativo-nielseniq/03-comedor-colaborativo.avif",
+      "alt": "Comedor colaborativo NIQ con acústica e iluminación controlada",
+      "stage": "Áreas comunes"
+    },
+    {
+      "src": "/images/catalog/01-corporativo-nielseniq/04-estacion-micro-market.avif",
+      "alt": "Estación de micro-market y autoservicio corporativo",
+      "stage": "Equipamiento"
+    },
+    {
+      "src": "/images/catalog/01-corporativo-nielseniq/05-sala-juntas-acustica.avif",
+      "alt": "Sala de juntas ejecutiva con cancelería acústica corrediza",
+      "stage": "Salas privadas"
+    },
+    {
+      "src": "/images/catalog/01-corporativo-nielseniq/06-estaciones-trabajo-iluminacion.avif",
+      "alt": "Área de trabajo iluminada y lista para recepción de equipo",
+      "stage": "Entrega final"
+    },
+    {
+      "src": "/images/catalog/01-corporativo-nielseniq/07-proteccion-pisos-obra.avif",
+      "alt": "Protección de pasillos y pisos existentes previo a maniobras",
+      "stage": "Proceso de obra"
+    },
+    {
+      "src": "/images/catalog/01-corporativo-nielseniq/08-maniobra-nocturna-coingenya-serv.avif",
+      "alt": "Cuadrilla nocturna Coingenya Serv trasladando equipamiento con carrito hidráulico",
+      "stage": "Operación nocturna"
+    },
+    {
+      "src": "/images/catalog/01-corporativo-nielseniq/09-ducteria-plafon-mep.avif",
+      "alt": "Instalación de ductería HVAC en plafón previo a cierre",
+      "stage": "Instalaciones MEP"
+    },
+    {
+      "src": "/images/catalog/01-corporativo-nielseniq/10-recubrimiento-muros-pasillo.avif",
+      "alt": "Protección vertical de muros y acabados durante adecuación",
+      "stage": "Proceso de obra"
+    }
+  ]
+}

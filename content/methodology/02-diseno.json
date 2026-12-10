@@ -1,0 +1,16 @@
+{
+  "stepNumber": "02",
+  "eyebrow": "Diseñamos para Construir",
+  "title": "Anteproyecto arquitectónico y visualización 3D",
+  "description": "Convertimos las necesidades espaciales del cliente residencial, comercial o corporativo en soluciones constructivamente viables, estéticas y funcionales.",
+  "deliverables": [
+    "Propuesta arquitectónica, interiorismo y biofilia aplicada",
+    "Visualización 3D para validación temprana de materiales y luz",
+    "Criterios de durabilidad y mantenimiento desde el diseño"
+  ],
+  "image": {
+    "src": "/images/catalog/02-restaurante-el-sabor/03-render-patio-doble-altura.avif",
+    "alt": "Render arquitectónico 3D en etapa de diseño"
+  },
+  "order": 2
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "coingenya-serv-operacion",
+  "division": "coingenya-serv",
+  "eyebrow": "División Especializada · COINGENYA SERV",
+  "title": "Desmantelamiento, Protección y Consultoría en Inmuebles Activos",
+  "summary": "Cuadrillas diurnas y nocturnas para intervenir, liberar o entregar oficinas y locales sin detener la operación del edificio.",
+  "details": "Operamos bajo protocolos estrictos de administración de edificios corporativos: protección de mármoles y elevadores, desarmado modular, retiro programado nocturno, auditorías técnicas y limpieza fina para entrega inmediata.",
+  "coverImage": {
+    "src": "/images/catalog/01-corporativo-nielseniq/08-maniobra-nocturna-coingenya-serv.avif",
+    "alt": "Cuadrilla nocturna Coingenya Serv realizando maniobras en edificio corporativo"
+  },
+  "deliverables": [
+    "Emplayado técnico y protección de pisos de mármol, muros y elevadores",
+    "Desmantelamiento controlado de estaciones, muros divisorios y plafones",
+    "Separación de materiales, acarreos y retiro en horarios nocturnos",
+    "Due diligence inmobiliario, auditorías técnicas y gestión de licencias",
+    "Limpieza gruesa y fina para entrega inmediata a recepción del inmueble"
+  ],
+  "featured": true,
+  "order": 4
+}

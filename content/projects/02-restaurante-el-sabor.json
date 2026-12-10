@@ -1,0 +1,80 @@
+{
+  "slug": "restaurante-el-sabor",
+  "title": "Restaurante El Sabor — Terraza Biofílica y Comedor",
+  "category": "comercial",
+  "categoryLabel": "Comercial & Hospitality",
+  "sector": "Restaurantes & Retail",
+  "location": "Ciudad de México",
+  "year": "2015",
+  "areaM2": "Pendiente de validación cliente",
+  "featured": true,
+  "order": 2,
+  "coverImage": {
+    "src": "/images/catalog/02-restaurante-el-sabor/01-muro-verde-terraza-piedra.avif",
+    "alt": "Terraza comercial con muro verde monumental y piedra volcánica en Restaurante El Sabor"
+  },
+  "wideCoverImage": {
+    "src": "/images/catalog/02-restaurante-el-sabor/02-comedor-privado-jardin.avif",
+    "alt": "Salón privado de El Sabor con ventanales hacia el jardín vertical"
+  },
+  "summary": "Remodelación comercial completa desde previsualización 3D hasta entrega llave en mano con jardín vertical monumental, piedra volcánica e iluminación indirecta.",
+  "descriptiveMemory": "Proyecto integral de arquitectura comercial y hospitalidad en el que validamos volumetría, circulaciones y atmósferas mediante modelado 3D antes de intervenir el inmueble. Ejecutamos obra civil, fachada en tabique aparente y madera, cancelería de acero en terraza, carpintería fija y un muro verde natural de doble altura.",
+  "technicalSpecs": [
+    { "label": "Flujo", "value": "Concepto 3D → Proyecto Ejecutivo → Obra" },
+    { "label": "Biofilia", "value": "Muro verde monumental con riego integrado" },
+    { "label": "Materialidad", "value": "Piedra volcánica, acero negro y madera natural" },
+    { "label": "Acústica e Iluminación", "value": "Plafones curvos con iluminación indirecta 3000K" }
+  ],
+  "gallery": [
+    {
+      "src": "/images/catalog/02-restaurante-el-sabor/01-muro-verde-terraza-piedra.avif",
+      "alt": "Terraza terminada con jardín vertical y muro de piedra volcánica",
+      "stage": "Obra terminada"
+    },
+    {
+      "src": "/images/catalog/02-restaurante-el-sabor/02-comedor-privado-jardin.avif",
+      "alt": "Comedor privado con vista directa al muro verde",
+      "stage": "Obra terminada"
+    },
+    {
+      "src": "/images/catalog/02-restaurante-el-sabor/03-render-patio-doble-altura.avif",
+      "alt": "Render conceptual 3D del patio central a doble altura",
+      "stage": "Preconstrucción 3D"
+    },
+    {
+      "src": "/images/catalog/02-restaurante-el-sabor/04-salon-principal-comercial.avif",
+      "alt": "Salón principal terminado con mobiliario y ventanales abiertos",
+      "stage": "Obra terminada"
+    },
+    {
+      "src": "/images/catalog/02-restaurante-el-sabor/05-escalera-madera-banca.avif",
+      "alt": "Zona de bancas en carpintería y escalera hacia segundo nivel",
+      "stage": "Interiorismo"
+    },
+    {
+      "src": "/images/catalog/02-restaurante-el-sabor/06-fachada-comercial-el-sabor.avif",
+      "alt": "Fachada principal terminada en ladrillo aparente y herrería",
+      "stage": "Fachada"
+    },
+    {
+      "src": "/images/catalog/02-restaurante-el-sabor/07-render-nocturno-muro-verde.avif",
+      "alt": "Vista nocturna aérea del jardín vertical iluminado",
+      "stage": "Iluminación"
+    },
+    {
+      "src": "/images/catalog/02-restaurante-el-sabor/08-render-salon-interior.avif",
+      "alt": "Render interior de distribución previa para validación del cliente",
+      "stage": "Preconstrucción 3D"
+    },
+    {
+      "src": "/images/catalog/02-restaurante-el-sabor/09-obra-terraza-carpinteria.avif",
+      "alt": "Avance de obra en terraza, herrería de ventanas y revestimientos",
+      "stage": "Proceso constructivo"
+    },
+    {
+      "src": "/images/catalog/02-restaurante-el-sabor/10-fachada-ventanales-terraza.avif",
+      "alt": "Integración de ventanales abatibles y celosías hacia patio",
+      "stage": "Proceso constructivo"
+    }
+  ]
+}

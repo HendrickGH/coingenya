@@ -1,0 +1,16 @@
+{
+  "stepNumber": "04",
+  "eyebrow": "Gestionamos para Cumplir",
+  "title": "Ejecución controlada y supervisión en sitio",
+  "description": "Operamos bajo principios PMI y LEAN Construction con control físico-financiero semanal, protección de áreas existentes y bitácora transparente.",
+  "deliverables": [
+    "Supervisión de obra civil, acabados finos e instalaciones",
+    "Protocolos Coingenya Serv para maniobras en edificios activos",
+    "Control estricto de estimaciones, calidad y seguridad"
+  ],
+  "image": {
+    "src": "/images/catalog/01-corporativo-nielseniq/07-proteccion-pisos-obra.avif",
+    "alt": "Ejecución ordenada con protección de circulaciones y pisos en obra"
+  },
+  "order": 4
+}

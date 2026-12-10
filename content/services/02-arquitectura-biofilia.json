@@ -1,0 +1,21 @@
+{
+  "slug": "arquitectura-biofilia",
+  "division": "especialidad",
+  "eyebrow": "02 · Arquitectura & Design-Build",
+  "title": "Arquitectura, Interiores y Biofilia",
+  "summary": "Diseño y ejecución llave en mano de residencias de alta gama, oficinas corporativas, restaurantes, hoteles y retail con integración biofílica.",
+  "details": "Transformamos espacios residenciales y comerciales desde el proyecto arquitectónico ejecutivo hasta los últimos detalles de carpintería, cancelería acústica, piedra natural y muros verdes vivos bajo modalidad Design & Build.",
+  "coverImage": {
+    "src": "/images/catalog/02-restaurante-el-sabor/01-muro-verde-terraza-piedra.avif",
+    "alt": "Arquitectura comercial con muro verde y piedra volcánica"
+  },
+  "deliverables": [
+    "Proyecto arquitectónico ejecutivo y visualización 3D fotorrealista",
+    "Construcción residencial nueva, ampliaciones y remodelación integral",
+    "Habilitación de oficinas corporativas, hoteles y sucursales retail",
+    "Cancelería acústica, herrería arquitectónica y carpintería especializada",
+    "Diseño e instalación de jardines verticales y soluciones biofílicas"
+  ],
+  "featured": true,
+  "order": 2
+}

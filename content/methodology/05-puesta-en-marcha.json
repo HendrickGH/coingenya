@@ -1,0 +1,16 @@
+{
+  "stepNumber": "05",
+  "eyebrow": "Puesta en Marcha",
+  "title": "Pruebas MEP, balanceo y limpieza fina",
+  "description": "Verificamos cada sistema electromecánico y de climatización con instrumentación real antes de entregar el inmueble listo para operar o habitar.",
+  "deliverables": [
+    "Termografía infrarroja y balanceo de caudales HVAC",
+    "Pruebas eléctricas, hidrosanitarias y de voz y datos",
+    "Limpieza fina y cierre técnico documental (as-built)"
+  ],
+  "image": {
+    "src": "/images/catalog/04-ingenieria-mep-hvac/01-calibracion-termografia-difusor.avif",
+    "alt": "Pruebas instrumentales de termografía en difusor HVAC"
+  },
+  "order": 5
+}

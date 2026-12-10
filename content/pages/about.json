@@ -1,0 +1,37 @@
+{
+  "hero": {
+    "eyebrow": "Nosotros · La Firma",
+    "heading": "Más de 18 años transformando planos en certeza constructiva.",
+    "subheadline": "Combinamos criterio arquitectónico, ingeniería de valor y gerencia de proyectos para que cada metro cuadrado construido responda al presupuesto y al plazo acordado.",
+    "image": {
+      "src": "/images/catalog/01-corporativo-nielseniq/01-open-space-operaciones.avif",
+      "alt": "Espacio corporativo ejecutado por Coingenya bajo control de obra"
+    }
+  },
+  "missionTitle": "Misión",
+  "missionText": "Diseñar, presupuestar y ejecutar obras arquitectónicas e instalaciones de ingeniería con rigor financiero y trazabilidad técnica, protegiendo la inversión de clientes particulares, corporativos y desarrolladores.",
+  "visionTitle": "Visión",
+  "visionText": "Consolidarnos como la firma mexicana referente en integración de preconstrucción BIM, arquitectura funcional y sistemas MEP confiables, reconocida por entregar proyectos sin sobrecostos ni retrabajos.",
+  "pillars": [
+    {
+      "code": "01",
+      "title": "Preconstrucción antes de ejecutar",
+      "description": "Analizamos factibilidad, catálogos de conceptos en Neodata y compatibilidad ejecutiva antes de movilizar cuadrillas al sitio."
+    },
+    {
+      "code": "02",
+      "title": "Dirección directa por socios",
+      "description": "Cada proyecto mantiene interlocución directa con los ingenieros y arquitectos socios responsables de operación, costos e instalaciones."
+    },
+    {
+      "code": "03",
+      "title": "Coordinación multidisciplinaria",
+      "description": "Unimos arquitectura interior, estructura, HVAC, electricidad e hidrosanitaria en un mismo flujo ejecutivo para evitar conflictos en campo."
+    },
+    {
+      "code": "04",
+      "title": "Continuidad post-entrega",
+      "description": "Acompañamos el ciclo de vida del inmueble mediante planes de mantenimiento preventivo, SLAs medibles y cuadrillas especializadas."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "brandName": "COINGENYA",
+  "tagline": "Construcción · Ingeniería · Arquitectura",
+  "valueStatement": "Diseñamos para construir, presupuestamos para decidir, gestionamos para cumplir.",
+  "logoLightGround": "/brand/logo-coingenya.png",
+  "logoDarkGround": "/brand/logo-coingenya-light.png",
+  "whatsappNumber": "525561365772",
+  "whatsappDefaultMessage": "Hola Coingenya, me gustaría solicitar información técnica y agendar una revisión para un proyecto.",
+  "coverage": "Ciudad de México, Zona Metropolitana y proyectos a nivel nacional.",
+  "instagramHandle": "@coingenya",
+  "tiktokHandle": "@coingenya_2000",
+  "copyright": "© 2026 COINGENYA y COINGENYA SERV. Todos los derechos reservados.",
+  "navigation": [
+    { "label": "Inicio", "href": "/" },
+    { "label": "Nosotros", "href": "/nosotros" },
+    { "label": "Servicios", "href": "/servicios" },
+    { "label": "Proyectos", "href": "/proyectos" },
+    { "label": "Enfoque Técnico", "href": "/enfoque-tecnico" },
+    { "label": "Contacto", "href": "/contacto" }
+  ],
+  "directors": [
+    {
+      "name": "Ing. David Bautista Sandoval",
+      "role": "CEO — Dirección General y Preconstrucción",
+      "phone": "+52 55 6136 5772 · +52 55 9279 2940",
+      "email": "dbautista@coingenya.com"
+    },
+    {
+      "name": "Arq. Eric Araiza Martínez",
+      "role": "Dirección de Operaciones y Diseño Arquitectónico",
+      "phone": "+52 55 5434 5741",
+      "email": "earaiza@coingenya.com"
+    },
+    {
+      "name": "Ing. Luis Martínez",
+      "role": "Dirección de Especialidades MEP y Mantenimiento",
+      "phone": "+52 55 2605 8015",
+      "email": "contacto@coingenya.com"
+    }
+  ],
+  "sectors": [
+    "Residencial & Alta Gama",
+    "Corporativo & Workplace",
+    "Comercial, Retail & Hospitality",
+    "Desarrolladores & Inversionistas",
+    "Industrial & Data Centers"
+  ]
+}

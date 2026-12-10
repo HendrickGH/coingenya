@@ -1,0 +1,21 @@
+{
+  "slug": "preconstruccion-bim",
+  "division": "especialidad",
+  "eyebrow": "01 · Preconstrucción & Gerencia",
+  "title": "Construcción, Preconstrucción Financiera y BIM",
+  "summary": "Presupuestos paramétricos, catálogo de conceptos, estructura WBS y coordinación ejecutiva en Revit y Neodata para decidir con certeza antes de construir.",
+  "details": "Alineamos el alcance arquitectónico con la viabilidad financiera real del proyecto. Detectamos interferencias entre especialidades mediante modelos Revit BIM antes de iniciar obra y gobernamos la ejecución con cronogramas en MS Project, metodología PMI y LEAN Construction.",
+  "coverImage": {
+    "src": "/images/catalog/02-restaurante-el-sabor/03-render-patio-doble-altura.avif",
+    "alt": "Coordinación digital 3D y modelado previo a construcción"
+  },
+  "deliverables": [
+    "Presupuesto paramétrico y catálogo de conceptos en Neodata",
+    "Estructura de desglose de trabajo (WBS) y ruta crítica en MS Project",
+    "Coordinación BIM en Revit con detección previa de colisiones",
+    "Estrategia de licitación (RFPs) y comparativa técnica de contratistas",
+    "Gerencia de obra (PM externo), control físico-financiero y cierre técnico"
+  ],
+  "featured": true,
+  "order": 1
+}

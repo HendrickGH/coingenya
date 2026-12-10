@@ -1,0 +1,45 @@
+{
+  "slug": "torre-playa-del-carmen",
+  "title": "Torre Residencial — Playa del Carmen",
+  "category": "residencial",
+  "categoryLabel": "Residencial Vertical & Preconstrucción",
+  "sector": "Desarrolladores / Residencial Triple A",
+  "location": "Playa del Carmen, Quintana Roo",
+  "year": "2024",
+  "areaM2": "Pendiente de validación cliente",
+  "featured": true,
+  "order": 3,
+  "coverImage": {
+    "src": "/images/catalog/03-torre-playa-del-carmen/01-fachada-volumetria-brutalista.avif",
+    "alt": "Fachada diurna de torre residencial de 6 niveles en Playa del Carmen"
+  },
+  "wideCoverImage": {
+    "src": "/images/catalog/03-torre-playa-del-carmen/02-elevacion-nocturna-biofilia.avif",
+    "alt": "Elevación nocturna con vegetación en balcones e iluminación cálida"
+  },
+  "summary": "Preconstrucción, ingeniería de valor y coordinación ejecutiva en edificación residencial vertical de 6 niveles con balcones biofílicos.",
+  "descriptiveMemory": "Desarrollo residencial vertical diseñado para optimizar densidad rentable, ventilación natural en clima costero y costo paramétrico por nivel. El alcance abarcó estudio volumétrico, coordinación ejecutiva de instalaciones, balcones con jardinería integrada, herrería tipo acero corten y control lumínico nocturno.",
+  "technicalSpecs": [
+    { "label": "Tipología", "value": "Edificación habitacional de 6 niveles" },
+    { "label": "Especialidad", "value": "Preconstrucción y coordinación ejecutiva" },
+    { "label": "Fachada", "value": "Concreto aparente, corten y biofilia en balcones" },
+    { "label": "Enfoque", "value": "Rentabilidad para desarrollador inmobiliario" }
+  ],
+  "gallery": [
+    {
+      "src": "/images/catalog/03-torre-playa-del-carmen/01-fachada-volumetria-brutalista.avif",
+      "alt": "Volumetría exterior diurna de torre residencial en Playa del Carmen",
+      "stage": "Fachada principal"
+    },
+    {
+      "src": "/images/catalog/03-torre-playa-del-carmen/02-elevacion-nocturna-biofilia.avif",
+      "alt": "Vista nocturna frontal destacando iluminación y vegetación en balcones",
+      "stage": "Escena nocturna"
+    },
+    {
+      "src": "/images/catalog/03-torre-playa-del-carmen/03-estudio-volumetrico-fachada.avif",
+      "alt": "Estudio volumétrico digital previo a proyecto ejecutivo",
+      "stage": "Modelo volumétrico"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "slug": "ingenieria-mep-hvac",
+  "title": "Infraestructura Electromecánica y Climatización MEP",
+  "category": "ingenieria",
+  "categoryLabel": "Ingeniería MEP & Mantenimiento",
+  "sector": "Corporativo e Infraestructura Crítica",
+  "location": "CDMX y Zona Metropolitana",
+  "year": "2026",
+  "areaM2": "Multi-sitio",
+  "featured": true,
+  "order": 4,
+  "coverImage": {
+    "src": "/images/catalog/04-ingenieria-mep-hvac/01-calibracion-termografia-difusor.avif",
+    "alt": "Calibración con cámara termográfica en difusor arquitectónico HVAC"
+  },
+  "wideCoverImage": {
+    "src": "/images/catalog/04-ingenieria-mep-hvac/03-ducteria-espiral-plafon.avif",
+    "alt": "Ductería espiral galvanizada y luminarias lineales en plafón corporativo"
+  },
+  "summary": "Diseño, ejecución, balanceo térmico con instrumentación infrarroja y mantenimiento preventivo de sistemas HVAC y control electromecánico bajo SLAs.",
+  "descriptiveMemory": "Intervención integral en instalaciones mecánicas, eléctricas e hidrosanitarias con pruebas de desempeño en sitio. Incluye tendido de ductería circular galvanizada aparente, aislamiento térmico de ramales, tableros de control automatizado, medición de caudal en difusores y diagnóstico termográfico para garantizar confort y eficiencia energética.",
+  "technicalSpecs": [
+    { "label": "Diagnóstico", "value": "Termografía infrarroja y medición de flujo" },
+    { "label": "Instalaciones", "value": "Ductería espiral galvanizada y controles HVAC" },
+    { "label": "Gobernanza", "value": "Planes preventivos/predictivos por SLAs y KPIs" },
+    { "label": "Objetivo", "value": "Continuidad operativa y ahorro energético" }
+  ],
+  "gallery": [
+    {
+      "src": "/images/catalog/04-ingenieria-mep-hvac/01-calibracion-termografia-difusor.avif",
+      "alt": "Medición termográfica infrarroja sobre difusor circular en sitio",
+      "stage": "Puesta en marcha"
+    },
+    {
+      "src": "/images/catalog/04-ingenieria-mep-hvac/02-ajuste-difusor-iluminacion-lineal.avif",
+      "alt": "Ajuste en altura de difusor arquitectónico junto a luminaria lineal",
+      "stage": "Calibración"
+    },
+    {
+      "src": "/images/catalog/04-ingenieria-mep-hvac/03-ducteria-espiral-plafon.avif",
+      "alt": "Tendido limpio de ductería espiral galvanizada en cielo abierto",
+      "stage": "Instalación HVAC"
+    },
+    {
+      "src": "/images/catalog/04-ingenieria-mep-hvac/04-medicion-caudal-aire-hvac.avif",
+      "alt": "Verificación instrumental de velocidad y caudal de aire",
+      "stage": "Balanceo"
+    },
+    {
+      "src": "/images/catalog/04-ingenieria-mep-hvac/05-tablero-control-electromecanico.avif",
+      "alt": "Montaje y cableado de control electromecánico para climatización",
+      "stage": "Control eléctrico"
+    },
+    {
+      "src": "/images/catalog/04-ingenieria-mep-hvac/06-aislamiento-ducto-soporteria.avif",
+      "alt": "Aislamiento térmico y soportería técnica en plenos de instalación",
+      "stage": "Detalle MEP"
+    }
+  ]
+}
