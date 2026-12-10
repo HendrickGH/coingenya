@@ -1,0 +1,122 @@
+"use client";
+
+import Link from "next/link";
+import { Button } from "@/components/atoms/Button";
+import { Container } from "@/components/atoms/Container";
+import { Icon } from "@/components/atoms/Icon";
+import { Logo } from "@/components/atoms/Logo";
+import { Rule } from "@/components/atoms/Rule";
+import { Text } from "@/components/atoms/Text";
+import type { SiteConfig } from "@/types/content";
+
+interface SiteFooterProps {
+  site: SiteConfig;
+}
+
+/**
+ * Pie de página institucional sobre fondo oscuro `--color-ink`.
+ */
+export function SiteFooter({ site }: SiteFooterProps) {
+  const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(site.whatsappDefaultMessage)}`;
+
+  return (
+    <footer className="bg-ink text-canvas pt-16 pb-10 sm:pt-20">
+      <Container>
+        <div className="grid grid-cols-1 gap-12 pb-14 md:grid-cols-12">
+          {/* Identidad y propósito */}
+          <div className="space-y-5 md:col-span-4">
+            <Logo src={site.logoDarkGround} alt={site.brandName} />
+            <Text variant="base" className="max-w-[36ch] text-canvas/80">
+              {site.valueStatement}
+            </Text>
+            <Text variant="sm" className="text-brand-sand">
+              {site.coverage}
+            </Text>
+          </div>
+
+          {/* Rutas */}
+          <div className="space-y-4 md:col-span-2">
+            <Text variant="label" className="text-brand-sand">
+              Navegación
+            </Text>
+            <ul className="space-y-2.5 text-xs">
+              {site.navigation.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-block py-1 text-canvas/80 transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Sectores */}
+          <div className="space-y-4 md:col-span-3">
+            <Text variant="label" className="text-brand-sand">
+              Sectores
+            </Text>
+            <ul className="space-y-2.5 text-xs text-canvas/80">
+              {site.sectors.map((sector) => (
+                <li key={sector}>{sector}</li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contacto Directo */}
+          <div className="space-y-4 md:col-span-3">
+            <Text variant="label" className="text-brand-sand">
+              Contacto Directo
+            </Text>
+            <div className="space-y-3 text-xs text-canvas/80">
+              {site.directors.slice(0, 2).map((dir) => (
+                <div key={dir.email} className="space-y-0.5">
+                  <p className="font-medium text-white">{dir.name}</p>
+                  <p className="tabular-nums text-canvas/70">{dir.phone}</p>
+                  <a
+                    href={`mailto:${dir.email}`}
+                    className="underline decoration-white/30 underline-offset-4 hover:text-brand-sand"
+                  >
+                    {dir.email}
+                  </a>
+                </div>
+              ))}
+              <div className="pt-2">
+                <Button
+                  href={whatsappUrl}
+                  external
+                  variant="inverse"
+                  size="sm"
+                  arrow
+                  className="w-full sm:w-auto"
+                >
+                  WhatsApp Comercial
+                </Button>
+              </div>
+              <div className="pt-2 text-[11px] text-canvas/65">
+                <span className="mr-4">IG: {site.instagramHandle}</span>
+                <span>TK: {site.tiktokHandle}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <Rule tone="dark" />
+
+        <div className="flex flex-col items-start justify-between gap-4 pt-8 text-xs text-canvas/60 sm:flex-row sm:items-center">
+          <p>{site.copyright}</p>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="inline-flex min-h-[44px] items-center gap-2 font-display text-[11px] uppercase tracking-[0.14em] text-canvas/80 transition-colors hover:text-white cursor-pointer"
+          >
+            <span>Volver arriba</span>
+            <Icon name="arrow-up" className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </Container>
+    </footer>
+  );
+}

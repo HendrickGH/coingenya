@@ -1,0 +1,222 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cx } from "@/lib/cx";
+import { Button } from "@/components/atoms/Button";
+import { Container } from "@/components/atoms/Container";
+import { Icon } from "@/components/atoms/Icon";
+import { Logo } from "@/components/atoms/Logo";
+import { NavItem } from "@/components/molecules/NavItem";
+import type { SiteConfig } from "@/types/content";
+
+interface SiteHeaderProps {
+  site: SiteConfig;
+}
+
+/**
+ * Cabecera principal smart-sticky con menú móvil accesible y medición de altura
+ * para sincronizar el offset de anclas y bloques sticky.
+ */
+export function SiteHeader({ site }: SiteHeaderProps) {
+  const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const updateChromeHeight = () => {
+      if (headerRef.current) {
+        document.documentElement.style.setProperty(
+          "--chrome-h",
+          `${headerRef.current.offsetHeight}px`,
+        );
+      }
+    };
+
+    updateChromeHeight();
+    window.addEventListener("resize", updateChromeHeight);
+    return () => window.removeEventListener("resize", updateChromeHeight);
+  }, []);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setScrolled(y > 24);
+        if (!mobileOpen) {
+          if (y > 140 && y > lastY + 8) {
+            setHidden(true);
+          } else if (y < lastY - 8 || y < 80) {
+            setHidden(false);
+          }
+        }
+        lastY = y;
+        ticking = false;
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobileOpen]);
+
+  const primaryPhone = site.directors[0]?.phone.split("·")[0]?.trim() ?? "";
+
+  return (
+    <header
+      ref={headerRef}
+      className={cx(
+        "sticky top-0 z-40 w-full transition-transform duration-300",
+        scrolled ? "bg-canvas/98 backdrop-blur-sm" : "bg-canvas",
+        hidden && "-translate-y-full",
+      )}
+    >
+      {/* Franja superior institucional */}
+      <div className="bg-ink text-canvas">
+        <Container className="flex h-9 items-center justify-between text-[11px] tracking-[0.1em]">
+          <span className="truncate font-display uppercase text-brand-sand">
+            {site.tagline}
+          </span>
+          <div className="hidden items-center gap-6 sm:flex">
+            {primaryPhone ? (
+              <a
+                href={`tel:${primaryPhone.replace(/[^+\d]/g, "")}`}
+                className="inline-flex items-center gap-1.5 text-canvas/85 hover:text-white transition-colors tabular-nums"
+              >
+                <Icon name="phone" className="h-3 w-3" />
+                <span>{primaryPhone}</span>
+              </a>
+            ) : null}
+            <a
+              href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(site.whatsappDefaultMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-canvas/85 hover:text-brand-sand transition-colors"
+            >
+              <Icon name="whatsapp" className="h-3 w-3" />
+              <span>WhatsApp Directo</span>
+            </a>
+          </div>
+        </Container>
+      </div>
+
+      {/* Navegación principal */}
+      <Container className="flex h-18 items-center justify-between gap-4 sm:h-20">
+        <Link
+          href="/"
+          className="inline-flex min-h-[44px] items-center"
+          aria-label={`${site.brandName} — Inicio`}
+        >
+          <Logo src={site.logoLightGround} alt={site.brandName} priority />
+        </Link>
+
+        <nav
+          aria-label="Navegación principal"
+          className="hidden items-center gap-7 lg:flex"
+        >
+          {site.navigation.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
+            return (
+              <NavItem
+                key={item.href}
+                href={item.href}
+                label={item.label}
+                active={active}
+              />
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <Button
+            href="/contacto"
+            variant="primary"
+            size="sm"
+            className="hidden sm:inline-flex"
+          >
+            Cotizar Proyecto
+          </Button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+            className="inline-flex h-11 w-11 items-center justify-center bg-bone text-ink hover:bg-bone-hover lg:hidden cursor-pointer"
+          >
+            <Icon name={mobileOpen ? "close" : "menu"} className="h-5 w-5" />
+          </button>
+        </div>
+      </Container>
+
+      {/* Menú móvil a pantalla completa */}
+      {mobileOpen ? (
+        <div
+          id="mobile-navigation"
+          className="fixed inset-x-0 top-[var(--chrome-h)] bottom-0 z-50 flex flex-col justify-between bg-ink px-6 py-8 text-canvas lg:hidden"
+        >
+          <nav
+            aria-label="Navegación móvil"
+            className="flex flex-col gap-2"
+          >
+            {site.navigation.map((item) => {
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+              return (
+                <NavItem
+                  key={item.href}
+                  href={item.href}
+                  label={item.label}
+                  active={active}
+                  tone="dark"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-3 text-base"
+                />
+              );
+            })}
+          </nav>
+
+          <div className="space-y-4 pt-6">
+            <Button
+              href="/contacto"
+              variant="inverse"
+              arrow
+              onClick={() => setMobileOpen(false)}
+              className="w-full"
+            >
+              Solicitar Evaluación
+            </Button>
+            <p className="text-xs text-canvas/70">{site.coverage}</p>
+          </div>
+        </div>
+      ) : null}
+    </header>
+  );
+}

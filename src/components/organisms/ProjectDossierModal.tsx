@@ -1,0 +1,218 @@
+"use client";
+
+import { useState } from "react";
+import { Button } from "@/components/atoms/Button";
+import { Container } from "@/components/atoms/Container";
+import { Heading } from "@/components/atoms/Heading";
+import { Icon } from "@/components/atoms/Icon";
+import { Rule } from "@/components/atoms/Rule";
+import { Text } from "@/components/atoms/Text";
+import { ModalShell } from "@/components/molecules/ModalShell";
+import { DynamicGallery } from "@/components/organisms/DynamicGallery";
+import { ImageLightbox } from "@/components/organisms/ImageLightbox";
+import type { ProjectItem } from "@/types/content";
+
+interface ProjectDossierModalProps {
+  project: ProjectItem | null;
+  whatsappNumber: string;
+  onClose: () => void;
+}
+
+/**
+ * Modal de expediente completo de proyecto (sin cambiar URL), componiendo
+ * la galería dinámica reusable y el visor de alta resolución.
+ */
+export function ProjectDossierModal({
+  project,
+  whatsappNumber,
+  onClose,
+}: ProjectDossierModalProps) {
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  const handleClose = () => {
+    setLightboxIdx(null);
+    onClose();
+  };
+
+  const whatsappText = project
+    ? `Hola Coingenya, me interesa cotizar un proyecto similar a "${project.title}".`
+    : "";
+
+  return (
+    <>
+      <ModalShell
+        open={Boolean(project)}
+        onClose={handleClose}
+        title={project?.title ?? "Expediente de proyecto"}
+        variant="fullscreen"
+      >
+        {project ? (
+          <div className="min-h-full bg-canvas">
+            {/* Barra superior fija del expediente */}
+            <div className="sticky top-0 z-20 bg-ink text-canvas">
+              <Container className="flex h-16 items-center justify-between gap-4">
+                <button
+                  type="button"
+                  onClick={handleClose}
+                  className="inline-flex min-h-[44px] items-center gap-2 font-display text-xs uppercase tracking-[0.12em] text-canvas hover:text-brand-sand cursor-pointer"
+                >
+                  <Icon name="arrow-left" className="h-4 w-4" />
+                  <span>Volver al portafolio</span>
+                </button>
+
+                <div className="flex items-center gap-3">
+                  <Button
+                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`}
+                    external
+                    variant="inverse"
+                    size="sm"
+                    arrow
+                    className="hidden sm:inline-flex"
+                  >
+                    Cotizar proyecto similar
+                  </Button>
+                  <button
+                    type="button"
+                    onClick={handleClose}
+                    aria-label="Cerrar expediente"
+                    className="inline-flex h-11 w-11 items-center justify-center bg-surface-elevated text-white hover:bg-brand-navy cursor-pointer"
+                  >
+                    <Icon name="close" className="h-5 w-5" />
+                  </button>
+                </div>
+              </Container>
+            </div>
+
+            <Container className="py-12 sm:py-16">
+              {/* Cabecera del expediente */}
+              <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+                <div className="space-y-4 lg:col-span-8">
+                  <Text variant="label" className="text-brand-navy">
+                    {project.categoryLabel} · {project.location}
+                  </Text>
+                  <Heading as="h2" size="display">
+                    {project.title}
+                  </Heading>
+                  <Text variant="lede" className="text-ink-muted">
+                    {project.summary}
+                  </Text>
+                </div>
+
+                {/* Ficha técnica lateral */}
+                <aside className="bg-bone p-6 sm:p-8 lg:col-span-4">
+                  <Text variant="label" className="mb-4 block text-brand-navy">
+                    Ficha Técnica
+                  </Text>
+                  <dl className="space-y-3 text-sm">
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-ink-muted">Sector</dt>
+                      <dd className="text-right font-medium text-ink">
+                        {project.sector}
+                      </dd>
+                    </div>
+                    <Rule />
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-ink-muted">Ubicación</dt>
+                      <dd className="text-right font-medium text-ink">
+                        {project.location}
+                      </dd>
+                    </div>
+                    <Rule />
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-ink-muted">Año</dt>
+                      <dd className="text-right font-medium tabular-nums text-ink">
+                        {project.year}
+                      </dd>
+                    </div>
+                    {project.areaM2 ? (
+                      <>
+                        <Rule />
+                        <div className="flex justify-between gap-4">
+                          <dt className="text-ink-muted">Superficie</dt>
+                          <dd className="text-right font-medium tabular-nums text-ink">
+                            {project.areaM2}
+                          </dd>
+                        </div>
+                      </>
+                    ) : null}
+                    {project.technicalSpecs.map((spec) => (
+                      <div key={spec.label} className="space-y-3">
+                        <Rule />
+                        <div className="flex justify-between gap-4">
+                          <dt className="text-ink-muted">{spec.label}</dt>
+                          <dd className="text-right font-medium text-ink">
+                            {spec.value}
+                          </dd>
+                        </div>
+                      </div>
+                    ))}
+                  </dl>
+                </aside>
+              </div>
+
+              {/* Memoria Descriptiva */}
+              <div className="mt-12 max-w-[75ch] space-y-3">
+                <Text variant="label" className="text-brand-navy">
+                  Memoria Descriptiva
+                </Text>
+                <Text variant="lg" className="text-ink">
+                  {project.descriptiveMemory}
+                </Text>
+              </div>
+
+              {/* Galería dinámica del expediente */}
+              <div className="mt-14 space-y-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-4">
+                  <Text variant="label" className="text-brand-navy">
+                    Registro Fotográfico y Proceso ({project.gallery.length})
+                  </Text>
+                  <Text variant="sm" className="text-ink-muted">
+                    Haz clic en cualquier fotografía para inspeccionar en alta
+                    resolución.
+                  </Text>
+                </div>
+
+                <DynamicGallery
+                  items={project.gallery}
+                  layout="mosaic"
+                  onItemClick={(_media, idx) => setLightboxIdx(idx)}
+                />
+              </div>
+
+              <div className="mt-14 flex flex-col items-start justify-between gap-6 bg-bone p-8 sm:flex-row sm:items-center">
+                <div className="space-y-1">
+                  <Heading as="h3" size="md">
+                    ¿Planeas una obra con requerimientos similares?
+                  </Heading>
+                  <Text variant="sm" className="text-ink-muted">
+                    Evaluamos alcance, preconstrucción financiera y tiempos de
+                    ejecución.
+                  </Text>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <Button href="/contacto" variant="primary" arrow onClick={handleClose}>
+                    Solicitar Evaluación
+                  </Button>
+                  <Button
+                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`}
+                    external
+                    variant="secondary"
+                  >
+                    WhatsApp Directo
+                  </Button>
+                </div>
+              </div>
+            </Container>
+          </div>
+        ) : null}
+      </ModalShell>
+
+      <ImageLightbox
+        items={project?.gallery ?? []}
+        activeIndex={lightboxIdx}
+        onClose={() => setLightboxIdx(null)}
+        onNavigate={setLightboxIdx}
+      />
+    </>
+  );
+}
