@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* Paleta canónica Coingenya (docs/design.md) */
+  --color-canvas: #ffffff;
+  --color-bone: #eeede9;
+  --color-bone-hover: #e3e1db;
+  --color-bone-line: #dcd9d0;
+
+  --color-ink: #181a1d;
+  --color-ink-muted: #4e5158;
+  --color-surface-elevated: #22252a;
+
+  --color-brand-navy: #0e1e52;
+  --color-brand-navy-dark: #09153b;
+  --color-brand-navy-soft: #eef2fa;
+  --color-brand-sand: #b5a486;
+  --color-brand-sand-muted: #988668;
+
+  /* Geometría ortogonal estricta (0px) */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+}
+
+@layer base {
+  :root {
+    --chrome-h: 5.5rem;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+    scroll-padding-top: calc(var(--chrome-h) + 1rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :has(:target) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-navy);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-navy-soft);
+    color: var(--color-brand-navy);
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}

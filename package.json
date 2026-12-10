@@ -1,0 +1,38 @@
+{
+  "name": "coingenya-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node tools/sync-cms.mjs && node tools/sync-images.mjs",
+    "dev": "next dev",
+    "prebuild": "node tools/sync-cms.mjs && node tools/sync-images.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check:images": "node tools/check-image-urls.mjs",
+    "images:sync": "node tools/sync-images.mjs",
+    "cms:sync": "node tools/sync-cms.mjs"
+  },
+  "dependencies": {
+    "@emailjs/browser": "^5.0.3",
+    "@sveltia/cms": "^5.7.1",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260405.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.0.0"
+  }
+}

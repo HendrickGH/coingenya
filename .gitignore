@@ -1,1 +1,23 @@
+# Dependencias y build Next.js
+node_modules/
+.next/
+out/
+build/
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Variables locales
+.env
+.env*.local
+
+# Material fuente crudo (solo insumo local para pipeline)
 wetransfer_aire_2026-10-28_1453
+images/
+
+# Salidas sincronizadas en predev / prebuild
+public/images/catalog/
+public/admin/vendor/
+src/lib/image/variants.generated.json
+
+# Sistema operativo
+.DS_Store
