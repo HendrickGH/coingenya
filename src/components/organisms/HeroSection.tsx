@@ -57,7 +57,7 @@ export function HeroSection({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
 
   const mediaList: Array<MediaAsset & { captionLabel?: string }> =
     slides && slides.length > 0 ? slides : image ? [image] : [];
@@ -85,7 +85,7 @@ export function HeroSection({
       {/* Fondo fotográfico con Parallax arquitectónico */}
       <motion.div
         style={reduceMotion ? undefined : { y: bgY }}
-        className="pointer-events-none absolute inset-x-0 -top-[10%] -bottom-[10%] will-change-transform"
+        className="pointer-events-none absolute inset-x-0 -top-[12%] bottom-0 will-change-transform"
       >
         {mediaList.map((item, idx) => {
           const isCurrent = idx === activeSlide;
