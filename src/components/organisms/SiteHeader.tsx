@@ -3,12 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { cx } from "@/lib/cx";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Icon } from "@/components/atoms/Icon";
 import { Logo } from "@/components/atoms/Logo";
+import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { NavItem } from "@/components/molecules/NavItem";
+import { ARCHITECTURAL_EASE, TACTILE_SPRING } from "@/lib/motion/presets";
 import type { SiteConfig } from "@/types/content";
 
 interface SiteHeaderProps {
@@ -16,11 +19,12 @@ interface SiteHeaderProps {
 }
 
 /**
- * Cabecera principal smart-sticky con menú móvil accesible y medición de altura
- * para sincronizar el offset de anclas y bloques sticky.
+ * Cabecera principal smart-sticky con subrayado compartido (`layoutId`), menú móvil animado
+ * y medición de altura para sincronizar el offset de anclas y bloques sticky.
  */
 export function SiteHeader({ site }: SiteHeaderProps) {
   const pathname = usePathname();
+  const prefersReducedMotion = useReducedMotion();
   const headerRef = useRef<HTMLElement>(null);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -87,7 +91,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
     <header
       ref={headerRef}
       className={cx(
-        "sticky top-0 z-40 w-full transition-transform duration-300",
+        "sticky top-0 z-40 w-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
         scrolled ? "bg-canvas/98 backdrop-blur-sm" : "bg-canvas",
         hidden && "-translate-y-full",
       )}
@@ -125,64 +129,16 @@ export function SiteHeader({ site }: SiteHeaderProps) {
       <Container className="flex h-18 items-center justify-between gap-4 sm:h-20">
         <Link
           href="/"
-          className="inline-flex min-h-[44px] items-center"
+          className="inline-flex min-h-[44px] items-center transition-opacity duration-200 hover:opacity-85"
           aria-label={`${site.brandName} — Inicio`}
         >
           <Logo src={site.logoLightGround} alt={site.brandName} priority />
         </Link>
 
-        <nav
-          aria-label="Navegación principal"
-          className="hidden items-center gap-7 lg:flex"
-        >
-          {site.navigation.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
-            return (
-              <NavItem
-                key={item.href}
-                href={item.href}
-                label={item.label}
-                active={active}
-              />
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <Button
-            href="/contacto"
-            variant="primary"
-            size="sm"
-            className="hidden sm:inline-flex"
-          >
-            Cotizar Proyecto
-          </Button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-navigation"
-            aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
-            className="inline-flex h-11 w-11 items-center justify-center bg-bone text-ink hover:bg-bone-hover lg:hidden cursor-pointer"
-          >
-            <Icon name={mobileOpen ? "close" : "menu"} className="h-5 w-5" />
-          </button>
-        </div>
-      </Container>
-
-      {/* Menú móvil a pantalla completa */}
-      {mobileOpen ? (
-        <div
-          id="mobile-navigation"
-          className="fixed inset-x-0 top-[var(--chrome-h)] bottom-0 z-50 flex flex-col justify-between bg-ink px-6 py-8 text-canvas lg:hidden"
-        >
+        <LayoutGroup id="desktop-nav">
           <nav
-            aria-label="Navegación móvil"
-            className="flex flex-col gap-2"
+            aria-label="Navegación principal"
+            className="hidden items-center gap-7 lg:flex"
           >
             {site.navigation.map((item) => {
               const active =
@@ -195,28 +151,100 @@ export function SiteHeader({ site }: SiteHeaderProps) {
                   href={item.href}
                   label={item.label}
                   active={active}
-                  tone="dark"
-                  onClick={() => setMobileOpen(false)}
-                  className="py-3 text-base"
+                  layoutId="desktop-nav-underline"
                 />
               );
             })}
           </nav>
+        </LayoutGroup>
 
-          <div className="space-y-4 pt-6">
-            <Button
-              href="/contacto"
-              variant="inverse"
-              arrow
-              onClick={() => setMobileOpen(false)}
-              className="w-full"
-            >
-              Solicitar Evaluación
-            </Button>
-            <p className="text-xs text-canvas/70">{site.coverage}</p>
-          </div>
+        <div className="flex items-center gap-3">
+          <Button
+            href="/contacto"
+            variant="primary"
+            size="sm"
+            className="hidden sm:inline-flex"
+          >
+            Cotizar Proyecto
+          </Button>
+
+          <motion.button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
+            transition={TACTILE_SPRING}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+            className="inline-flex h-11 w-11 items-center justify-center bg-bone text-ink hover:bg-bone-hover lg:hidden cursor-pointer"
+          >
+            <Icon name={mobileOpen ? "close" : "menu"} className="h-5 w-5" />
+          </motion.button>
         </div>
-      ) : null}
+      </Container>
+
+      {/* Menú móvil a pantalla completa con presencia y cascada */}
+      <AnimatePresence>
+        {mobileOpen ? (
+          <motion.div
+            id="mobile-navigation"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
+            transition={{ duration: 0.24, ease: ARCHITECTURAL_EASE }}
+            className="fixed inset-x-0 top-[var(--chrome-h)] bottom-0 z-50 flex flex-col justify-between bg-ink px-6 py-8 text-canvas lg:hidden"
+          >
+            <nav
+              aria-label="Navegación móvil"
+              className="flex flex-col"
+            >
+              <StaggerGroup
+                trigger="mount"
+                stagger={0.05}
+                delayChildren={0.05}
+                className="flex flex-col gap-2"
+              >
+                {site.navigation.map((item) => {
+                  const active =
+                    item.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(item.href);
+                  return (
+                    <StaggerItem key={item.href} variant="left">
+                      <NavItem
+                        href={item.href}
+                        label={item.label}
+                        active={active}
+                        tone="dark"
+                        onClick={() => setMobileOpen(false)}
+                        className="py-3 text-base"
+                      />
+                    </StaggerItem>
+                  );
+                })}
+              </StaggerGroup>
+            </nav>
+
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.22, ease: ARCHITECTURAL_EASE }}
+              className="space-y-4 pt-6"
+            >
+              <Button
+                href="/contacto"
+                variant="inverse"
+                arrow
+                onClick={() => setMobileOpen(false)}
+                className="w-full"
+              >
+                Solicitar Evaluación
+              </Button>
+              <p className="text-xs text-canvas/70">{site.coverage}</p>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </header>
   );
 }

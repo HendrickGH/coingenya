@@ -1,10 +1,12 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
 import { cx } from "@/lib/cx";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
 import { Photo, type PhotoAspect } from "@/components/atoms/Photo";
 import { Text } from "@/components/atoms/Text";
+import { TACTILE_SPRING } from "@/lib/motion/presets";
 import type { ProjectItem } from "@/types/content";
 
 interface ProjectCardProps {
@@ -17,7 +19,7 @@ interface ProjectCardProps {
 
 /**
  * Tarjeta interactiva de proyecto sobre fondo limpio (`0px`), sin texto
- * sobre la fotografía en reposo.
+ * sobre la fotografía en reposo y respuesta táctil en hover/tap.
  */
 export function ProjectCard({
   project,
@@ -26,6 +28,7 @@ export function ProjectCard({
   onSelect,
   className,
 }: ProjectCardProps) {
+  const prefersReducedMotion = useReducedMotion();
   const media =
     aspect === "16/10" && project.wideCoverImage
       ? project.wideCoverImage
@@ -33,10 +36,13 @@ export function ProjectCard({
 
   return (
     <article className={cx("group flex flex-col", className)}>
-      <button
+      <motion.button
         type="button"
         onClick={() => onSelect(project)}
-        className="flex w-full flex-col text-left transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer"
+        whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+        whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
+        transition={TACTILE_SPRING}
+        className="flex w-full flex-col text-left cursor-pointer"
         aria-label={`Ver expediente de ${project.title}`}
       >
         <Photo
@@ -74,11 +80,11 @@ export function ProjectCard({
             <span>Ver expediente</span>
             <Icon
               name="arrow-right"
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+              className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5"
             />
           </span>
         </div>
-      </button>
+      </motion.button>
     </article>
   );
 }

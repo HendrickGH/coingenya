@@ -1,10 +1,12 @@
 "use client";
 
+import { motion, useReducedMotion } from "motion/react";
 import { cx } from "@/lib/cx";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
 import { Photo } from "@/components/atoms/Photo";
 import { Text } from "@/components/atoms/Text";
+import { TACTILE_SPRING } from "@/lib/motion/presets";
 import type { ServiceItem } from "@/types/content";
 
 interface ServiceCardProps {
@@ -15,7 +17,7 @@ interface ServiceCardProps {
 }
 
 /**
- * Tarjeta de especialidad técnica con apertura opcional de alcances y entregables.
+ * Tarjeta de especialidad técnica con apertura opcional de alcances y feedback resorte.
  */
 export function ServiceCard({
   service,
@@ -23,6 +25,7 @@ export function ServiceCard({
   onSelect,
   className,
 }: ServiceCardProps) {
+  const prefersReducedMotion = useReducedMotion();
   const isDark = tone === "dark";
 
   const cardInner = (
@@ -75,7 +78,7 @@ export function ServiceCard({
             <span>Ver alcances y entregables</span>
             <Icon
               name="arrow-right"
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+              className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5"
             />
           </span>
         ) : null}
@@ -88,20 +91,27 @@ export function ServiceCard({
   if (onSelect) {
     return (
       <article className={cx("group flex flex-col", surfaceClass, className)}>
-        <button
+        <motion.button
           type="button"
           onClick={() => onSelect(service)}
-          className="flex h-full w-full flex-col text-left transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer"
+          whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+          whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
+          transition={TACTILE_SPRING}
+          className="flex h-full w-full flex-col text-left cursor-pointer"
         >
           {cardInner}
-        </button>
+        </motion.button>
       </article>
     );
   }
 
   return (
-    <article className={cx("group flex flex-col", surfaceClass, className)}>
+    <motion.article
+      whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+      transition={TACTILE_SPRING}
+      className={cx("group flex flex-col", surfaceClass, className)}
+    >
       {cardInner}
-    </article>
+    </motion.article>
   );
 }

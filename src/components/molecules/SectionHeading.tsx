@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { Heading } from "@/components/atoms/Heading";
+import { Reveal } from "@/components/atoms/Reveal";
+import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { Text } from "@/components/atoms/Text";
 
 interface SectionHeadingProps {
@@ -14,7 +16,7 @@ interface SectionHeadingProps {
 }
 
 /**
- * Encabezado canónico de sección: Eyebrow → Heading → Lede + Action opcional.
+ * Encabezado canónico de sección con orquestación secuencial: Eyebrow → Heading → Lede + Action.
  */
 export function SectionHeading({
   eyebrow,
@@ -34,40 +36,50 @@ export function SectionHeading({
         className,
       )}
     >
-      <div className="space-y-3">
+      <StaggerGroup stagger={0.07} delayChildren={0} className="space-y-3">
         {eyebrow ? (
-          <Text
-            as="p"
-            variant="eyebrow"
-            className={isDark ? "text-brand-sand" : "text-brand-navy"}
-          >
-            {eyebrow}
-          </Text>
+          <StaggerItem>
+            <Text
+              as="p"
+              variant="eyebrow"
+              className={isDark ? "text-brand-sand" : "text-brand-navy"}
+            >
+              {eyebrow}
+            </Text>
+          </StaggerItem>
         ) : null}
-        <Heading
-          as={as}
-          size="xl"
-          className={cx(
-            "max-w-[26ch]",
-            isDark ? "text-canvas" : "text-ink",
-          )}
-        >
-          {heading}
-        </Heading>
-        {body ? (
-          <Text
-            variant="lede"
+        <StaggerItem>
+          <Heading
+            as={as}
+            size="xl"
             className={cx(
-              "pt-1",
-              isDark ? "text-canvas/80" : "text-ink-muted",
+              "max-w-[26ch]",
+              isDark ? "text-canvas" : "text-ink",
             )}
           >
-            {body}
-          </Text>
+            {heading}
+          </Heading>
+        </StaggerItem>
+        {body ? (
+          <StaggerItem>
+            <Text
+              variant="lede"
+              className={cx(
+                "pt-1",
+                isDark ? "text-canvas/80" : "text-ink-muted",
+              )}
+            >
+              {body}
+            </Text>
+          </StaggerItem>
         ) : null}
-      </div>
+      </StaggerGroup>
 
-      {action ? <div className="shrink-0">{action}</div> : null}
+      {action ? (
+        <Reveal variant="up" delay={0.14} className="shrink-0">
+          {action}
+        </Reveal>
+      ) : null}
     </div>
   );
 }

@@ -66,7 +66,7 @@ export function Button(props: ButtonProps) {
   } = props;
 
   const classes = cx(
-    "group inline-flex items-center justify-center gap-2.5 rounded-none font-display uppercase tracking-[0.12em] font-medium transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+    "group inline-flex items-center justify-center gap-2.5 rounded-none font-display uppercase tracking-[0.12em] font-medium transition-[background-color,color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     className,
@@ -78,7 +78,7 @@ export function Button(props: ButtonProps) {
       {arrow && (
         <Icon
           name="arrow-right"
-          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+          className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5"
         />
       )}
     </>

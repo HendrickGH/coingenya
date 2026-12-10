@@ -22,7 +22,7 @@ export function StatItem({
   return (
     <div
       className={cx(
-        "flex flex-col justify-between p-6 sm:p-7",
+        "flex flex-col justify-between p-6 sm:p-7 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1",
         isDark ? "bg-surface-elevated" : "bg-canvas",
         className,
       )}

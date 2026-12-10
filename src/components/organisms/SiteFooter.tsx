@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Icon } from "@/components/atoms/Icon";
 import { Logo } from "@/components/atoms/Logo";
+import { Reveal } from "@/components/atoms/Reveal";
 import { Rule } from "@/components/atoms/Rule";
+import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { Text } from "@/components/atoms/Text";
+import { TACTILE_SPRING } from "@/lib/motion/presets";
 import type { SiteConfig } from "@/types/content";
 
 interface SiteFooterProps {
@@ -14,17 +18,22 @@ interface SiteFooterProps {
 }
 
 /**
- * Pie de página institucional sobre fondo oscuro `--color-ink`.
+ * Pie de página institucional sobre fondo oscuro `--color-ink` con cascada ordenada por columna.
  */
 export function SiteFooter({ site }: SiteFooterProps) {
+  const prefersReducedMotion = useReducedMotion();
   const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(site.whatsappDefaultMessage)}`;
 
   return (
     <footer className="bg-ink text-canvas pt-16 pb-10 sm:pt-20">
       <Container>
-        <div className="grid grid-cols-1 gap-12 pb-14 md:grid-cols-12">
+        <StaggerGroup
+          stagger={0.08}
+          delayChildren={0.04}
+          className="grid grid-cols-1 gap-12 pb-14 md:grid-cols-12"
+        >
           {/* Identidad y propósito */}
-          <div className="space-y-5 md:col-span-4">
+          <StaggerItem className="space-y-5 md:col-span-4">
             <Logo src={site.logoDarkGround} alt={site.brandName} />
             <Text variant="base" className="max-w-[36ch] text-canvas/80">
               {site.valueStatement}
@@ -32,10 +41,10 @@ export function SiteFooter({ site }: SiteFooterProps) {
             <Text variant="sm" className="text-brand-sand">
               {site.coverage}
             </Text>
-          </div>
+          </StaggerItem>
 
           {/* Rutas */}
-          <div className="space-y-4 md:col-span-2">
+          <StaggerItem className="space-y-4 md:col-span-2">
             <Text variant="label" className="text-brand-sand">
               Navegación
             </Text>
@@ -44,17 +53,17 @@ export function SiteFooter({ site }: SiteFooterProps) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-block py-1 text-canvas/80 transition-colors hover:text-white"
+                    className="inline-block py-1 text-canvas/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </StaggerItem>
 
           {/* Sectores */}
-          <div className="space-y-4 md:col-span-3">
+          <StaggerItem className="space-y-4 md:col-span-3">
             <Text variant="label" className="text-brand-sand">
               Sectores
             </Text>
@@ -63,10 +72,10 @@ export function SiteFooter({ site }: SiteFooterProps) {
                 <li key={sector}>{sector}</li>
               ))}
             </ul>
-          </div>
+          </StaggerItem>
 
           {/* Contacto Directo */}
-          <div className="space-y-4 md:col-span-3">
+          <StaggerItem className="space-y-4 md:col-span-3">
             <Text variant="label" className="text-brand-sand">
               Contacto Directo
             </Text>
@@ -77,7 +86,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
                   <p className="tabular-nums text-canvas/70">{dir.phone}</p>
                   <a
                     href={`mailto:${dir.email}`}
-                    className="underline decoration-white/30 underline-offset-4 hover:text-brand-sand"
+                    className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-brand-sand"
                   >
                     {dir.email}
                   </a>
@@ -100,22 +109,32 @@ export function SiteFooter({ site }: SiteFooterProps) {
                 <span>TK: {site.tiktokHandle}</span>
               </div>
             </div>
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerGroup>
 
         <Rule tone="dark" />
 
-        <div className="flex flex-col items-start justify-between gap-4 pt-8 text-xs text-canvas/60 sm:flex-row sm:items-center">
+        <Reveal
+          variant="fade"
+          delay={0.1}
+          className="flex flex-col items-start justify-between gap-4 pt-8 text-xs text-canvas/60 sm:flex-row sm:items-center"
+        >
           <p>{site.copyright}</p>
-          <button
+          <motion.button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex min-h-[44px] items-center gap-2 font-display text-[11px] uppercase tracking-[0.14em] text-canvas/80 transition-colors hover:text-white cursor-pointer"
+            whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
+            transition={TACTILE_SPRING}
+            className="group inline-flex min-h-[44px] items-center gap-2 font-display text-[11px] uppercase tracking-[0.14em] text-canvas/80 transition-colors hover:text-white cursor-pointer"
           >
             <span>Volver arriba</span>
-            <Icon name="arrow-up" className="h-3.5 w-3.5" />
-          </button>
-        </div>
+            <Icon
+              name="arrow-up"
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
+            />
+          </motion.button>
+        </Reveal>
       </Container>
     </footer>
   );
