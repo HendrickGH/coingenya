@@ -62,7 +62,7 @@ atoms  ──▶  molecules  ──▶  organisms  ──▶  templates  ──�
 - `PinnedMethodology.tsx`: Scrollytelling 50/50 parametrizado por `steps[]`.
 - `ProjectDossierModal.tsx` & `ServiceScopeModal.tsx` & `ImageLightbox.tsx`.
 - `SiteHeader.tsx`, `SiteFooter.tsx`, `WhatsAppFloat.tsx`.
-- `MetricsBand.tsx`, `ServicesOverview.tsx`, `FeaturedProjects.tsx`, `AlliancesBand.tsx`, `TestimonialsBand.tsx`, `TechnicalPillars.tsx`.
+- `MetricsBand.tsx`, `ServicesOverview.tsx`, `CapabilitiesStrip.tsx`, `ProjectsShowcase.tsx`, `AlliancesBand.tsx`, `TestimonialsBand.tsx`, `TechnicalPillars.tsx`.
 - `ContactForm.tsx`: Cliente EmailJS + selector de servicio/alcance + enlace dinámico a WhatsApp.
 
 ### `templates/`

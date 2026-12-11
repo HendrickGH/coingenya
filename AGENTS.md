@@ -59,10 +59,18 @@ src/
 
 ---
 
+## Estado del Proyecto: Versión Beta
+
+- El sitio se encuentra actualmente en **Versión Beta** (hasta cierre explícito del propietario del proyecto).
+- Durante la fase Beta se **conservan intencionalmente los registros placeholder** (`isPlaceholder: true` en métricas y testimonios, `"Pendiente de validación cliente"` en fichas de proyectos y el aviso del cotizador fase 2 en `/contacto`) como espacios reservados trazables desde Sveltia CMS.
+- Ningún refactor debe eliminar estos placeholders mientras siga activa la fase Beta.
+
+---
+
 ## Mapa de Rutas Públicas (6 Rutas)
 
-1. `/` — Inicio (9 bloques del brief: Hero, Quiénes somos, Cifras clave, Servicios destacados, Proyectos destacados, Metodología *Pinned Scrollytelling*, Clientes/Alianzas, Testimonios, Contacto rápido / WhatsApp).
-2. `/nosotros` — La Firma, metodología PMI/LEAN/BIM, cifras, Clientes/Alianzas y proceso de trabajo.
+1. `/` — Inicio conciso (6 bloques de alto contraste sin repetición visual: Hero `80svh`, Qué hacemos + comparador 3D vs Obra, Resumen tipográfico de 4 capacidades, Portafolio destacado, Alianzas y Contacto rápido).
+2. `/nosotros` — La Firma, filosofía, cifras clave, Alianzas, Testimonios y proceso de trabajo paso a paso (`PinnedMethodology`).
 3. `/servicios` — Especialidades técnicas (MEP, Arquitectura & Biofilia, Construcción & BIM), división `COINGENYA SERV & Consultoría` y modal de alcances.
 4. `/proyectos` — Portafolio filtrable con galería dinámica y modal de expediente in-page (sin cambio de URL).
 5. `/enfoque-tecnico` — Preconstrucción financiera, BIM/Revit/Neodata, sustentabilidad y biofilia.
