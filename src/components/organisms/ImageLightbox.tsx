@@ -119,7 +119,7 @@ export function ImageLightbox({
           <div className="flex flex-wrap items-center justify-between gap-4 bg-ink px-4 py-3 text-canvas">
             <div className="min-w-0 space-y-0.5">
               {current.stage ? (
-                <Text variant="label" className="text-brand-sand">
+                <Text variant="label" className="text-brand-champagne">
                   {current.stage}
                 </Text>
               ) : null}

@@ -213,8 +213,8 @@ export function ContactForm({
             />
 
             <Reveal variant="blur-up" delay={0.08}>
-              <div className="bg-canvas p-5 text-xs leading-relaxed text-ink-muted">
-                <strong className="font-display uppercase tracking-[0.08em] text-brand-navy">
+              <div className="border-l-2 border-brand-bronze bg-canvas p-5 text-sm leading-relaxed text-ink-muted">
+                <strong className="font-display text-xs uppercase tracking-[0.12em] text-brand-navy">
                   Nota sobre cotización:
                 </strong>{" "}
                 {estimatorNotice}
@@ -234,11 +234,21 @@ export function ContactForm({
                       <Heading as="h3" size="sm">
                         {dir.name}
                       </Heading>
-                      <p className="mt-0.5 text-xs text-ink-muted">
+                      <p className="mt-1 text-sm text-ink-muted">
                         {dir.role}
                       </p>
-                      <div className="mt-3 flex flex-col gap-1 text-xs tabular-nums text-ink">
-                        <span>{dir.phone}</span>
+                      <div className="mt-3 flex flex-col gap-1.5 text-sm tabular-nums text-ink">
+                        <span className="flex flex-wrap gap-x-3 gap-y-0.5">
+                          {dir.phone
+                            .split("·")
+                            .map((part) => part.trim())
+                            .filter(Boolean)
+                            .map((phonePart, pIdx) => (
+                              <span key={`${phonePart}-${pIdx}`} className="whitespace-nowrap">
+                                {phonePart}
+                              </span>
+                            ))}
+                        </span>
                         <a
                           href={`mailto:${dir.email}`}
                           className="inline-flex items-center gap-1.5 text-brand-navy underline underline-offset-4"
@@ -254,10 +264,10 @@ export function ContactForm({
             ) : null}
 
             <Reveal variant="fade" delay={0.14}>
-              <div className="flex items-start gap-2.5 text-xs text-ink-muted">
+              <div className="flex items-start gap-2.5 text-sm text-ink-muted">
                 <Icon
                   name="map-pin"
-                  className="mt-0.5 h-4 w-4 text-brand-navy"
+                  className="mt-0.5 h-4 w-4 text-brand-bronze"
                 />
                 <span>{coverage}</span>
               </div>
@@ -308,7 +318,7 @@ export function ContactForm({
                                   : { scale: 0.95 }
                               }
                               className={cx(
-                                "relative min-h-[44px] px-4 py-2 text-xs font-medium transition-colors cursor-pointer",
+                                "relative min-h-[44px] px-3.5 py-2 font-display text-xs font-medium tracking-[0.02em] transition-colors cursor-pointer",
                                 active
                                   ? "font-semibold text-brand-navy"
                                   : "bg-bone text-ink-muted hover:bg-bone-hover hover:text-ink",
@@ -331,31 +341,31 @@ export function ContactForm({
                   </div>
                 ) : null}
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <FormField
+                <FormField
+                  id={nameId}
+                  label="Nombre y Cargo"
+                  required
+                  error={errors.name}
+                >
+                  <input
                     id={nameId}
-                    label="Nombre y Cargo"
-                    required
-                    error={errors.name}
-                  >
-                    <input
-                      id={nameId}
-                      type="text"
-                      autoComplete="name"
-                      aria-invalid={Boolean(errors.name) || undefined}
-                      aria-describedby={
-                        errors.name ? `${nameId}-error` : undefined
-                      }
-                      value={name}
-                      onChange={(e) => {
-                        setName(e.target.value);
-                        clearFieldError("name");
-                      }}
-                      placeholder="Ej. Arq. Roberto Méndez"
-                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
-                    />
-                  </FormField>
+                    type="text"
+                    autoComplete="name"
+                    aria-invalid={Boolean(errors.name) || undefined}
+                    aria-describedby={
+                      errors.name ? `${nameId}-error` : undefined
+                    }
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      clearFieldError("name");
+                    }}
+                    placeholder="Ej. Arq. Roberto Méndez"
+                    className="min-h-[44px] w-full bg-bone px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
+                  />
+                </FormField>
 
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <FormField
                     id={emailId}
                     label="Correo Electrónico"
@@ -376,12 +386,10 @@ export function ContactForm({
                         clearFieldError("email");
                       }}
                       placeholder="nombre@empresa.com"
-                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
+                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
                     />
                   </FormField>
-                </div>
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <FormField id={phoneId} label="Teléfono / WhatsApp">
                     <input
                       id={phoneId}
@@ -390,19 +398,18 @@ export function ContactForm({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+52 55 ..."
-                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
+                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
                     />
                   </FormField>
+                </div>
 
-                  <FormField
-                    id={serviceId}
-                    label="Especialidad Requerida"
-                  >
+                <FormField id={serviceId} label="Especialidad Requerida">
+                  <div className="relative">
                     <select
                       id={serviceId}
                       value={service}
                       onChange={(e) => setService(e.target.value)}
-                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink transition-colors focus:bg-bone-hover/60"
+                      className="min-h-[44px] w-full appearance-none bg-bone py-3 pr-10 pl-4 text-base sm:text-sm text-ink transition-colors focus:bg-bone-hover/60"
                     >
                       {serviceOptions.map((opt, idx) => (
                         <option key={`${opt}-${idx}`} value={opt}>
@@ -410,8 +417,12 @@ export function ContactForm({
                         </option>
                       ))}
                     </select>
-                  </FormField>
-                </div>
+                    <Icon
+                      name="chevron-down"
+                      className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-ink-muted"
+                    />
+                  </div>
+                </FormField>
 
                 {!compact && timelineOptions.length > 0 ? (
                   <div className="space-y-2.5">
@@ -419,7 +430,7 @@ export function ContactForm({
                       Plazo Proyectado
                     </span>
                     <LayoutGroup id={`contact-timelines-${formUid}`}>
-                      <div className="flex flex-wrap gap-2">
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {timelineOptions.map((item, idx) => {
                           const active = timeline === item;
                           return (
@@ -433,7 +444,7 @@ export function ContactForm({
                                   : { scale: 0.95 }
                               }
                               className={cx(
-                                "relative min-h-[44px] px-4 py-2 text-xs font-medium transition-colors cursor-pointer",
+                                "relative min-h-[44px] px-4 py-2 text-left font-display text-xs uppercase tracking-[0.08em] transition-colors cursor-pointer",
                                 active
                                   ? "font-semibold text-brand-navy"
                                   : "bg-bone text-ink-muted hover:bg-bone-hover hover:text-ink",
@@ -475,7 +486,7 @@ export function ContactForm({
                       clearFieldError("message");
                     }}
                     placeholder="Describe ubicación, metros cuadrados aproximados y objetivo del proyecto..."
-                    className="w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
+                    className="w-full bg-bone px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
                   />
                 </FormField>
 
@@ -496,7 +507,7 @@ export function ContactForm({
                       }
                       transition={{ duration: 0.25, ease: ARCHITECTURAL_EASE }}
                       className={cx(
-                        "flex items-center gap-2.5 p-4 text-xs font-medium",
+                        "flex items-center gap-2.5 p-4 text-sm font-medium",
                         status === "sent"
                           ? "bg-brand-navy-soft text-brand-navy"
                           : "bg-bone text-ink",

@@ -250,16 +250,16 @@ export function PinnedMethodology({
                     </motion.div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 px-2 pt-4 pb-1">
+                  <div className="flex items-center justify-between gap-6 px-2 pt-5 pb-1">
                     <div className="min-w-0">
                       <Text variant="label" className="text-brand-sand">
                         {activeStep.eyebrow}
                       </Text>
-                      <p className="mt-1 font-display text-sm font-medium text-white">
+                      <p className="mt-1.5 font-display text-base font-medium leading-snug text-white sm:text-lg">
                         <TextMorph text={activeStep.title} />
                       </p>
                     </div>
-                    <span className="shrink-0 font-display text-lg font-semibold tabular-nums text-brand-sand">
+                    <span className="shrink-0 font-editorial italic text-lg tabular-nums text-brand-champagne">
                       {activeStep.stepNumber} /{" "}
                       {String(steps.length).padStart(2, "0")}
                     </span>

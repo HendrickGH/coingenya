@@ -69,19 +69,17 @@ export function AlliancesBand({
               variant="label"
               className={cx(
                 "shrink-0",
-                isDark ? "text-brand-sand" : "text-brand-navy",
+                isDark ? "text-brand-champagne" : "text-brand-bronze",
               )}
             >
               Sectores clave
             </Text>
-            <p
-              className={cx(
-                "text-sm leading-relaxed",
-                isDark ? "text-canvas/80" : "text-ink-muted",
-              )}
+            <Text
+              variant="sm"
+              className={isDark ? "text-canvas/80" : "text-ink-muted"}
             >
               {sectors.join(" · ")}
-            </p>
+            </Text>
           </div>
         ) : null}
       </Container>

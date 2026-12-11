@@ -67,12 +67,12 @@ export function TechnicalPillars({
                       : "space-y-5 lg:col-span-6"
                   }
                 >
-                  <Text variant="label" className="block text-brand-navy">
+                  <Text variant="label" className="block text-brand-bronze">
                     {item.tag}
                   </Text>
 
                   <Heading as="h3" size="lg">
-                    <MaskText text={item.title} />
+                    <MaskText text={item.title} tone="light" />
                   </Heading>
 
                   <Text variant="base" className="text-ink-muted">
@@ -82,12 +82,12 @@ export function TechnicalPillars({
                   <StaggerGroup
                     stagger={0.06}
                     delayChildren={0.1}
-                    className="space-y-2 pt-2"
+                    className="space-y-2.5 pt-2"
                   >
                     {item.metrics.map((m, mIdx) => (
                       <StaggerItem key={`${m}-${mIdx}`}>
-                        <div className="flex items-start gap-2.5 text-sm text-ink">
-                          <AnimatedCheck delay={0.05 * mIdx} className="mt-0.5" />
+                        <div className="flex items-start gap-2.5 text-sm leading-relaxed text-ink">
+                          <AnimatedCheck delay={0.05 * mIdx} className="mt-1" />
                           <span>{m}</span>
                         </div>
                       </StaggerItem>

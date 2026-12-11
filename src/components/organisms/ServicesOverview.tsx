@@ -92,17 +92,18 @@ export function ServicesOverview({
             <div className="space-y-4 p-6 sm:p-10 lg:col-span-6">
               <Text
                 variant="label"
-                className={isDark ? "text-brand-sand" : "text-brand-navy"}
+                className={isDark ? "text-brand-champagne" : "text-brand-bronze"}
               >
                 {featured.eyebrow}
               </Text>
               <Heading
                 as="h3"
                 size="lg"
+                tone={isDark ? "dark" : "light"}
                 className={cx(
                   "transition-colors",
                   isDark
-                    ? "text-canvas group-hover:text-brand-sand"
+                    ? "text-canvas group-hover:text-brand-champagne"
                     : "text-ink group-hover:text-brand-navy",
                 )}
               >
@@ -123,7 +124,7 @@ export function ServicesOverview({
               <span
                 aria-hidden="true"
                 className={cx(
-                  "inline-flex min-h-[44px] items-center gap-2 pt-2 font-display text-xs uppercase tracking-[0.12em] font-semibold",
+                  "inline-flex min-h-[44px] items-center gap-2 pt-2 font-display text-xs uppercase tracking-[0.14em] font-semibold",
                   isDark ? "text-canvas" : "text-brand-navy",
                 )}
               >

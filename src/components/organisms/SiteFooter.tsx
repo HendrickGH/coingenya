@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { buildWhatsAppUrl, normalizeHandle } from "@/lib/whatsapp";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
+import { EditorialText } from "@/components/atoms/EditorialText";
 import { Icon } from "@/components/atoms/Icon";
 import { Logo } from "@/components/atoms/Logo";
 import { Reveal } from "@/components/atoms/Reveal";
@@ -40,22 +41,25 @@ export function SiteFooter({ site }: SiteFooterProps) {
           className="grid grid-cols-1 gap-12 pb-14 md:grid-cols-12"
         >
           {/* Identidad y propósito */}
-          <StaggerItem variant="blur-up" className="space-y-5 md:col-span-4">
+          <StaggerItem
+            variant="blur-up"
+            className="space-y-5 border-t border-white/15 pt-6 md:col-span-4"
+          >
             <Logo src={site.logoDarkGround} alt={site.brandName} />
-            <Text variant="base" className="max-w-[36ch] text-canvas/80">
-              {site.valueStatement}
+            <Text variant="base" className="max-w-[34ch] text-canvas/85">
+              <EditorialText text={site.valueStatement} tone="dark" />
             </Text>
-            <Text variant="sm" className="text-brand-sand">
+            <Text variant="sm" className="text-brand-champagne">
               {site.coverage}
             </Text>
           </StaggerItem>
 
           {/* Rutas */}
-          <StaggerItem className="space-y-4 md:col-span-2">
+          <StaggerItem className="space-y-4 border-t border-white/15 pt-6 md:col-span-2">
             <Text variant="label" className="text-brand-sand">
               Navegación
             </Text>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-2.5 text-sm">
               {site.navigation.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -70,11 +74,11 @@ export function SiteFooter({ site }: SiteFooterProps) {
           </StaggerItem>
 
           {/* Sectores */}
-          <StaggerItem className="space-y-4 md:col-span-3">
+          <StaggerItem className="space-y-4 border-t border-white/15 pt-6 md:col-span-3">
             <Text variant="label" className="text-brand-sand">
               Sectores
             </Text>
-            <ul className="space-y-2.5 text-xs text-canvas/80">
+            <ul className="space-y-2.5 text-sm text-canvas/80">
               {site.sectors.map((sector) => (
                 <li key={sector}>{sector}</li>
               ))}
@@ -82,59 +86,75 @@ export function SiteFooter({ site }: SiteFooterProps) {
           </StaggerItem>
 
           {/* Contacto Directo */}
-          <StaggerItem variant="pop" className="md:col-span-3">
-            <div className="border border-white/10 bg-surface-elevated/60 p-5">
-              <div className="space-y-4">
-                <Text variant="label" className="text-brand-sand">
-                  Contacto Directo
-                </Text>
-                <div className="space-y-3 text-xs text-canvas/80">
-                  {site.directors.slice(0, 2).map((dir, idx) => (
-                    <div key={`${dir.email}-${idx}`} className="space-y-0.5">
-                      <p className="font-medium text-white">{dir.name}</p>
-                      <p className="tabular-nums text-canvas/70">{dir.phone}</p>
-                      <a
-                        href={`mailto:${dir.email}`}
-                        className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-brand-sand"
-                      >
-                        {dir.email}
-                      </a>
+          <StaggerItem
+            variant="pop"
+            className="border-t border-brand-champagne/40 bg-surface-elevated/55 px-6 pt-6 pb-6 md:col-span-3"
+          >
+            <div className="space-y-4">
+              <Text variant="label" className="text-brand-champagne">
+                Contacto Directo
+              </Text>
+              <div className="space-y-4 text-sm text-canvas/80">
+                {site.directors.slice(0, 2).map((dir, idx) => (
+                  <div key={`${dir.email}-${idx}`} className="space-y-1">
+                    <p className="font-display font-medium text-white">
+                      {dir.name}
+                    </p>
+                    <div className="flex flex-col text-xs tabular-nums text-canvas/75">
+                      {dir.phone
+                        .split("·")
+                        .map((part) => part.trim())
+                        .filter(Boolean)
+                        .map((phonePart, pIdx) => (
+                          <span
+                            key={`${phonePart}-${pIdx}`}
+                            className="whitespace-nowrap"
+                          >
+                            {phonePart}
+                          </span>
+                        ))}
                     </div>
-                  ))}
-                  <div className="pt-2">
-                    <Button
-                      href={whatsappUrl}
-                      external
-                      variant="inverse"
-                      size="sm"
-                      arrow
-                      className="w-full sm:w-auto"
+                    <a
+                      href={`mailto:${dir.email}`}
+                      className="inline-block text-xs underline decoration-white/30 underline-offset-4 transition-colors hover:text-brand-champagne"
                     >
-                      WhatsApp Comercial
-                    </Button>
+                      {dir.email}
+                    </a>
                   </div>
-                  <div className="flex flex-wrap gap-4 pt-2 text-[11px] text-canvas/70">
-                    {instagramHandle ? (
-                      <a
-                        href={`https://www.instagram.com/${instagramHandle}/`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-brand-sand"
-                      >
-                        IG: @{instagramHandle}
-                      </a>
-                    ) : null}
-                    {tiktokHandle ? (
-                      <a
-                        href={`https://www.tiktok.com/@${tiktokHandle}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-brand-sand"
-                      >
-                        TK: @{tiktokHandle}
-                      </a>
-                    ) : null}
-                  </div>
+                ))}
+                <div className="pt-1">
+                  <Button
+                    href={whatsappUrl}
+                    external
+                    variant="inverse"
+                    size="sm"
+                    arrow
+                    className="w-full sm:w-auto"
+                  >
+                    WhatsApp Comercial
+                  </Button>
+                </div>
+                <div className="flex flex-wrap gap-4 pt-1 text-xs text-canvas/75">
+                  {instagramHandle ? (
+                    <a
+                      href={`https://www.instagram.com/${instagramHandle}/`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-brand-champagne"
+                    >
+                      IG: @{instagramHandle}
+                    </a>
+                  ) : null}
+                  {tiktokHandle ? (
+                    <a
+                      href={`https://www.tiktok.com/@${tiktokHandle}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-brand-champagne"
+                    >
+                      TK: @{tiktokHandle}
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </div>
@@ -146,7 +166,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
         <Reveal
           variant="fade"
           delay={0.1}
-          className="flex flex-col items-start justify-between gap-4 pt-8 text-xs text-canvas/60 sm:flex-row sm:items-center"
+          className="flex flex-col items-start justify-between gap-4 pt-8 text-xs text-canvas/65 sm:flex-row sm:items-center"
         >
           <p>{site.copyright}</p>
           <motion.button
@@ -155,7 +175,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
             whileHover={prefersReducedMotion ? undefined : { y: -3 }}
             whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
             transition={OVERSHOOT_POP_SPRING}
-            className="group inline-flex min-h-[44px] items-center gap-2 font-display text-[11px] uppercase tracking-[0.14em] text-canvas/80 transition-colors hover:text-white cursor-pointer"
+            className="group inline-flex min-h-[44px] items-center gap-2 font-display text-xs uppercase tracking-[0.14em] text-canvas/85 transition-colors hover:text-brand-champagne cursor-pointer"
           >
             <span>Volver arriba</span>
             <Icon

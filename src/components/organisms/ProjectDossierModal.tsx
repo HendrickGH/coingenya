@@ -14,6 +14,7 @@ import { ModalShell } from "@/components/molecules/ModalShell";
 import { DynamicGallery } from "@/components/organisms/DynamicGallery";
 import { ImageLightbox } from "@/components/organisms/ImageLightbox";
 import { ARCHITECTURAL_EASE, TACTILE_SPRING } from "@/lib/motion/presets";
+import { stripEditorialMarkup } from "@/lib/typography/editorial-spans";
 import type { ProjectItem } from "@/types/content";
 
 interface ProjectDossierModalProps {
@@ -59,8 +60,9 @@ export function ProjectDossierModal({
   const active = project ?? renderedProject;
   const isOpen = Boolean(project);
 
+  const cleanTitle = active ? stripEditorialMarkup(active.title) : "";
   const whatsappText = active
-    ? `Hola Coingenya, me interesa cotizar un proyecto similar a "${active.title}".`
+    ? `Hola Coingenya, me interesa cotizar un proyecto similar a "${cleanTitle}".`
     : "";
 
   const heroMedia = active?.wideCoverImage ?? active?.coverImage;
@@ -72,7 +74,7 @@ export function ProjectDossierModal({
         onClose={handleClose}
         onExitComplete={handleExitComplete}
         dialogKey={active?.slug ?? "dossier"}
-        title={active?.title ?? "Expediente de proyecto"}
+        title={cleanTitle || "Expediente de proyecto"}
         variant="fullscreen"
       >
         {active ? (
@@ -143,10 +145,10 @@ export function ProjectDossierModal({
                 className="grid grid-cols-1 gap-10 lg:grid-cols-12"
               >
                 <div className="space-y-4 lg:col-span-8">
-                  <Text variant="label" className="text-brand-navy">
+                  <Text variant="label" className="text-brand-bronze">
                     {active.categoryLabel} · {active.location}
                   </Text>
-                  <Heading as="h2" size="display">
+                  <Heading as="h2" size="page" tone="light">
                     {active.title}
                   </Heading>
                   <Text variant="lede" className="text-ink-muted">
@@ -155,7 +157,7 @@ export function ProjectDossierModal({
                 </div>
 
                 {/* Ficha técnica lateral */}
-                <aside className="bg-bone p-6 sm:p-8 lg:col-span-4">
+                <aside className="border-t-2 border-brand-navy bg-ivory p-6 sm:p-8 lg:col-span-4">
                   <Text variant="label" className="mb-4 block text-brand-navy">
                     Ficha Técnica
                   </Text>

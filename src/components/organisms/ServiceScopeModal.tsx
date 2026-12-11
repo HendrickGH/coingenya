@@ -10,6 +10,7 @@ import { Photo } from "@/components/atoms/Photo";
 import { Text } from "@/components/atoms/Text";
 import { ModalShell } from "@/components/molecules/ModalShell";
 import { ARCHITECTURAL_EASE, TACTILE_SPRING } from "@/lib/motion/presets";
+import { stripEditorialMarkup } from "@/lib/typography/editorial-spans";
 import type { ServiceItem } from "@/types/content";
 
 interface ServiceScopeModalProps {
@@ -45,8 +46,9 @@ export function ServiceScopeModal({
   const active = service ?? renderedService;
   const isOpen = Boolean(service);
 
+  const cleanTitle = active ? stripEditorialMarkup(active.title) : "";
   const whatsappText = active
-    ? `Hola Coingenya, requiero información técnica sobre ${active.title}.`
+    ? `Hola Coingenya, requiero información técnica sobre ${cleanTitle}.`
     : "";
 
   return (
@@ -55,15 +57,15 @@ export function ServiceScopeModal({
       onClose={onClose}
       onExitComplete={handleExitComplete}
       dialogKey={active?.slug ?? "service"}
-      title={active?.title ?? "Alcances del servicio"}
+      title={cleanTitle || "Alcances del servicio"}
     >
       {active ? (
         <div className="space-y-6 pr-6 sm:pr-0">
           <div className="space-y-2">
-            <Text variant="label" className="text-brand-navy">
+            <Text variant="label" className="text-brand-bronze">
               {active.eyebrow}
             </Text>
-            <Heading as="h3" size="xl">
+            <Heading as="h3" size="xl" tone="light">
               {active.title}
             </Heading>
           </div>
@@ -95,7 +97,7 @@ export function ServiceScopeModal({
               {active.details}
             </Text>
 
-            <div className="bg-bone p-6">
+            <div className="border-t-2 border-brand-navy bg-ivory p-6">
               <Text variant="label" className="mb-4 block text-brand-navy">
                 Alcances y entregables incluidos
               </Text>
@@ -103,11 +105,11 @@ export function ServiceScopeModal({
                 {active.deliverables.map((item, idx) => (
                   <li
                     key={`${item}-${idx}`}
-                    className="flex items-start gap-2.5 text-sm text-ink"
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-ink"
                   >
                     <AnimatedCheck
                       delay={0.05 * idx}
-                      className="mt-0.5 text-brand-navy"
+                      className="mt-1 text-brand-navy"
                     />
                     <span>{item}</span>
                   </li>

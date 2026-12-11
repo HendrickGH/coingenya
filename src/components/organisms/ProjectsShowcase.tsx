@@ -158,21 +158,36 @@ export function ProjectsShowcase({
                   delayChildren={0.03}
                   className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2"
                 >
-                  {visibleProjects.map((project, idx) => (
-                    <StaggerItem key={project.slug} variant="blur-up">
-                      <ProjectCard
-                        project={project}
-                        aspect={idx < 2 ? "16/10" : "4/3"}
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        sharedLayout
-                        reveal={PROJECT_REVEALS[idx % PROJECT_REVEALS.length]}
-                        revealDelay={Math.min(idx * 0.08, 0.24)}
-                        revealTrigger={hasFiltered ? "mount" : "inView"}
-                        parallax
-                        onSelect={setActiveProject}
-                      />
-                    </StaggerItem>
-                  ))}
+                  {visibleProjects.map((project, idx) => {
+                    const isLeadWide =
+                      mode === "catalog" &&
+                      visibleProjects.length % 2 === 1 &&
+                      idx === 0;
+                    return (
+                      <StaggerItem
+                        key={project.slug}
+                        variant="blur-up"
+                        className={isLeadWide ? "md:col-span-2" : undefined}
+                      >
+                        <ProjectCard
+                          project={project}
+                          layout={isLeadWide ? "horizontal" : "vertical"}
+                          aspect={mode === "featured" ? "16/10" : "4/3"}
+                          sizes={
+                            isLeadWide
+                              ? "(max-width: 768px) 100vw, 60vw"
+                              : "(max-width: 768px) 100vw, 50vw"
+                          }
+                          sharedLayout
+                          reveal={PROJECT_REVEALS[idx % PROJECT_REVEALS.length]}
+                          revealDelay={Math.min(idx * 0.08, 0.24)}
+                          revealTrigger={hasFiltered ? "mount" : "inView"}
+                          parallax
+                          onSelect={setActiveProject}
+                        />
+                      </StaggerItem>
+                    );
+                  })}
                 </StaggerGroup>
               </motion.div>
             </AnimatePresence>

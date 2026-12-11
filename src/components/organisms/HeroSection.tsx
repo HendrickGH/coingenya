@@ -134,15 +134,15 @@ export function HeroSection({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/60 to-ink/40"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/68 to-ink/45"
       />
 
       {/* Contenido en primer plano con planos Parallax independientes y Mask + Blur reveal */}
       <Container className="relative z-10 w-full">
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
           <motion.div
             style={reduceMotion ? undefined : { y: fgLeftY, opacity: fgOpacity }}
-            className="space-y-4 will-change-transform lg:col-span-8"
+            className="space-y-4 will-change-transform lg:col-span-7"
           >
             <Reveal trigger="mount" variant="left" delay={0.04}>
               <Text as="p" variant="eyebrow" className="text-brand-sand">
@@ -152,11 +152,13 @@ export function HeroSection({
 
             <Heading
               as="h1"
-              size={isHome ? "display" : "xl"}
-              className="max-w-[20ch] text-white"
+              size={isHome ? "display" : "page"}
+              tone="dark"
+              className="max-w-[19ch] text-white"
             >
               <MaskText
                 text={headline}
+                tone="dark"
                 trigger="mount"
                 delay={0.08}
                 stagger={0.032}
@@ -166,7 +168,7 @@ export function HeroSection({
 
           <motion.div
             style={reduceMotion ? undefined : { y: fgRightY, opacity: fgOpacity }}
-            className="space-y-6 will-change-transform lg:col-span-4"
+            className="space-y-6 border-t border-white/15 pt-6 will-change-transform lg:col-span-5 lg:border-t-0 lg:border-l lg:border-white/15 lg:pt-0 lg:pl-8"
           >
             <Reveal trigger="mount" variant="blur-up" delay={0.18}>
               <Text variant="base" className="text-white/90">
@@ -193,10 +195,14 @@ export function HeroSection({
               <Reveal trigger="mount" variant="fade" delay={0.32}>
                 <div
                   aria-label="Obra destacada en portada"
-                  className="space-y-2.5 pt-2"
+                  className="space-y-3 pt-2"
                 >
-                  <div className="flex items-center text-[11px] uppercase tracking-[0.14em] text-white/80">
+                  <div className="flex items-center justify-between gap-4 font-display text-xs uppercase tracking-[0.14em] text-white/85">
                     <TextMorph text={activeCaption} />
+                    <span className="shrink-0 font-editorial italic text-sm normal-case tracking-normal tabular-nums text-brand-champagne">
+                      {String(activeSlide + 1).padStart(2, "0")} /{" "}
+                      {String(mediaList.length).padStart(2, "0")}
+                    </span>
                   </div>
 
                   <LayoutGroup id={`hero-slide-dots-${heroGroupId}`}>

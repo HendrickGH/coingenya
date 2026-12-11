@@ -130,23 +130,25 @@ export function SiteHeader({ site }: SiteHeaderProps) {
         ref={headerRef}
         className={cx(
           "sticky top-0 z-40 w-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          scrolled ? "bg-canvas/98 backdrop-blur-sm" : "bg-canvas",
+          scrolled
+            ? "border-b border-bone-line bg-canvas/98 backdrop-blur-sm"
+            : "bg-canvas",
           hidden && "-translate-y-full",
         )}
       >
       {/* Franja superior institucional */}
       <div className="bg-ink text-canvas">
-        <Container className="flex h-9 items-center justify-between text-[11px] tracking-[0.1em]">
-          <span className="truncate font-display uppercase text-brand-sand">
+        <Container className="flex h-10 items-center justify-between font-display text-xs tracking-[0.12em]">
+          <span className="truncate uppercase text-brand-champagne">
             {site.tagline}
           </span>
           <div className="hidden items-center gap-6 sm:flex">
             {primaryPhone ? (
               <a
                 href={`tel:${primaryPhone.replace(/[^+\d]/g, "")}`}
-                className="inline-flex items-center gap-1.5 text-canvas/85 hover:text-white transition-colors tabular-nums"
+                className="inline-flex items-center gap-1.5 text-canvas/85 transition-colors hover:text-white tabular-nums"
               >
-                <Icon name="phone" className="h-3 w-3" />
+                <Icon name="phone" className="h-3.5 w-3.5" />
                 <span>{primaryPhone}</span>
               </a>
             ) : null}
@@ -157,9 +159,9 @@ export function SiteHeader({ site }: SiteHeaderProps) {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-canvas/85 hover:text-brand-sand transition-colors"
+              className="inline-flex items-center gap-1.5 border-l border-white/15 pl-6 text-canvas/85 transition-colors hover:text-brand-champagne"
             >
-              <Icon name="whatsapp" className="h-3 w-3" />
+              <Icon name="whatsapp" className="h-3.5 w-3.5" />
               <span>WhatsApp Directo</span>
             </a>
           </div>
@@ -312,7 +314,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
               >
                 Solicitar Evaluación
               </Button>
-              <p className="text-xs text-canvas/70">{site.coverage}</p>
+              <p className="text-sm text-canvas/75">{site.coverage}</p>
             </motion.div>
           </motion.div>
         ) : null}
