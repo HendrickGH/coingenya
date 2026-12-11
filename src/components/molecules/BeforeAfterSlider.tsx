@@ -50,6 +50,7 @@ export function BeforeAfterSlider({
   const inView = useInView(containerRef, { once: true, amount: "some" });
   const prefersReducedMotion = useReducedMotion();
   const hasInteracted = useRef(false);
+  const teaserAnimRef = useRef<{ stop: () => void } | null>(null);
   const [dragging, setDragging] = useState(false);
   const [ariaPercent, setAriaPercent] = useState(52);
 
@@ -66,15 +67,24 @@ export function BeforeAfterSlider({
       ease: ARCHITECTURAL_EASE,
       onComplete: () => {
         if (hasInteracted.current) return;
-        animate(percent, 52, {
+        const c2 = animate(percent, 52, {
           duration: 0.78,
           ease: ARCHITECTURAL_EASE,
         });
+        teaserAnimRef.current = c2;
       },
     });
+    teaserAnimRef.current = c1;
 
-    return () => c1.stop();
+    return () => {
+      teaserAnimRef.current?.stop();
+    };
   }, [inView, percent, prefersReducedMotion]);
+
+  const stopTeaser = () => {
+    hasInteracted.current = true;
+    teaserAnimRef.current?.stop();
+  };
 
   const updateFromClientX = (clientX: number) => {
     const el = containerRef.current;
@@ -87,7 +97,7 @@ export function BeforeAfterSlider({
   };
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    hasInteracted.current = true;
+    stopTeaser();
     setDragging(true);
     e.currentTarget.setPointerCapture(e.pointerId);
     const val = updateFromClientX(e.clientX);
@@ -107,13 +117,13 @@ export function BeforeAfterSlider({
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowLeft") {
       e.preventDefault();
-      hasInteracted.current = true;
+      stopTeaser();
       const next = Math.max(6, Math.round(percent.get() - 5));
       percent.set(next);
       setAriaPercent(next);
     } else if (e.key === "ArrowRight") {
       e.preventDefault();
-      hasInteracted.current = true;
+      stopTeaser();
       const next = Math.min(94, Math.round(percent.get() + 5));
       percent.set(next);
       setAriaPercent(next);
