@@ -9,6 +9,7 @@ Contrato raíz para cualquier agente o desarrollador que trabaje en este reposit
 | [docs/commit.md](docs/commit.md) | Control de versiones | Commits atómicos por unidad de trabajo en formato Conventional Commits, sin atribución de IA. |
 | [docs/design.md](docs/design.md) | Sistema visual y motion | Paleta oficial Coingenya, tipografía `Space Grotesk` + `Inter`, geometría ortogonal `0px` y vocabulario de animación. |
 | [docs/atomicdesign.md](docs/atomicdesign.md) | Arquitectura de componentes | Jerarquía estricta en 4 capas (`atoms` → `molecules` → `organisms` → `templates`) y patrón DRY con props dinámicas. |
+| [docs/COTIZADOR.md](docs/COTIZADOR.md) | Cotizador paramétrico | Reglas de negocio, scoring de leads (`CALIENTE`/`TIBIO`/`FRIO`) y calibración pendiente en fase Beta. |
 
 ---
 
@@ -19,7 +20,7 @@ Contrato raíz para cualquier agente o desarrollador que trabaje en este reposit
 - **Animación:** Híbrido ligero con CSS/Tailwind + `motion` (`framer-motion` v12 / `motion/react`) aislada en Client Components puntuales (`PinnedMethodology`, `NumberTicker`, modales), respetando `prefers-reduced-motion`.
 - **CMS:** **Sveltia CMS** (`@sveltia/cms` instalado como dependencia npm en `package.json`, sin CDN externo; bundle copiado a `public/admin/vendor/` mediante `predev` y `prebuild`).
 - **Hosting y OAuth:** **Cloudflare Pages** con **Cloudflare Pages Functions** en `functions/api/auth.ts` y `functions/api/callback.ts` para OAuth con GitHub.
-- **Contacto Placeholder:** `@emailjs/browser` (`NEXT_PUBLIC_EMAILJS_*`) + enlace dinámico a WhatsApp. El cotizador paramétrico queda fuera de alcance para una fase posterior.
+- **Contacto Placeholder y Cotizador Paramétrico:** `@emailjs/browser` (`NEXT_PUBLIC_EMAILJS_*`) + enlace dinámico a WhatsApp. El cotizador dinámico (`src/lib/estimator/` + `EstimatorWizard.tsx`) opera como filtro inicial de leads con tarifas referenciales sujetas a calibración (ver [docs/COTIZADOR.md](docs/COTIZADOR.md)).
 - **Pipeline de Imágenes:** `ImageMagick` (`magick`) procesando fuentes hacia `images-optimizado/` (AVIF `q62` + variantes `480` / `960`), sincronizado a `public/images/catalog/` en `prebuild` y servido vía *custom loader* de `next/image` (`src/lib/image/loader.ts`).
 
 ---

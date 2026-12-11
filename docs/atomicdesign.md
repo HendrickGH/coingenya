@@ -63,7 +63,8 @@ atoms  ──▶  molecules  ──▶  organisms  ──▶  templates  ──�
 - `ProjectDossierModal.tsx` & `ServiceScopeModal.tsx` & `ImageLightbox.tsx`.
 - `SiteHeader.tsx`, `SiteFooter.tsx`, `WhatsAppFloat.tsx`.
 - `MetricsBand.tsx`, `ServicesOverview.tsx`, `CapabilitiesStrip.tsx`, `ProjectsShowcase.tsx`, `AlliancesBand.tsx`, `TestimonialsBand.tsx`, `TechnicalPillars.tsx`.
-- `ContactForm.tsx`: Cliente EmailJS + selector de servicio/alcance + enlace dinámico a WhatsApp.
+- `ContactForm.tsx`: Cliente EmailJS + selector de servicio/alcance/tenencia + bloque de certidumbre y enlace dinámico a WhatsApp.
+- `EstimatorWizard.tsx`, `EstimatorModal.tsx`, `ContactHub.tsx` & `FaqBand.tsx`: Cotizador paramétrico de 5 pasos (modal desde Navbar y vista en `/` y `/contacto`) y preguntas frecuentes con schema `FAQPage`.
 
 ### `templates/`
 - `SiteChrome.tsx`, `LandingTemplate.tsx`, `AboutTemplate.tsx`, `ServicesTemplate.tsx`, `ProjectsTemplate.tsx`, `TechnicalTemplate.tsx`, `ContactTemplate.tsx`.
