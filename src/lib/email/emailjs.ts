@@ -15,17 +15,17 @@ export type EmailSendResult =
   | { ok: false; reason: "missing_config" | "request_failed"; message: string };
 
 /**
- * Envía una solicitud de proyecto usando `@emailjs/browser`.
- * Lee variables `NEXT_PUBLIC_EMAILJS_*` inyectadas en build time.
+ * Helper compartido para invocar `@emailjs/browser` usando variables `NEXT_PUBLIC_EMAILJS_*`.
  */
-export async function sendContactEmail(
-  payload: ContactSubmissionPayload,
+async function dispatchEmailJS(
+  templateId: string | undefined,
+  templateParams: Record<string, string>,
 ): Promise<EmailSendResult> {
   const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID?.trim();
-  const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID?.trim();
   const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY?.trim();
+  const resolvedTemplateId = templateId?.trim();
 
-  if (!serviceId || !templateId || !publicKey) {
+  if (!serviceId || !resolvedTemplateId || !publicKey) {
     return {
       ok: false,
       reason: "missing_config",
@@ -35,20 +35,9 @@ export async function sendContactEmail(
   }
 
   try {
-    await emailjs.send(
-      serviceId,
-      templateId,
-      {
-        from_name: payload.name,
-        reply_to: payload.email,
-        phone: payload.phone,
-        client_segment: payload.segment,
-        service_interest: payload.service,
-        timeline: payload.timeline,
-        message: payload.message,
-      },
-      { publicKey },
-    );
+    await emailjs.send(serviceId, resolvedTemplateId, templateParams, {
+      publicKey,
+    });
 
     return { ok: true };
   } catch (error) {
@@ -61,4 +50,34 @@ export async function sendContactEmail(
           : "No fue posible enviar la solicitud en este momento.",
     };
   }
+}
+
+/**
+ * Envía una solicitud de proyecto usando `@emailjs/browser`.
+ * Lee variables `NEXT_PUBLIC_EMAILJS_*` inyectadas en build time.
+ */
+export async function sendContactEmail(
+  payload: ContactSubmissionPayload,
+): Promise<EmailSendResult> {
+  return dispatchEmailJS(process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID, {
+    from_name: payload.name,
+    reply_to: payload.email,
+    phone: payload.phone,
+    client_segment: payload.segment,
+    service_interest: payload.service,
+    timeline: payload.timeline,
+    message: payload.message,
+  });
+}
+
+/**
+ * Envía el payload parametrizado del Cotizador Dinámico por EmailJS sin bloquear el resultado en pantalla.
+ */
+export async function sendEstimatorEmail(
+  templateParams: Record<string, string>,
+): Promise<EmailSendResult> {
+  const templateId =
+    process.env.NEXT_PUBLIC_EMAILJS_ESTIMATOR_TEMPLATE_ID ||
+    process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+  return dispatchEmailJS(templateId, templateParams);
 }
