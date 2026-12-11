@@ -1,4 +1,5 @@
 import { cx } from "@/lib/cx";
+import { Heading } from "@/components/atoms/Heading";
 import { NumberTicker } from "@/components/atoms/NumberTicker";
 import { Text } from "@/components/atoms/Text";
 import type { MetricItem } from "@/types/content";
@@ -22,12 +23,14 @@ export function StatItem({
   return (
     <div
       className={cx(
-        "flex flex-col justify-between p-6 sm:p-7",
-        isDark ? "bg-surface-elevated" : "bg-canvas",
+        "flex flex-col justify-between border-t-2 p-6 sm:p-7",
+        isDark
+          ? "border-brand-champagne/45 bg-surface-elevated"
+          : "border-brand-bronze/45 bg-canvas",
         className,
       )}
     >
-      <div className="space-y-2">
+      <div className="space-y-3">
         <Text
           as="span"
           variant="label"
@@ -35,11 +38,10 @@ export function StatItem({
         >
           {metric.label}
         </Text>
-        <div
-          className={cx(
-            "text-3xl font-semibold sm:text-4xl",
-            isDark ? "text-canvas" : "text-ink",
-          )}
+        <Heading
+          as="div"
+          size="stat"
+          className={isDark ? "text-canvas" : "text-ink"}
         >
           {metric.isYear ? (
             <span className="font-display tabular-nums">
@@ -54,23 +56,23 @@ export function StatItem({
               suffix={metric.suffix}
             />
           )}
-        </div>
+        </Heading>
       </div>
 
-      <div className="mt-4 space-y-2">
+      <div className="mt-5 space-y-2.5">
         <Text
           variant="sm"
-          className={isDark ? "text-canvas/75" : "text-ink-muted"}
+          className={isDark ? "text-canvas/80" : "text-ink-muted"}
         >
           {metric.detail}
         </Text>
         {metric.isPlaceholder ? (
           <span
             className={cx(
-              "inline-block px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.1em]",
+              "inline-block border-l-2 px-2.5 py-1 text-xs font-medium tracking-[0.04em]",
               isDark
-                ? "bg-ink text-brand-sand"
-                : "bg-bone text-ink-muted",
+                ? "border-brand-champagne bg-ink text-brand-champagne"
+                : "border-brand-bronze bg-ivory text-brand-bronze",
             )}
           >
             Pendiente de validación cliente

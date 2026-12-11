@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { cx } from "@/lib/cx";
+import { Heading } from "@/components/atoms/Heading";
 import { Rule } from "@/components/atoms/Rule";
 import { Text } from "@/components/atoms/Text";
 import { ARCHITECTURAL_EASE, VIEWPORT_ONCE } from "@/lib/motion/presets";
@@ -25,22 +26,22 @@ export function TestimonialCard({
   return (
     <article
       className={cx(
-        "flex h-full flex-col justify-between bg-bone p-7 sm:p-8",
+        "flex h-full flex-col justify-between border-t-2 border-brand-bronze/35 bg-ivory p-7 sm:p-8",
         className,
       )}
     >
-      <div className="space-y-4">
+      <div className="space-y-5">
         <div className="flex items-center justify-between gap-4">
           <svg
             aria-hidden="true"
             viewBox="0 0 28 20"
             fill="none"
-            className="h-5 w-7 text-brand-navy"
+            className="h-5 w-7 text-brand-bronze"
           >
             <motion.path
               d="M2 18V9L8 2M15 18V9L21 2"
               stroke="currentColor"
-              strokeWidth={2}
+              strokeWidth={1.75}
               strokeLinecap="square"
               initial={
                 prefersReducedMotion ? false : { pathLength: 0, opacity: 0.3 }
@@ -52,25 +53,25 @@ export function TestimonialCard({
           </svg>
 
           {testimonial.isPlaceholder ? (
-            <span className="inline-block bg-canvas px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-navy">
-              Pendiente de validación cliente
+            <span className="inline-block border-l-2 border-brand-bronze bg-canvas px-2.5 py-1 text-xs font-medium tracking-[0.04em] text-brand-bronze">
+              Pendiente de validación
             </span>
           ) : null}
         </div>
 
-        <Text as="blockquote" variant="lg" className="text-ink">
+        <Text as="blockquote" variant="quote" className="text-ink">
           “{testimonial.quote}”
         </Text>
       </div>
 
       <footer className="mt-8 space-y-2">
         <Rule className="mb-4" />
-        <p className="font-display text-sm font-semibold text-ink">
+        <Heading as="p" size="sm" className="text-ink">
           {testimonial.author}
-        </p>
-        <p className="text-xs text-ink-muted">
+        </Heading>
+        <Text variant="sm" className="text-ink-muted">
           {testimonial.role} · {testimonial.company}
-        </p>
+        </Text>
         {testimonial.projectRef ? (
           <Text variant="label" className="pt-1 text-brand-navy">
             {testimonial.projectRef}

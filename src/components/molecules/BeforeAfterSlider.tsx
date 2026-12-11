@@ -189,15 +189,15 @@ export function BeforeAfterSlider({
       </div>
 
       {/* Barra técnica de comparativa debajo de la imagen */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-[11px] uppercase tracking-[0.12em]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs uppercase tracking-[0.12em]">
         <div className="flex items-center gap-3">
           <span className="font-display font-medium text-canvas">
             {beforeLabel}
           </span>
-          <span aria-hidden="true" className="text-brand-sand">
+          <span aria-hidden="true" className="text-brand-champagne">
             ⇄
           </span>
-          <span className="font-display font-medium text-brand-sand">
+          <span className="font-display font-medium text-brand-champagne">
             {afterLabel}
           </span>
         </div>
@@ -206,10 +206,10 @@ export function BeforeAfterSlider({
           <button
             type="button"
             onClick={onInspect}
-            className="inline-flex min-h-[36px] items-center gap-1.5 bg-surface-elevated px-3 py-1 font-display text-[10px] font-semibold text-canvas transition-colors hover:bg-brand-navy cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 bg-surface-elevated px-4 py-2 font-display text-xs font-semibold uppercase tracking-[0.12em] text-canvas transition-colors hover:bg-brand-navy cursor-pointer"
           >
             <span>Ampliar comparativa</span>
-            <Icon name="arrow-right" className="h-3 w-3" />
+            <Icon name="arrow-right" className="h-3.5 w-3.5" />
           </button>
         ) : null}
       </div>

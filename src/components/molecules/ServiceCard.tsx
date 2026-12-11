@@ -38,8 +38,8 @@ export function ServiceCard({
   const isDark = tone === "dark";
 
   const surfaceClass = isDark
-    ? "border border-white/10 bg-surface-elevated"
-    : "border border-bone-line bg-canvas";
+    ? "border border-white/10 border-t-2 border-t-transparent bg-surface-elevated transition-colors duration-300 hover:border-t-brand-champagne"
+    : "border border-bone-line border-t-2 border-t-transparent bg-canvas transition-colors duration-300 hover:border-t-brand-navy";
 
   const cardInner = (
     <>
@@ -66,21 +66,22 @@ export function ServiceCard({
         />
       </motion.div>
 
-      <div className="flex flex-1 flex-col justify-between gap-4 p-6 sm:p-8">
+      <div className="flex flex-1 flex-col justify-between gap-5 p-6 sm:p-8">
         <div className="space-y-3">
           <Text
             variant="label"
-            className={isDark ? "text-brand-sand" : "text-brand-navy"}
+            className={isDark ? "text-brand-champagne" : "text-brand-bronze"}
           >
             {service.eyebrow}
           </Text>
           <Heading
             as="h3"
             size="lg"
+            tone={tone}
             className={cx(
               "transition-colors",
               isDark
-                ? "text-canvas group-hover:text-brand-sand"
+                ? "text-canvas group-hover:text-brand-champagne"
                 : "text-ink group-hover:text-brand-navy",
             )}
           >
@@ -97,7 +98,7 @@ export function ServiceCard({
             )}
           </Heading>
           <Text
-            variant="base"
+            variant="sm"
             className={isDark ? "text-canvas/80" : "text-ink-muted"}
           >
             {service.summary}
@@ -108,7 +109,7 @@ export function ServiceCard({
           <span
             aria-hidden="true"
             className={cx(
-              "inline-flex min-h-[44px] items-center gap-2 font-display text-xs uppercase tracking-[0.12em] font-semibold",
+              "inline-flex min-h-[44px] items-center gap-2 font-display text-xs uppercase tracking-[0.14em] font-semibold",
               isDark ? "text-canvas" : "text-brand-navy",
             )}
           >

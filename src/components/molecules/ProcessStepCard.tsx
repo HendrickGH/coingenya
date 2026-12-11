@@ -66,11 +66,11 @@ export function ProcessStepCard({
       ) : null}
 
       <div className="flex items-center justify-between gap-4">
-        <div className="flex items-baseline gap-4">
+        <div className="flex items-center gap-4">
           <span
             className={cx(
-              "font-display text-2xl font-semibold tabular-nums transition-colors duration-300 sm:text-3xl",
-              active ? "text-brand-navy" : "text-brand-sand-muted",
+              "font-editorial italic text-3xl leading-none tabular-nums transition-colors duration-300 sm:text-[2.25rem]",
+              active ? "text-brand-navy" : "text-brand-bronze",
             )}
           >
             {step.stepNumber}
@@ -89,7 +89,7 @@ export function ProcessStepCard({
             aria-hidden="true"
             animate={{ rotate: isOpen ? 180 : 0 }}
             transition={{ duration: 0.25, ease: ARCHITECTURAL_EASE }}
-            className="inline-flex h-7 w-7 items-center justify-center text-ink-muted"
+            className="inline-flex h-9 w-9 items-center justify-center text-ink-muted"
           >
             <Icon name="chevron-down" className="h-4 w-4" />
           </motion.span>
@@ -99,7 +99,7 @@ export function ProcessStepCard({
       <Heading
         as="h3"
         size="lg"
-        className={cx("mt-3", active ? "text-ink" : "text-ink/80")}
+        className={cx("mt-3.5", active ? "text-ink" : "text-ink/85")}
       >
         <button
           type="button"
@@ -113,7 +113,7 @@ export function ProcessStepCard({
       </Heading>
 
       <Text
-        variant="base"
+        variant="sm"
         className={cx("mt-3", active ? "text-ink-muted" : "text-ink-muted/85")}
       >
         {step.description}
@@ -138,13 +138,13 @@ export function ProcessStepCard({
             transition={{ duration: 0.34, ease: ARCHITECTURAL_EASE }}
             className="overflow-hidden"
           >
-            <div className="mt-5 space-y-2 border-t border-bone-line/70 pt-4">
+            <div className="mt-5 space-y-2.5 border-t border-bone-line/70 pt-4">
               {step.deliverables.map((item, idx) => (
                 <li
                   key={`${item}-${idx}`}
-                  className="flex items-start gap-2.5 text-xs sm:text-[13px] text-ink"
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-ink"
                 >
-                  <AnimatedCheck delay={0.05 * idx} className="mt-0.5" />
+                  <AnimatedCheck delay={0.05 * idx} className="mt-1" />
                   <span>{item}</span>
                 </li>
               ))}

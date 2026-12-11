@@ -53,12 +53,13 @@ export function SectionHeading({
         <Heading
           as={as}
           size="xl"
+          tone={tone}
           className={cx(
             "max-w-[26ch]",
             isDark ? "text-canvas" : "text-ink",
           )}
         >
-          <MaskText text={heading} />
+          <MaskText text={heading} tone={tone} />
         </Heading>
 
         {body ? (

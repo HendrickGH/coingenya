@@ -79,15 +79,20 @@ export function Tabs<T extends string>({
               onKeyDown={(e) => handleKeyDown(e, idx)}
               whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
               className={cx(
-                "relative inline-flex min-h-[44px] items-center gap-2 pb-1 font-display text-xs uppercase tracking-[0.14em] transition-colors duration-200 cursor-pointer",
+                "relative inline-flex min-h-[44px] items-center gap-2 pb-1 font-display text-xs font-medium uppercase tracking-[0.14em] transition-colors duration-200 cursor-pointer",
                 selected
-                  ? "font-semibold text-brand-navy"
+                  ? "text-brand-navy"
                   : "text-ink-muted hover:text-ink",
               )}
             >
               <span>{tab.label}</span>
               {tab.count !== undefined ? (
-                <span className="tabular-nums text-[11px] text-ink-muted">
+                <span
+                  className={cx(
+                    "tabular-nums text-xs",
+                    selected ? "text-brand-bronze" : "text-ink-muted",
+                  )}
+                >
                   {tab.count}
                 </span>
               ) : null}
