@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import { ContactTemplate } from "@/components/templates/ContactTemplate";
-import {
-  getAlliances,
-  getContactContent,
-  getHomeContent,
-  getSiteConfig,
-} from "@/lib/content";
+import { getContactContent, getSiteConfig } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contacto y Evaluación de Proyecto",
@@ -19,15 +14,6 @@ export const metadata: Metadata = {
 export default function ContactoPage() {
   const site = getSiteConfig();
   const contact = getContactContent();
-  const alliances = getAlliances();
-  const home = getHomeContent();
 
-  return (
-    <ContactTemplate
-      site={site}
-      contact={contact}
-      alliances={alliances}
-      sectionsCopy={home.sectionsCopy}
-    />
-  );
+  return <ContactTemplate site={site} contact={contact} />;
 }

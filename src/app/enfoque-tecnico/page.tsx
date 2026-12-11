@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { TechnicalTemplate } from "@/components/templates/TechnicalTemplate";
-import {
-  getHomeContent,
-  getMethodologySteps,
-  getTechnicalContent,
-} from "@/lib/content";
+import { getTechnicalContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Enfoque Técnico y Sustentabilidad",
@@ -17,14 +13,6 @@ export const metadata: Metadata = {
 
 export default function EnfoqueTecnicoPage() {
   const technical = getTechnicalContent();
-  const methodology = getMethodologySteps();
-  const home = getHomeContent();
 
-  return (
-    <TechnicalTemplate
-      technical={technical}
-      methodology={methodology}
-      sectionsCopy={home.sectionsCopy}
-    />
-  );
+  return <TechnicalTemplate technical={technical} />;
 }

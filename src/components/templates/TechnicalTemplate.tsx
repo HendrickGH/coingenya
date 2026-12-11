@@ -1,26 +1,15 @@
 import { HeroSection } from "@/components/organisms/HeroSection";
-import { PinnedMethodology } from "@/components/organisms/PinnedMethodology";
 import { TechnicalPillars } from "@/components/organisms/TechnicalPillars";
-import type {
-  HomePageContent,
-  MethodologyStep,
-  TechnicalPageContent,
-} from "@/types/content";
+import type { TechnicalPageContent } from "@/types/content";
 
 interface TechnicalTemplateProps {
   technical: TechnicalPageContent;
-  methodology: MethodologyStep[];
-  sectionsCopy: HomePageContent["sectionsCopy"];
 }
 
 /**
  * Plantilla de `/enfoque-tecnico`: preconstrucción BIM, MEP, sustentabilidad y biofilia.
  */
-export function TechnicalTemplate({
-  technical,
-  methodology,
-  sectionsCopy,
-}: TechnicalTemplateProps) {
+export function TechnicalTemplate({ technical }: TechnicalTemplateProps) {
   return (
     <>
       <HeroSection
@@ -37,14 +26,8 @@ export function TechnicalTemplate({
         body={technical.introBody}
         disciplines={technical.disciplines}
         tone="canvas"
-      />
-
-      <PinnedMethodology
-        eyebrow={sectionsCopy.methodologyEyebrow}
-        heading={sectionsCopy.methodologyHeading}
-        body={sectionsCopy.methodologyBody}
-        steps={methodology}
-        tone="bone"
+        ctaLabel="Ver metodología de obra"
+        ctaHref="/nosotros#metodologia"
       />
     </>
   );
