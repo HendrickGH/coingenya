@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Newsreader, Space_Grotesk } from "next/font/google";
 import { SiteChrome } from "@/components/templates/SiteChrome";
 import { getSiteConfig } from "@/lib/content";
+import { stripEditorialMarkup } from "@/lib/typography/editorial-spans";
 import { normalizeHandle } from "@/lib/whatsapp";
 import "./globals.css";
 
@@ -14,6 +15,14 @@ const inter = Inter({
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -74,7 +83,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: site.brandName,
-    description: site.valueStatement,
+    description: stripEditorialMarkup(site.valueStatement),
     url: SITE_URL,
     areaServed: "MX",
     telephone: site.directors[0]?.phone.split("·")[0]?.trim(),
@@ -85,7 +94,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${spaceGrotesk.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${newsreader.variable}`}
     >
       <body className="min-h-screen bg-canvas text-ink antialiased">
         <a

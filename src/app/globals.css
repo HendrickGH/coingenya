@@ -3,11 +3,13 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-newsreader), Georgia, Cambria, serif;
 }
 
 @theme {
   /* Paleta canónica Coingenya (docs/design.md) */
   --color-canvas: #ffffff;
+  --color-ivory: #f7f6f2;
   --color-bone: #eeede9;
   --color-bone-hover: #e3e1db;
   --color-bone-line: #dcd9d0;
@@ -21,6 +23,8 @@
   --color-brand-navy-soft: #eef2fa;
   --color-brand-sand: #b5a486;
   --color-brand-sand-muted: #988668;
+  --color-brand-champagne: #d4c4a8;
+  --color-brand-bronze: #745b32;
 
   /* Geometría ortogonal estricta (0px) */
   --radius-xs: 0px;
