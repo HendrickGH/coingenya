@@ -1,11 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Icon } from "@/components/atoms/Icon";
 import { Text } from "@/components/atoms/Text";
+import { TextMorph } from "@/components/atoms/TextMorph";
 import { ModalShell } from "@/components/molecules/ModalShell";
-import { ARCHITECTURAL_EASE, TACTILE_SPRING } from "@/lib/motion/presets";
+import {
+  buildDirectionalSlideVariants,
+  TACTILE_SPRING,
+} from "@/lib/motion/presets";
 import type { MediaAsset } from "@/types/content";
 
 interface ImageLightboxProps {
@@ -15,8 +20,11 @@ interface ImageLightboxProps {
   onNavigate: (nextIndex: number) => void;
 }
 
+const slideVariants = buildDirectionalSlideVariants(115);
+
 /**
- * Visor fotográfico de alta resolución con cruce animado entre diapositivas.
+ * Visor fotográfico de alta resolución con transición Direction-aware,
+ * TextMorph en descripción y gestos Drag / Swipe para cambiar o cerrar.
  */
 export function ImageLightbox({
   items,
@@ -25,17 +33,20 @@ export function ImageLightbox({
   onNavigate,
 }: ImageLightboxProps) {
   const prefersReducedMotion = useReducedMotion();
+  const [direction, setDirection] = useState<number>(1);
   const isOpen =
     activeIndex !== null && activeIndex >= 0 && activeIndex < items.length;
   const current = isOpen ? items[activeIndex] : null;
 
   const handlePrev = () => {
     if (activeIndex === null) return;
+    setDirection(-1);
     onNavigate((activeIndex - 1 + items.length) % items.length);
   };
 
   const handleNext = () => {
     if (activeIndex === null) return;
+    setDirection(1);
     onNavigate((activeIndex + 1) % items.length);
   };
 
@@ -49,25 +60,43 @@ export function ImageLightbox({
       {current ? (
         <div className="flex flex-col gap-4">
           <div className="relative h-[70vh] w-full overflow-hidden bg-ink">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={current.src}
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0, scale: 0.985 }
-                }
-                animate={{ opacity: 1, scale: 1 }}
-                exit={
-                  prefersReducedMotion ? undefined : { opacity: 0, scale: 0.985 }
-                }
-                transition={{ duration: 0.24, ease: ARCHITECTURAL_EASE }}
-                className="relative h-full w-full"
+                custom={direction}
+                variants={prefersReducedMotion ? undefined : slideVariants}
+                initial={prefersReducedMotion ? false : "enter"}
+                animate="center"
+                exit={prefersReducedMotion ? undefined : "exit"}
+                drag={prefersReducedMotion ? false : true}
+                dragDirectionLock
+                dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+                dragElastic={0.28}
+                onDragEnd={(_, info) => {
+                  const absX = Math.abs(info.offset.x);
+                  const absY = Math.abs(info.offset.y);
+
+                  if (absY > absX && (info.offset.y > 100 || info.velocity.y > 380)) {
+                    onClose();
+                    return;
+                  }
+
+                  if (items.length > 1 && absX >= absY) {
+                    if (info.offset.x < -65 || info.velocity.x < -300) {
+                      handleNext();
+                    } else if (info.offset.x > 65 || info.velocity.x > 300) {
+                      handlePrev();
+                    }
+                  }
+                }}
+                className="relative h-full w-full cursor-grab active:cursor-grabbing"
               >
                 <Image
                   src={current.src}
                   alt={current.alt}
                   fill
                   sizes="100vw"
-                  className="object-contain"
+                  className="pointer-events-none select-none object-contain"
                   priority
                 />
               </motion.div>
@@ -75,20 +104,16 @@ export function ImageLightbox({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 bg-ink px-4 py-3 text-canvas">
-            <motion.div
-              key={`${current.src}-caption`}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.22, ease: ARCHITECTURAL_EASE }}
-              className="space-y-0.5"
-            >
+            <div className="min-w-0 space-y-0.5">
               {current.stage ? (
                 <Text variant="label" className="text-brand-sand">
                   {current.stage}
                 </Text>
               ) : null}
-              <p className="text-sm text-white/90">{current.alt}</p>
-            </motion.div>
+              <p className="text-sm text-white/90">
+                <TextMorph text={current.alt} />
+              </p>
+            </div>
 
             {items.length > 1 ? (
               <div className="flex items-center gap-3">
@@ -99,7 +124,8 @@ export function ImageLightbox({
                 <motion.button
                   type="button"
                   onClick={handlePrev}
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+                  whileHover={prefersReducedMotion ? undefined : { x: -2 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.9 }}
                   transition={TACTILE_SPRING}
                   aria-label="Fotografía anterior"
                   className="inline-flex h-11 w-11 items-center justify-center bg-surface-elevated text-white transition-colors hover:bg-brand-navy cursor-pointer"
@@ -109,7 +135,8 @@ export function ImageLightbox({
                 <motion.button
                   type="button"
                   onClick={handleNext}
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+                  whileHover={prefersReducedMotion ? undefined : { x: 2 }}
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.9 }}
                   transition={TACTILE_SPRING}
                   aria-label="Fotografía siguiente"
                   className="inline-flex h-11 w-11 items-center justify-center bg-surface-elevated text-white transition-colors hover:bg-brand-navy cursor-pointer"

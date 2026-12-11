@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { cx } from "@/lib/cx";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
+import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import { Photo, type PhotoAspect } from "@/components/atoms/Photo";
 import { Text } from "@/components/atoms/Text";
 import { TACTILE_SPRING } from "@/lib/motion/presets";
@@ -13,18 +14,20 @@ interface ProjectCardProps {
   project: ProjectItem;
   aspect?: PhotoAspect;
   sizes?: string;
+  sharedLayout?: boolean;
   onSelect: (project: ProjectItem) => void;
   className?: string;
 }
 
 /**
- * Tarjeta interactiva de proyecto sobre fondo limpio (`0px`), sin texto
- * sobre la fotografía en reposo y respuesta táctil en hover/tap.
+ * Tarjeta interactiva de proyecto con Shared element transition opcional
+ * hacia el modal de expediente, trazado CAD y respuesta táctil en hover/tap.
  */
 export function ProjectCard({
   project,
   aspect = "4/3",
   sizes = "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw",
+  sharedLayout = false,
   onSelect,
   className,
 }: ProjectCardProps) {
@@ -39,20 +42,32 @@ export function ProjectCard({
       <motion.button
         type="button"
         onClick={() => onSelect(project)}
-        whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+        whileHover={prefersReducedMotion ? undefined : { y: -6 }}
         whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
         transition={TACTILE_SPRING}
         className="flex w-full flex-col text-left cursor-pointer"
         aria-label={`Ver expediente de ${project.title}`}
       >
-        <Photo
-          src={media.src}
-          alt={media.alt}
-          aspect={aspect}
-          sizes={sizes}
-          zoomOnHover
-          className="w-full"
-        />
+        <LineDrawingFrame tone="light" className="w-full">
+          <motion.div
+            layoutId={
+              sharedLayout && !prefersReducedMotion
+                ? `project-cover-${project.slug}`
+                : undefined
+            }
+            transition={TACTILE_SPRING}
+            className="w-full"
+          >
+            <Photo
+              src={media.src}
+              alt={media.alt}
+              aspect={aspect}
+              sizes={sizes}
+              zoomOnHover
+              className="w-full"
+            />
+          </motion.div>
+        </LineDrawingFrame>
 
         <div className="flex flex-1 flex-col gap-2 pt-5">
           <div className="flex items-center justify-between gap-4">

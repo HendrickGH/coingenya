@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cx } from "@/lib/cx";
 import { Icon } from "@/components/atoms/Icon";
+import { ARCHITECTURAL_EASE, POP_SPRING } from "@/lib/motion/presets";
 
 interface ModalShellProps {
   open: boolean;
@@ -16,7 +17,7 @@ interface ModalShellProps {
 
 /**
  * Contenedor modal accesible con bloqueo de scroll, foco atrapado, cierre por
- * `Escape` y restauración de foco al disparador original.
+ * `Escape`, entrada Origin-aware/Pop y desenfoque de fondo.
  */
 export function ModalShell({
   open,
@@ -92,9 +93,9 @@ export function ModalShell({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
+          transition={{ duration: reduceMotion ? 0 : 0.24, ease: ARCHITECTURAL_EASE }}
           className={cx(
-            "fixed inset-0 z-50 flex items-center justify-center",
+            "fixed inset-0 z-50 flex items-center justify-center backdrop-blur-[3px]",
             isLightbox ? "bg-ink/95 p-4 sm:p-8" : "bg-ink/75 p-0 sm:p-6",
           )}
           onClick={(e) => {
@@ -104,11 +105,20 @@ export function ModalShell({
           <motion.div
             ref={panelRef}
             initial={
-              reduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }
+              reduceMotion
+                ? { opacity: 1 }
+                : isFullscreen
+                  ? { opacity: 0, y: 24, scale: 0.98 }
+                  : { opacity: 0, y: 18, scale: 0.93 }
             }
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
-            transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={
+              reduceMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: 12, scale: 0.96 }
+            }
+            transition={reduceMotion ? { duration: 0 } : POP_SPRING}
+            style={{ transformOrigin: "center bottom" }}
             className={cx(
               "relative overflow-y-auto rounded-none",
               isFullscreen && "h-full w-full max-w-none bg-canvas text-ink",
@@ -120,9 +130,12 @@ export function ModalShell({
             )}
           >
             {!isFullscreen ? (
-              <button
+              <motion.button
                 type="button"
                 onClick={onClose}
+                whileHover={reduceMotion ? undefined : { rotate: 90 }}
+                whileTap={reduceMotion ? undefined : { scale: 0.9 }}
+                transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
                 aria-label={`Cerrar ${title}`}
                 className={cx(
                   "absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center transition-colors cursor-pointer",
@@ -132,7 +145,7 @@ export function ModalShell({
                 )}
               >
                 <Icon name="close" className="h-5 w-5" />
-              </button>
+              </motion.button>
             ) : null}
             {children}
           </motion.div>

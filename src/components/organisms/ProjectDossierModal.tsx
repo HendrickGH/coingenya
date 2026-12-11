@@ -1,15 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
+import { Photo } from "@/components/atoms/Photo";
 import { Rule } from "@/components/atoms/Rule";
 import { Text } from "@/components/atoms/Text";
 import { ModalShell } from "@/components/molecules/ModalShell";
 import { DynamicGallery } from "@/components/organisms/DynamicGallery";
 import { ImageLightbox } from "@/components/organisms/ImageLightbox";
+import { ARCHITECTURAL_EASE, TACTILE_SPRING } from "@/lib/motion/presets";
 import type { ProjectItem } from "@/types/content";
 
 interface ProjectDossierModalProps {
@@ -19,14 +22,15 @@ interface ProjectDossierModalProps {
 }
 
 /**
- * Modal de expediente completo de proyecto (sin cambiar URL), componiendo
- * la galería dinámica reusable y el visor de alta resolución.
+ * Modal de expediente completo de proyecto con Shared element transition
+ * en la portada, reglas trazadas en vivo y galería dinámica reusable.
  */
 export function ProjectDossierModal({
   project,
   whatsappNumber,
   onClose,
 }: ProjectDossierModalProps) {
+  const prefersReducedMotion = useReducedMotion();
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const handleClose = () => {
@@ -37,6 +41,8 @@ export function ProjectDossierModal({
   const whatsappText = project
     ? `Hola Coingenya, me interesa cotizar un proyecto similar a "${project.title}".`
     : "";
+
+  const heroMedia = project?.wideCoverImage ?? project?.coverImage;
 
   return (
     <>
@@ -54,7 +60,7 @@ export function ProjectDossierModal({
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="inline-flex min-h-[44px] items-center gap-2 font-display text-xs uppercase tracking-[0.12em] text-canvas hover:text-brand-sand cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 font-display text-xs uppercase tracking-[0.12em] text-canvas transition-colors hover:text-brand-sand cursor-pointer"
                 >
                   <Icon name="arrow-left" className="h-4 w-4" />
                   <span>Volver al portafolio</span>
@@ -75,7 +81,7 @@ export function ProjectDossierModal({
                     type="button"
                     onClick={handleClose}
                     aria-label="Cerrar expediente"
-                    className="inline-flex h-11 w-11 items-center justify-center bg-surface-elevated text-white hover:bg-brand-navy cursor-pointer"
+                    className="inline-flex h-11 w-11 items-center justify-center bg-surface-elevated text-white transition-colors hover:bg-brand-navy cursor-pointer"
                   >
                     <Icon name="close" className="h-5 w-5" />
                   </button>
@@ -84,8 +90,35 @@ export function ProjectDossierModal({
             </div>
 
             <Container className="py-12 sm:py-16">
+              {/* Fotografía hero compartida con la tarjeta de origen */}
+              {heroMedia ? (
+                <motion.div
+                  layoutId={
+                    prefersReducedMotion
+                      ? undefined
+                      : `project-cover-${project.slug}`
+                  }
+                  transition={TACTILE_SPRING}
+                  className="mb-10 w-full"
+                >
+                  <Photo
+                    src={heroMedia.src}
+                    alt={heroMedia.alt}
+                    aspect="16/9"
+                    sizes="100vw"
+                    priority
+                    className="w-full"
+                  />
+                </motion.div>
+              ) : null}
+
               {/* Cabecera del expediente */}
-              <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.42, delay: 0.08, ease: ARCHITECTURAL_EASE }}
+                className="grid grid-cols-1 gap-10 lg:grid-cols-12"
+              >
                 <div className="space-y-4 lg:col-span-8">
                   <Text variant="label" className="text-brand-navy">
                     {project.categoryLabel} · {project.location}
@@ -110,14 +143,14 @@ export function ProjectDossierModal({
                         {project.sector}
                       </dd>
                     </div>
-                    <Rule />
+                    <Rule animate={false} />
                     <div className="flex justify-between gap-4">
                       <dt className="text-ink-muted">Ubicación</dt>
                       <dd className="text-right font-medium text-ink">
                         {project.location}
                       </dd>
                     </div>
-                    <Rule />
+                    <Rule animate={false} />
                     <div className="flex justify-between gap-4">
                       <dt className="text-ink-muted">Año</dt>
                       <dd className="text-right font-medium tabular-nums text-ink">
@@ -126,7 +159,7 @@ export function ProjectDossierModal({
                     </div>
                     {project.areaM2 ? (
                       <>
-                        <Rule />
+                        <Rule animate={false} />
                         <div className="flex justify-between gap-4">
                           <dt className="text-ink-muted">Superficie</dt>
                           <dd className="text-right font-medium tabular-nums text-ink">
@@ -137,7 +170,7 @@ export function ProjectDossierModal({
                     ) : null}
                     {project.technicalSpecs.map((spec) => (
                       <div key={spec.label} className="space-y-3">
-                        <Rule />
+                        <Rule animate={false} />
                         <div className="flex justify-between gap-4">
                           <dt className="text-ink-muted">{spec.label}</dt>
                           <dd className="text-right font-medium text-ink">
@@ -148,7 +181,7 @@ export function ProjectDossierModal({
                     ))}
                   </dl>
                 </aside>
-              </div>
+              </motion.div>
 
               {/* Memoria Descriptiva */}
               <div className="mt-12 max-w-[75ch] space-y-3">

@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { cx } from "@/lib/cx";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
+import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import { Photo } from "@/components/atoms/Photo";
 import { Text } from "@/components/atoms/Text";
 import { TACTILE_SPRING } from "@/lib/motion/presets";
@@ -12,16 +13,19 @@ import type { ServiceItem } from "@/types/content";
 interface ServiceCardProps {
   service: ServiceItem;
   tone?: "light" | "dark";
+  sharedLayout?: boolean;
   onSelect?: (service: ServiceItem) => void;
   className?: string;
 }
 
 /**
- * Tarjeta de especialidad técnica con apertura opcional de alcances y feedback resorte.
+ * Tarjeta de especialidad técnica con trazado CAD, Shared element transition
+ * opcional hacia el modal de alcances y feedback resorte.
  */
 export function ServiceCard({
   service,
   tone = "light",
+  sharedLayout = false,
   onSelect,
   className,
 }: ServiceCardProps) {
@@ -30,15 +34,27 @@ export function ServiceCard({
 
   const cardInner = (
     <>
-      <Photo
-        src={service.coverImage.src}
-        alt={service.coverImage.alt}
-        aspect="16/10"
-        sizes="(max-width: 768px) 100vw, 50vw"
-        zoomOnHover
-        surface={isDark ? "ink" : "bone"}
-        className="w-full"
-      />
+      <LineDrawingFrame tone={tone} className="w-full">
+        <motion.div
+          layoutId={
+            sharedLayout && !prefersReducedMotion
+              ? `service-cover-${service.slug}`
+              : undefined
+          }
+          transition={TACTILE_SPRING}
+          className="w-full"
+        >
+          <Photo
+            src={service.coverImage.src}
+            alt={service.coverImage.alt}
+            aspect="16/10"
+            sizes="(max-width: 768px) 100vw, 50vw"
+            zoomOnHover
+            surface={isDark ? "ink" : "bone"}
+            className="w-full"
+          />
+        </motion.div>
+      </LineDrawingFrame>
 
       <div className="flex flex-1 flex-col justify-between gap-4 p-6 sm:p-8">
         <div className="space-y-3">
@@ -94,7 +110,7 @@ export function ServiceCard({
         <motion.button
           type="button"
           onClick={() => onSelect(service)}
-          whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+          whileHover={prefersReducedMotion ? undefined : { y: -6 }}
           whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
           transition={TACTILE_SPRING}
           className="flex h-full w-full flex-col text-left cursor-pointer"
@@ -107,7 +123,7 @@ export function ServiceCard({
 
   return (
     <motion.article
-      whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+      whileHover={prefersReducedMotion ? undefined : { y: -4 }}
       transition={TACTILE_SPRING}
       className={cx("group flex flex-col", surfaceClass, className)}
     >
