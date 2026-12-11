@@ -10,6 +10,10 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { cx } from "@/lib/cx";
+import {
+  acquireBodyScrollLock,
+  registerModalLayer,
+} from "@/lib/dom/modal-manager";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Icon } from "@/components/atoms/Icon";
@@ -38,6 +42,14 @@ export function SiteHeader({ site }: SiteHeaderProps) {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    if (mobileOpen) {
+      setMobileOpen(false);
+    }
+  }
 
   useEffect(() => {
     const updateChromeHeight = () => {
@@ -82,29 +94,45 @@ export function SiteHeader({ site }: SiteHeaderProps) {
 
   useEffect(() => {
     if (!mobileOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+
+    const releaseScrollLock = acquireBodyScrollLock();
+    const layer = registerModalLayer();
+
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const handleMediaChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMobileOpen(false);
+      }
+    };
+    mq.addEventListener("change", handleMediaChange);
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape" && layer.isTop()) {
+        setMobileOpen(false);
+      }
     };
     window.addEventListener("keydown", onKey);
+
     return () => {
-      document.body.style.overflow = prev;
+      mq.removeEventListener("change", handleMediaChange);
       window.removeEventListener("keydown", onKey);
+      layer.unregister();
+      releaseScrollLock();
     };
   }, [mobileOpen]);
 
   const primaryPhone = site.directors[0]?.phone.split("·")[0]?.trim() ?? "";
 
   return (
-    <header
-      ref={headerRef}
-      className={cx(
-        "sticky top-0 z-40 w-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        scrolled ? "bg-canvas/98 backdrop-blur-sm" : "bg-canvas",
-        hidden && "-translate-y-full",
-      )}
-    >
+    <>
+      <header
+        ref={headerRef}
+        className={cx(
+          "sticky top-0 z-40 w-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          scrolled ? "bg-canvas/98 backdrop-blur-sm" : "bg-canvas",
+          hidden && "-translate-y-full",
+        )}
+      >
       {/* Franja superior institucional */}
       <div className="bg-ink text-canvas">
         <Container className="flex h-9 items-center justify-between text-[11px] tracking-[0.1em]">
@@ -197,8 +225,9 @@ export function SiteHeader({ site }: SiteHeaderProps) {
           </motion.button>
         </div>
       </Container>
+    </header>
 
-      {/* Menú móvil Origin-aware (nace desde esquina superior derecha) y cerrable por Swipe */}
+      {/* Menú móvil Origin-aware fuera de <header> para no atrapar `fixed` bajo transform */}
       <AnimatePresence>
         {mobileOpen ? (
           <motion.div
@@ -224,7 +253,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
                 setMobileOpen(false);
               }
             }}
-            className="fixed inset-x-0 top-[var(--chrome-h)] bottom-0 z-50 flex flex-col justify-between bg-ink px-6 pt-4 pb-8 text-canvas lg:hidden"
+            className="fixed inset-x-0 top-[var(--chrome-h)] bottom-0 z-[55] flex flex-col justify-between bg-ink px-6 pt-4 pb-8 text-canvas lg:hidden"
           >
             <div className="space-y-4">
               <div
@@ -284,6 +313,6 @@ export function SiteHeader({ site }: SiteHeaderProps) {
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

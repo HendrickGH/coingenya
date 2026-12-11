@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { AnimatedCheck } from "@/components/atoms/AnimatedCheck";
 import { Button } from "@/components/atoms/Button";
@@ -26,39 +27,58 @@ export function ServiceScopeModal({
   onClose,
 }: ServiceScopeModalProps) {
   const prefersReducedMotion = useReducedMotion();
-  const whatsappText = service
-    ? `Hola Coingenya, requiero información técnica sobre ${service.title}.`
+  const [renderedService, setRenderedService] = useState<ServiceItem | null>(
+    service,
+  );
+
+  if (service && service !== renderedService) {
+    setRenderedService(service);
+  }
+
+  const handleExitComplete = useCallback(() => {
+    if (!service) {
+      setRenderedService(null);
+    }
+  }, [service]);
+
+  const active = service ?? renderedService;
+  const isOpen = Boolean(service);
+
+  const whatsappText = active
+    ? `Hola Coingenya, requiero información técnica sobre ${active.title}.`
     : "";
 
   return (
     <ModalShell
-      open={Boolean(service)}
+      open={isOpen}
       onClose={onClose}
-      title={service?.title ?? "Alcances del servicio"}
+      onExitComplete={handleExitComplete}
+      dialogKey={active?.slug ?? "service"}
+      title={active?.title ?? "Alcances del servicio"}
     >
-      {service ? (
+      {active ? (
         <div className="space-y-6 pr-6 sm:pr-0">
           <div className="space-y-2">
             <Text variant="label" className="text-brand-navy">
-              {service.eyebrow}
+              {active.eyebrow}
             </Text>
             <Heading as="h3" size="xl">
-              {service.title}
+              {active.title}
             </Heading>
           </div>
 
           <motion.div
             layoutId={
-              prefersReducedMotion
-                ? undefined
-                : `service-cover-${service.slug}`
+              isOpen && !prefersReducedMotion
+                ? `service-cover-${active.slug}`
+                : undefined
             }
             transition={TACTILE_SPRING}
             className="w-full"
           >
             <Photo
-              src={service.coverImage.src}
-              alt={service.coverImage.alt}
+              src={active.coverImage.src}
+              alt={active.coverImage.alt}
               aspect="16/9"
               sizes="(max-width: 768px) 100vw, 720px"
             />
@@ -71,7 +91,7 @@ export function ServiceScopeModal({
             className="space-y-6"
           >
             <Text variant="base" className="text-ink-muted">
-              {service.details}
+              {active.details}
             </Text>
 
             <div className="bg-bone p-6">
@@ -79,9 +99,9 @@ export function ServiceScopeModal({
                 Alcances y entregables incluidos
               </Text>
               <ul className="space-y-2.5">
-                {service.deliverables.map((item, idx) => (
+                {active.deliverables.map((item, idx) => (
                   <li
-                    key={item}
+                    key={`${item}-${idx}`}
                     className="flex items-start gap-2.5 text-sm text-ink"
                   >
                     <AnimatedCheck

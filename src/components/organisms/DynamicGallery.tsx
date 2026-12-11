@@ -14,6 +14,7 @@ interface DynamicGalleryProps {
   items: MediaAsset[];
   layout?: GalleryLayout;
   trigger?: "inView" | "mount";
+  parallax?: boolean;
   onItemClick?: (media: MediaAsset, index: number) => void;
   emptyMessage?: string;
   className?: string;
@@ -29,6 +30,7 @@ export function DynamicGallery({
   items,
   layout = "grid",
   trigger = "inView",
+  parallax = true,
   onItemClick,
   emptyMessage = "Sin fotografías disponibles por el momento.",
   className,
@@ -119,7 +121,7 @@ export function DynamicGallery({
                 reveal={TILE_REVEALS[idx % TILE_REVEALS.length]}
                 revealDelay={Math.min(idx * 0.05, 0.25)}
                 revealTrigger={trigger}
-                parallax
+                parallax={parallax}
                 onSelect={
                   onItemClick ? (item) => onItemClick(item, idx) : undefined
                 }
@@ -149,7 +151,7 @@ export function DynamicGallery({
             reveal={TILE_REVEALS[idx % TILE_REVEALS.length]}
             revealDelay={Math.min(idx * 0.05, 0.25)}
             revealTrigger={trigger}
-            parallax
+            parallax={parallax}
             onSelect={
               onItemClick ? (item) => onItemClick(item, idx) : undefined
             }

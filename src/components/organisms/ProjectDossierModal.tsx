@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
@@ -31,28 +31,50 @@ export function ProjectDossierModal({
   onClose,
 }: ProjectDossierModalProps) {
   const prefersReducedMotion = useReducedMotion();
+  const [renderedProject, setRenderedProject] = useState<ProjectItem | null>(
+    project,
+  );
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
-  const handleClose = () => {
+  if (project && project !== renderedProject) {
+    setRenderedProject(project);
+    if (lightboxIdx !== null) {
+      setLightboxIdx(null);
+    }
+  }
+
+  const handleClose = useCallback(() => {
     setLightboxIdx(null);
     onClose();
-  };
+  }, [onClose]);
 
-  const whatsappText = project
-    ? `Hola Coingenya, me interesa cotizar un proyecto similar a "${project.title}".`
+  const handleExitComplete = useCallback(() => {
+    if (!project) {
+      setRenderedProject(null);
+      setLightboxIdx(null);
+    }
+  }, [project]);
+
+  const active = project ?? renderedProject;
+  const isOpen = Boolean(project);
+
+  const whatsappText = active
+    ? `Hola Coingenya, me interesa cotizar un proyecto similar a "${active.title}".`
     : "";
 
-  const heroMedia = project?.wideCoverImage ?? project?.coverImage;
+  const heroMedia = active?.wideCoverImage ?? active?.coverImage;
 
   return (
     <>
       <ModalShell
-        open={Boolean(project)}
+        open={isOpen}
         onClose={handleClose}
-        title={project?.title ?? "Expediente de proyecto"}
+        onExitComplete={handleExitComplete}
+        dialogKey={active?.slug ?? "dossier"}
+        title={active?.title ?? "Expediente de proyecto"}
         variant="fullscreen"
       >
-        {project ? (
+        {active ? (
           <div className="min-h-full bg-canvas">
             {/* Barra superior fija del expediente */}
             <div className="sticky top-0 z-20 bg-ink text-canvas">
@@ -94,9 +116,9 @@ export function ProjectDossierModal({
               {heroMedia ? (
                 <motion.div
                   layoutId={
-                    prefersReducedMotion
-                      ? undefined
-                      : `project-cover-${project.slug}`
+                    isOpen && !prefersReducedMotion
+                      ? `project-cover-${active.slug}`
+                      : undefined
                   }
                   transition={TACTILE_SPRING}
                   className="mb-10 w-full"
@@ -121,13 +143,13 @@ export function ProjectDossierModal({
               >
                 <div className="space-y-4 lg:col-span-8">
                   <Text variant="label" className="text-brand-navy">
-                    {project.categoryLabel} · {project.location}
+                    {active.categoryLabel} · {active.location}
                   </Text>
                   <Heading as="h2" size="display">
-                    {project.title}
+                    {active.title}
                   </Heading>
                   <Text variant="lede" className="text-ink-muted">
-                    {project.summary}
+                    {active.summary}
                   </Text>
                 </div>
 
@@ -140,36 +162,36 @@ export function ProjectDossierModal({
                     <div className="flex justify-between gap-4">
                       <dt className="text-ink-muted">Sector</dt>
                       <dd className="text-right font-medium text-ink">
-                        {project.sector}
+                        {active.sector}
                       </dd>
                     </div>
                     <Rule animate={false} />
                     <div className="flex justify-between gap-4">
                       <dt className="text-ink-muted">Ubicación</dt>
                       <dd className="text-right font-medium text-ink">
-                        {project.location}
+                        {active.location}
                       </dd>
                     </div>
                     <Rule animate={false} />
                     <div className="flex justify-between gap-4">
                       <dt className="text-ink-muted">Año</dt>
                       <dd className="text-right font-medium tabular-nums text-ink">
-                        {project.year}
+                        {active.year}
                       </dd>
                     </div>
-                    {project.areaM2 ? (
+                    {active.areaM2 ? (
                       <>
                         <Rule animate={false} />
                         <div className="flex justify-between gap-4">
                           <dt className="text-ink-muted">Superficie</dt>
                           <dd className="text-right font-medium tabular-nums text-ink">
-                            {project.areaM2}
+                            {active.areaM2}
                           </dd>
                         </div>
                       </>
                     ) : null}
-                    {project.technicalSpecs.map((spec) => (
-                      <div key={spec.label} className="space-y-3">
+                    {active.technicalSpecs.map((spec, idx) => (
+                      <div key={`${spec.label}-${idx}`} className="space-y-3">
                         <Rule animate={false} />
                         <div className="flex justify-between gap-4">
                           <dt className="text-ink-muted">{spec.label}</dt>
@@ -189,7 +211,7 @@ export function ProjectDossierModal({
                   Memoria Descriptiva
                 </Text>
                 <Text variant="lg" className="text-ink">
-                  {project.descriptiveMemory}
+                  {active.descriptiveMemory}
                 </Text>
               </div>
 
@@ -197,7 +219,7 @@ export function ProjectDossierModal({
               <div className="mt-14 space-y-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-4">
                   <Text variant="label" className="text-brand-navy">
-                    Registro Fotográfico y Proceso ({project.gallery.length})
+                    Registro Fotográfico y Proceso ({active.gallery.length})
                   </Text>
                   <Text variant="sm" className="text-ink-muted">
                     Haz clic en cualquier fotografía para inspeccionar en alta
@@ -206,9 +228,10 @@ export function ProjectDossierModal({
                 </div>
 
                 <DynamicGallery
-                  items={project.gallery}
+                  items={active.gallery}
                   layout="mosaic"
                   trigger="mount"
+                  parallax={false}
                   onItemClick={(_media, idx) => setLightboxIdx(idx)}
                 />
               </div>
@@ -242,8 +265,8 @@ export function ProjectDossierModal({
       </ModalShell>
 
       <ImageLightbox
-        items={project?.gallery ?? []}
-        activeIndex={lightboxIdx}
+        items={active?.gallery ?? []}
+        activeIndex={isOpen ? lightboxIdx : null}
         onClose={() => setLightboxIdx(null)}
         onNavigate={setLightboxIdx}
       />

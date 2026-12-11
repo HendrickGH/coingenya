@@ -39,21 +39,34 @@ export function ImageLightbox({
   const current = isOpen ? items[activeIndex] : null;
 
   const handlePrev = () => {
-    if (activeIndex === null) return;
+    if (activeIndex === null || items.length === 0) return;
     setDirection(-1);
     onNavigate((activeIndex - 1 + items.length) % items.length);
   };
 
   const handleNext = () => {
-    if (activeIndex === null) return;
+    if (activeIndex === null || items.length === 0) return;
     setDirection(1);
     onNavigate((activeIndex + 1) % items.length);
+  };
+
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (items.length <= 1) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      handlePrev();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      handleNext();
+    }
   };
 
   return (
     <ModalShell
       open={isOpen}
       onClose={onClose}
+      onKeyDown={handleKeyDown}
+      dialogKey="image-lightbox"
       title={current?.alt || "Visor fotográfico"}
       variant="lightbox"
     >
