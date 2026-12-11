@@ -74,7 +74,7 @@ export function Button(props: ButtonProps) {
 
   const content = (
     <>
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-2">{children}</span>
       {arrow && (
         <Icon
           name="arrow-right"
