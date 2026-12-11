@@ -38,7 +38,21 @@ interface ContactFormProps {
   directors?: DirectorContact[];
   tone?: SectionTone;
   compact?: boolean;
+  embedded?: boolean;
+  onSwitchToEstimator?: () => void;
 }
+
+const TENURE_CHIPS = [
+  "Ya cuento con inmueble / terreno",
+  "Por escriturar o arrendar",
+  "Solo evaluando viabilidad",
+] as const;
+
+const NEXT_STEPS_LIST = [
+  "Revisamos viabilidad técnica y normativa en menos de 24 h hábiles.",
+  "Agendamos sesión de 20 min con dirección de ingeniería o arquitectura.",
+  "Entregamos ruta preliminar de tiempos, alcance e inversión.",
+] as const;
 
 interface FieldErrors {
   name?: string;
@@ -64,11 +78,14 @@ export function ContactForm({
   directors,
   tone = "bone",
   compact = false,
+  embedded = false,
+  onSwitchToEstimator,
 }: ContactFormProps) {
   const formUid = useId();
   const prefersReducedMotion = useReducedMotion();
   const [formScope, animateForm] = useAnimate();
   const [segment, setSegment] = useState(clientSegments[0] ?? "");
+  const [tenure, setTenure] = useState<string>(TENURE_CHIPS[0]);
   const [service, setService] = useState(serviceOptions[0] ?? "");
   const [timeline, setTimeline] = useState(timelineOptions[0] ?? "");
   const [name, setName] = useState("");
@@ -172,7 +189,7 @@ export function ContactForm({
       name: name.trim(),
       email: email.trim(),
       phone: phone.trim(),
-      segment,
+      segment: `${segment} · ${tenure}`,
       service,
       timeline,
       message: message.trim(),
@@ -200,9 +217,7 @@ export function ContactForm({
     }
   };
 
-  return (
-    <Section id="contacto" tone={tone} className="overflow-x-clip">
-      <Container>
+  const innerGrid = (
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Información directa */}
           <div className="space-y-6 lg:col-span-5">
@@ -220,6 +235,35 @@ export function ContactForm({
                 {estimatorNotice}
               </div>
             </Reveal>
+
+            <div className="border border-bone-line bg-canvas p-5 space-y-3">
+              <span className="block font-display text-xs font-semibold uppercase tracking-[0.12em] text-brand-navy">
+                Qué pasa después de enviar
+              </span>
+              <ol className="space-y-2 text-xs leading-relaxed text-ink-muted">
+                {NEXT_STEPS_LIST.map((step, i) => (
+                  <li key={step} className="flex gap-2.5">
+                    <span className="font-display font-semibold text-brand-bronze tabular-nums">
+                      0{i + 1}.
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {onSwitchToEstimator ? (
+              <div>
+                <button
+                  type="button"
+                  onClick={onSwitchToEstimator}
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-brand-navy px-4 py-2 font-display text-xs font-medium uppercase tracking-[0.12em] text-brand-navy transition-colors hover:bg-brand-navy hover:text-canvas"
+                >
+                  <Icon name="calculator" className="h-4 w-4" />
+                  Abrir cotizador rápido (5 pasos)
+                </button>
+              </div>
+            ) : null}
 
             {!compact && directors && directors.length > 0 ? (
               <StaggerGroup stagger={0.08} className="space-y-4 pt-2">
@@ -364,6 +408,33 @@ export function ContactForm({
                     className="min-h-[44px] w-full bg-bone px-4 py-3 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
                   />
                 </FormField>
+
+                {/* Situación del inmueble */}
+                <div className="space-y-2.5">
+                  <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
+                    Estatus del Predio / Inmueble
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {TENURE_CHIPS.map((item) => {
+                      const active = tenure === item;
+                      return (
+                        <button
+                          key={item}
+                          type="button"
+                          onClick={() => setTenure(item)}
+                          className={cx(
+                            "min-h-[44px] cursor-pointer px-3.5 py-2 font-display text-xs font-medium transition-colors",
+                            active
+                              ? "border border-brand-navy bg-brand-navy text-canvas"
+                              : "border border-bone-line bg-bone text-ink-muted hover:text-ink",
+                          )}
+                        >
+                          {item}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <FormField
@@ -538,11 +609,23 @@ export function ContactForm({
                     Escribir por WhatsApp
                   </Button>
                 </div>
+
+                <p className="text-xs text-ink-muted">
+                  Tus datos son confidenciales; nunca compartimos tu contacto con terceros.
+                </p>
               </form>
             </div>
           </Reveal>
         </div>
-      </Container>
+  );
+
+  if (embedded) {
+    return innerGrid;
+  }
+
+  return (
+    <Section id="contacto" tone={tone} className="overflow-x-clip">
+      <Container>{innerGrid}</Container>
     </Section>
   );
 }

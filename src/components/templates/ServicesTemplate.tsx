@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/organisms/ContactForm";
+import { FaqBand } from "@/components/organisms/FaqBand";
 import { HeroSection } from "@/components/organisms/HeroSection";
 import { ServicesOverview } from "@/components/organisms/ServicesOverview";
 import type {
@@ -28,6 +29,19 @@ export function ServicesTemplate({
   const servDivision = services.filter((s) => s.division === "coingenya-serv");
   const heroImage =
     page.hero.image ?? coreServices[0]?.coverImage ?? services[0]?.coverImage;
+
+  const faqItems = contact.faqItems ?? [];
+  const lastServiceTone =
+    servDivision.length > 0 || coreServices.length === 0 ? "bone" : "canvas";
+  const faqTone = lastServiceTone === "bone" ? "canvas" : "bone";
+  const contactTone =
+    faqItems.length > 0
+      ? faqTone === "canvas"
+        ? "bone"
+        : "canvas"
+      : lastServiceTone === "bone"
+        ? "canvas"
+        : "bone";
 
   return (
     <>
@@ -63,6 +77,15 @@ export function ServicesTemplate({
         />
       ) : null}
 
+      {faqItems.length > 0 ? (
+        <FaqBand
+          eyebrow={contact.faqEyebrow ?? "Dudas Frecuentes"}
+          heading={contact.faqHeading ?? "Preguntas clave antes de contratar"}
+          items={faqItems}
+          tone={faqTone}
+        />
+      ) : null}
+
       <ContactForm
         eyebrow={contact.formEyebrow}
         heading={contact.formHeading}
@@ -73,7 +96,7 @@ export function ServicesTemplate({
         timelineOptions={contact.timelineOptions}
         whatsappNumber={site.whatsappNumber}
         coverage={site.coverage}
-        tone={servDivision.length > 0 || coreServices.length === 0 ? "canvas" : "bone"}
+        tone={contactTone}
         compact
       />
     </>

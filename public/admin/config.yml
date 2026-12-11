@@ -81,6 +81,9 @@ collections:
           - { name: src, label: Archivo, widget: image }
           - { name: alt, label: Texto Alternativo, widget: string }
       - { name: summary, label: Resumen Corto, widget: text }
+      - { name: challenge, label: Caso de Estudio — Reto, widget: text, required: false }
+      - { name: solution, label: Caso de Estudio — Solución, widget: text, required: false }
+      - { name: outcome, label: Caso de Estudio — Resultado, widget: text, required: false }
       - { name: descriptiveMemory, label: Memoria Descriptiva, widget: text }
       - name: technicalSpecs
         label: Ficha Técnica
@@ -253,6 +256,7 @@ collections:
               - { name: primaryCtaHref, label: Ruta Botón Primario, widget: string, required: false }
               - { name: secondaryCtaLabel, label: Botón Secundario (Opcional), widget: string, required: false }
               - { name: secondaryCtaHref, label: Ruta Botón Secundario (Opcional), widget: string, required: false }
+              - { name: proofLine, label: Línea de Micro-Prueba bajo CTA (Opcional), widget: string, required: false }
               - name: slides
                 label: Fotografías / Renders de Portada
                 widget: list
@@ -424,6 +428,15 @@ collections:
             label: Plazos Proyectados
             widget: list
             field: { name: timeline, label: Plazo, widget: string }
+          - { name: faqEyebrow, label: FAQ — Kicker, widget: string, required: false }
+          - { name: faqHeading, label: FAQ — Título, widget: string, required: false }
+          - name: faqItems
+            label: Preguntas Frecuentes (Objeciones Comerciales)
+            widget: list
+            required: false
+            fields:
+              - { name: question, label: Pregunta, widget: string }
+              - { name: answer, label: Respuesta Directa, widget: text }
 
       - name: servicesPage
         label: Página Servicios y Divisiones

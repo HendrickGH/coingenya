@@ -21,6 +21,7 @@ import { Icon } from "@/components/atoms/Icon";
 import { Logo } from "@/components/atoms/Logo";
 import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { NavItem } from "@/components/molecules/NavItem";
+import { EstimatorModal } from "@/components/organisms/EstimatorModal";
 import {
   ARCHITECTURAL_EASE,
   OVERSHOOT_POP_SPRING,
@@ -43,6 +44,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [estimatorOpen, setEstimatorOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
 
   if (pathname !== prevPathname) {
@@ -209,7 +211,8 @@ export function SiteHeader({ site }: SiteHeaderProps) {
 
         <div className="flex items-center gap-3">
           <Button
-            href="/contacto"
+            type="button"
+            onClick={() => setEstimatorOpen(true)}
             variant="primary"
             size="sm"
             className="hidden sm:inline-flex"
@@ -306,19 +309,28 @@ export function SiteHeader({ site }: SiteHeaderProps) {
               className="space-y-4 pt-6"
             >
               <Button
-                href="/contacto"
+                type="button"
                 variant="inverse"
                 arrow
-                onClick={() => setMobileOpen(false)}
+                onClick={() => {
+                  setMobileOpen(false);
+                  setEstimatorOpen(true);
+                }}
                 className="w-full"
               >
-                Solicitar Evaluación
+                Cotizar Proyecto
               </Button>
               <p className="text-sm text-canvas/75">{site.coverage}</p>
             </motion.div>
           </motion.div>
         ) : null}
       </AnimatePresence>
+
+      <EstimatorModal
+        open={estimatorOpen}
+        onClose={() => setEstimatorOpen(false)}
+        whatsappNumber={site.whatsappNumber}
+      />
     </>
   );
 }

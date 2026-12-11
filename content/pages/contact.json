@@ -11,7 +11,7 @@
   "formEyebrow": "Contacto Directo",
   "formHeading": "Cuéntanos qué quieres *construir, remodelar o mantener*",
   "formDescription": "Compártenos qué necesitas, dónde está el inmueble y en qué plazo planeas iniciar. Un socio del equipo revisará tu solicitud.",
-  "estimatorNotice": "En esta versión Beta brindamos estimación personalizada directamente con nuestros socios mientras habilitamos el cotizador interactivo por m² en la siguiente fase.",
+  "estimatorNotice": "Nuestro cotizador paramétrico en versión Beta genera una banda preliminar (-20% / +25%) según zona geotécnica, superficie y alcance; el presupuesto cerrado se valida en visita técnica con nuestros socios.",
   "clientSegments": [
     "Residencial / Particular",
     "Comercial / Corporativo",
@@ -31,5 +31,33 @@
     "3 a 6 meses",
     "6 a 12 meses",
     "Etapa de planeación / factibilidad"
+  ],
+  "faqEyebrow": "Objeciones Frecuentes",
+  "faqHeading": "Claridad sobre *costos, permisos y obra*",
+  "faqItems": [
+    {
+      "question": "¿Solo diseñan o también ejecutan la construcción y administran la obra?",
+      "answer": "Integramos ambos frentes. Podemos desarrollar únicamente el proyecto arquitectónico y ejecutivo o encargarnos del paquete completo llave en mano, con supervisión residente, bitácora y control de costos semanal."
+    },
+    {
+      "question": "¿Cómo garantizan que no habrá sobrecostos sorpresa durante la obra?",
+      "answer": "Antes de colar o demoler elaboramos catálogo de conceptos, ingeniería de valor y presupuesto paramétrico en Neodata/BIM. Cualquier cambio solicitado por el cliente se autoriza por escrito con impacto en costo y calendario."
+    },
+    {
+      "question": "¿Incluyen gestoría de permisos, licencias y firma de DRO?",
+      "answer": "Sí. Gestionamos avisos de obra, manifestaciones de construcción, vistos buenos en plazas comerciales y responsivas de Director Responsable de Obra (DRO) y corresponsables cuando la normativa de CDMX o Edomex lo requiere."
+    },
+    {
+      "question": "¿Pueden revisar un terreno o local comercial antes de firmarlo o comprarlo?",
+      "answer": "Sí. Realizamos visitas de factibilidad técnica previas a la firma o escritura para evaluar capacidad eléctrica, descargas hidráulicas, normatividad de uso de suelo y adecuaciones estructurales necesarias."
+    },
+    {
+      "question": "¿Qué validez tiene el estimado del cotizador paramétrico en línea?",
+      "answer": "Es un filtro preliminar de viabilidad en versión Beta basado en tarifas paramétricas de la ZMVM (-20% / +25%). La cotización definitiva a precio alzado o administración se entrega tras visita física y revisión de alcance."
+    },
+    {
+      "question": "¿Trabajan adecuaciones en edificios corporativos o locales en operación con horario nocturno?",
+      "answer": "Sí, a través de nuestra división Coingenya Serv ejecutamos obra nocturna, fit-outs en torres corporativas, adecuación sanitaria, mantenimiento correctivo con SLA y entregas de locales bajo reglamentos de plazas."
+    }
   ]
 }

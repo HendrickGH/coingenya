@@ -18,6 +18,9 @@
     "alt": "Ductería espiral galvanizada y luminarias lineales en plafón corporativo"
   },
   "summary": "Diseño, instalación, calibración con cámara térmica y mantenimiento preventivo de aire acondicionado, electricidad y control.",
+  "challenge": "Corregir desbalances térmicos, caídas de presión y fallas electromecánicas en inmuebles corporativos de operación continua.",
+  "solution": "Tendido e aislamiento de ductería galvanizada, tableros de control automatizado, medición de caudal y diagnóstico con termografía infrarroja.",
+  "outcome": "Sistemas HVAC y eléctricos balanceados con eficiencia energética verificada mediante planes de mantenimiento bajo SLAs y KPIs.",
   "descriptiveMemory": "Intervención integral en instalaciones mecánicas, eléctricas e hidrosanitarias con pruebas de desempeño en sitio. Incluye tendido de ductería circular galvanizada aparente, aislamiento térmico de ramales, tableros de control automatizado, medición de caudal en difusores y diagnóstico termográfico para garantizar confort y eficiencia energética.",
   "technicalSpecs": [
     { "label": "Diagnóstico", "value": "Termografía infrarroja y medición de flujo" },

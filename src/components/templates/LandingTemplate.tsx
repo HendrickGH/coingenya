@@ -1,7 +1,7 @@
 import { AboutSplitBand } from "@/components/organisms/AboutSplitBand";
 import { AlliancesBand } from "@/components/organisms/AlliancesBand";
 import { CapabilitiesStrip } from "@/components/organisms/CapabilitiesStrip";
-import { ContactForm } from "@/components/organisms/ContactForm";
+import { ContactHub } from "@/components/organisms/ContactHub";
 import { HeroSection } from "@/components/organisms/HeroSection";
 import { ProjectsShowcase } from "@/components/organisms/ProjectsShowcase";
 import type {
@@ -49,6 +49,7 @@ export function LandingTemplate({
         primaryCtaHref={home.hero.primaryCtaHref}
         secondaryCtaLabel={home.hero.secondaryCtaLabel}
         secondaryCtaHref={home.hero.secondaryCtaHref}
+        proofLine={home.hero.proofLine}
       />
 
       <AboutSplitBand content={home.aboutSummary} tone="canvas" />
@@ -84,7 +85,7 @@ export function LandingTemplate({
         tone="ink"
       />
 
-      <ContactForm
+      <ContactHub
         eyebrow={sectionsCopy.contactEyebrow}
         heading={sectionsCopy.contactHeading}
         description={sectionsCopy.contactBody}
@@ -96,6 +97,7 @@ export function LandingTemplate({
         coverage={site.coverage}
         tone="bone"
         compact
+        defaultTab="estimator"
       />
     </>
   );

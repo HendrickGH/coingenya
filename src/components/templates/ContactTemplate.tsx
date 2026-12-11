@@ -1,4 +1,5 @@
-import { ContactForm } from "@/components/organisms/ContactForm";
+import { ContactHub } from "@/components/organisms/ContactHub";
+import { FaqBand } from "@/components/organisms/FaqBand";
 import { HeroSection } from "@/components/organisms/HeroSection";
 import type { ContactPageContent, SiteConfig } from "@/types/content";
 
@@ -8,7 +9,7 @@ interface ContactTemplateProps {
 }
 
 /**
- * Plantilla de `/contacto`: formulario placeholder EmailJS, socios directores y WhatsApp.
+ * Plantilla de `/contacto`: concentrador de cotización/solicitud, directorio de socios y FAQ comercial.
  */
 export function ContactTemplate({ site, contact }: ContactTemplateProps) {
   return (
@@ -21,7 +22,7 @@ export function ContactTemplate({ site, contact }: ContactTemplateProps) {
         image={contact.hero.image}
       />
 
-      <ContactForm
+      <ContactHub
         eyebrow={contact.formEyebrow}
         heading={contact.formHeading}
         description={contact.formDescription}
@@ -33,7 +34,17 @@ export function ContactTemplate({ site, contact }: ContactTemplateProps) {
         coverage={site.coverage}
         directors={site.directors}
         tone="bone"
+        defaultTab="estimator"
       />
+
+      {contact.faqItems && contact.faqItems.length > 0 ? (
+        <FaqBand
+          eyebrow={contact.faqEyebrow ?? "Dudas Frecuentes"}
+          heading={contact.faqHeading ?? "Claridad antes de iniciar"}
+          items={contact.faqItems}
+          tone="canvas"
+        />
+      ) : null}
     </>
   );
 }
