@@ -23,7 +23,7 @@
     { "label": "Diagnóstico", "value": "Termografía infrarroja y medición de flujo" },
     { "label": "Instalaciones", "value": "Ductería espiral galvanizada y controles HVAC" },
     { "label": "Gobernanza", "value": "Planes preventivos/predictivos por SLAs y KPIs" },
-    { "label": "Objetivo", "value": "Continuidad operativa y ahorro energético" }
+    { "label": "Alcance", "value": "Ductería, control automático y balanceo" }
   ],
   "gallery": [
     {

@@ -59,7 +59,7 @@ export function Tabs<T extends string>({
               <span>{tab.label}</span>
               {tab.count !== undefined ? (
                 <span className="tabular-nums text-[11px] text-ink-muted">
-                  {String(tab.count).padStart(2, "0")}
+                  {tab.count}
                 </span>
               ) : null}
               {selected ? (

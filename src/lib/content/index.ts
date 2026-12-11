@@ -152,6 +152,7 @@ const homeSchema = z.object({
         suffix: z.string().optional(),
         label: z.string(),
         detail: z.string(),
+        isYear: z.boolean().default(false),
         isPlaceholder: z.boolean().default(false),
       }),
     ),
@@ -186,7 +187,6 @@ const aboutSchema = z.object({
   visionText: z.string(),
   pillars: z.array(
     z.object({
-      code: z.string(),
       title: z.string(),
       description: z.string(),
     }),
@@ -200,7 +200,6 @@ const technicalSchema = z.object({
   introBody: z.string(),
   disciplines: z.array(
     z.object({
-      code: z.string(),
       tag: z.string(),
       title: z.string(),
       description: z.string(),

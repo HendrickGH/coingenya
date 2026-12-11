@@ -118,8 +118,7 @@ export function ImageLightbox({
             {items.length > 1 ? (
               <div className="flex items-center gap-3">
                 <span className="text-xs tabular-nums text-white/70">
-                  {String((activeIndex ?? 0) + 1).padStart(2, "0")} /{" "}
-                  {String(items.length).padStart(2, "0")}
+                  {(activeIndex ?? 0) + 1} / {items.length}
                 </span>
                 <motion.button
                   type="button"

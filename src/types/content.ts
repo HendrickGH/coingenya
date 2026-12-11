@@ -117,6 +117,7 @@ export interface MetricItem {
   suffix?: string;
   label: string;
   detail: string;
+  isYear?: boolean;
   isPlaceholder: boolean;
 }
 
@@ -184,14 +185,12 @@ export interface AboutPageContent {
   visionTitle: string;
   visionText: string;
   pillars: {
-    code: string;
     title: string;
     description: string;
   }[];
 }
 
 export interface TechnicalDiscipline {
-  code: string;
   tag: string;
   title: string;
   description: string;

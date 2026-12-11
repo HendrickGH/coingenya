@@ -22,7 +22,7 @@ export function StatItem({
   return (
     <div
       className={cx(
-        "flex flex-col justify-between p-6 sm:p-7 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1",
+        "flex flex-col justify-between p-6 sm:p-7",
         isDark ? "bg-surface-elevated" : "bg-canvas",
         className,
       )}
@@ -41,11 +41,19 @@ export function StatItem({
             isDark ? "text-canvas" : "text-ink",
           )}
         >
-          <NumberTicker
-            value={metric.value}
-            prefix={metric.prefix}
-            suffix={metric.suffix}
-          />
+          {metric.isYear ? (
+            <span className="font-display tabular-nums">
+              {metric.prefix}
+              {metric.value}
+              {metric.suffix}
+            </span>
+          ) : (
+            <NumberTicker
+              value={metric.value}
+              prefix={metric.prefix}
+              suffix={metric.suffix}
+            />
+          )}
         </div>
       </div>
 

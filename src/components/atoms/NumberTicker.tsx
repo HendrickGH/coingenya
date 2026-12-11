@@ -31,8 +31,8 @@ export function NumberTicker({
       return;
     }
 
-    const duration = 850;
-    const baseline = Math.round(value * 0.35);
+    const duration = 550;
+    const baseline = Math.round(value * 0.6);
     let rafId = 0;
     const start = performance.now();
 

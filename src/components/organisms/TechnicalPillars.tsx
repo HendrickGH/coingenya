@@ -1,7 +1,7 @@
 import { AnimatedCheck } from "@/components/atoms/AnimatedCheck";
+import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Heading } from "@/components/atoms/Heading";
-import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import { MaskText } from "@/components/atoms/MaskText";
 import { Photo } from "@/components/atoms/Photo";
 import { Reveal } from "@/components/atoms/Reveal";
@@ -17,11 +17,13 @@ interface TechnicalPillarsProps {
   body: string;
   disciplines: TechnicalDiscipline[];
   tone?: SectionTone;
+  ctaLabel?: string;
+  ctaHref?: string;
 }
 
 /**
  * Pilares alternados de enfoque técnico BIM, MEP, sustentabilidad y biofilia
- * con Parallax interno en fotografías, Reveal direccional, MaskText y marcos CAD.
+ * con Parallax interno en fotografías, Reveal direccional y MaskText.
  */
 export function TechnicalPillars({
   eyebrow,
@@ -29,6 +31,8 @@ export function TechnicalPillars({
   body,
   disciplines,
   tone = "canvas",
+  ctaLabel,
+  ctaHref,
 }: TechnicalPillarsProps) {
   return (
     <Section tone={tone} className="overflow-x-clip">
@@ -37,6 +41,13 @@ export function TechnicalPillars({
           eyebrow={eyebrow}
           heading={heading}
           body={body}
+          action={
+            ctaLabel && ctaHref ? (
+              <Button href={ctaHref} variant="ghost" arrow>
+                {ctaLabel}
+              </Button>
+            ) : undefined
+          }
           className="mb-16"
         />
 
@@ -45,7 +56,7 @@ export function TechnicalPillars({
             const reversed = idx % 2 === 1;
             return (
               <div
-                key={item.code}
+                key={item.title}
                 className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12"
               >
                 <Reveal
@@ -56,16 +67,9 @@ export function TechnicalPillars({
                       : "space-y-5 lg:col-span-6"
                   }
                 >
-                  <div className="flex items-baseline gap-4">
-                    <Reveal variant="pop">
-                      <span className="font-display text-2xl font-semibold tabular-nums text-brand-navy">
-                        {item.code}
-                      </span>
-                    </Reveal>
-                    <Text variant="label" className="text-brand-navy">
-                      {item.tag}
-                    </Text>
-                  </div>
+                  <Text variant="label" className="block text-brand-navy">
+                    {item.tag}
+                  </Text>
 
                   <Heading as="h3" size="lg">
                     <MaskText text={item.title} />
@@ -96,18 +100,16 @@ export function TechnicalPillars({
                     reversed ? "lg:order-1 lg:col-span-6" : "lg:col-span-6"
                   }
                 >
-                  <LineDrawingFrame delay={0.14}>
-                    <Photo
-                      src={item.image.src}
-                      alt={item.image.alt}
-                      aspect="4/3"
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      reveal={reversed ? "left" : "right"}
-                      revealDelay={0.08}
-                      parallax
-                      zoomOnHover
-                    />
-                  </LineDrawingFrame>
+                  <Photo
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    aspect="4/3"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    reveal={reversed ? "left" : "right"}
+                    revealDelay={0.08}
+                    parallax
+                    zoomOnHover
+                  />
                 </div>
               </div>
             );

@@ -97,7 +97,7 @@ collections:
         options:
           - { label: Especialidad Principal, value: especialidad }
           - { label: COINGENYA SERV & Consultoría, value: coingenya-serv }
-      - { name: eyebrow, label: Kicker / Etiqueta, widget: string }
+      - { name: eyebrow, label: Kicker / Subtítulo (sin numeración), widget: string }
       - { name: title, label: Título del Servicio, widget: string }
       - { name: summary, label: Descripción Resumida, widget: text }
       - { name: details, label: Alcance Detallado, widget: text }
@@ -277,6 +277,7 @@ collections:
                   - { name: suffix, label: Sufijo (ej. +, m²), widget: string, required: false }
                   - { name: label, label: Etiqueta, widget: string }
                   - { name: detail, label: Detalle, widget: string }
+                  - { name: isYear, label: Es año calendario (sin coma ni ticker), widget: boolean, default: false, required: false }
                   - { name: isPlaceholder, label: Pendiente de Validación Cliente, widget: boolean, default: false }
           - name: sectionsCopy
             label: Encabezados de Bloques en Inicio
@@ -327,7 +328,6 @@ collections:
             label: Pilares de Valor
             widget: list
             fields:
-              - { name: code, label: Código (ej. 01), widget: string }
               - { name: title, label: Título, widget: string }
               - { name: description, label: Descripción, widget: text }
 
@@ -356,7 +356,6 @@ collections:
             label: Pilares Técnicos y Sustentables
             widget: list
             fields:
-              - { name: code, label: Código, widget: string }
               - { name: tag, label: Etiqueta, widget: string }
               - { name: title, label: Título, widget: string }
               - { name: description, label: Descripción, widget: text }

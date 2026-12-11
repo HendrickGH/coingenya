@@ -1,13 +1,13 @@
 {
   "slug": "ingenieria-mep-mantenimiento",
   "division": "especialidad",
-  "eyebrow": "03 · Ingeniería Especializada",
+  "eyebrow": "Ingeniería Especializada",
   "title": "Ingeniería MEP & Mantenimiento con SLAs",
   "summary": "Diseño, instalación y balanceo de sistemas HVAC, eléctricos e hidrosanitarios, más planes de mantenimiento preventivo y predictivo multi-sitio.",
   "details": "Aseguramos el desempeño continuo de instalaciones mecánicas, eléctricas, aire acondicionado y redes de voz y datos mediante pruebas instrumentales (termografía infrarroja y medición de caudales) y contratos gobernados por SLAs y KPIs.",
   "coverImage": {
-    "src": "/images/catalog/04-ingenieria-mep-hvac/01-calibracion-termografia-difusor.avif",
-    "alt": "Calibración térmica de instalaciones de aire acondicionado"
+    "src": "/images/catalog/04-ingenieria-mep-hvac/04-medicion-caudal-aire-hvac.avif",
+    "alt": "Medición instrumental de caudal y calibración HVAC en difusor"
   },
   "deliverables": [
     "Ingeniería de detalle mecánica, eléctrica, hidráulica y sanitaria",

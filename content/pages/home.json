@@ -61,6 +61,7 @@
         "value": 2017,
         "label": "Coordinación BIM activa",
         "detail": "Compatibilización ejecutiva en Revit y Neodata",
+        "isYear": true,
         "isPlaceholder": false
       },
       {

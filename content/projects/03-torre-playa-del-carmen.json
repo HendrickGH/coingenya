@@ -1,6 +1,6 @@
 {
   "slug": "torre-playa-del-carmen",
-  "title": "Torre Residencial — Playa del Carmen",
+  "title": "Torre Residencial en Playa del Carmen",
   "category": "residencial",
   "categoryLabel": "Residencial Vertical & Preconstrucción",
   "sector": "Desarrolladores / Residencial Triple A",
@@ -23,7 +23,7 @@
     { "label": "Tipología", "value": "Edificación habitacional de 6 niveles" },
     { "label": "Especialidad", "value": "Preconstrucción y coordinación ejecutiva" },
     { "label": "Fachada", "value": "Concreto aparente, corten y biofilia en balcones" },
-    { "label": "Enfoque", "value": "Rentabilidad para desarrollador inmobiliario" }
+    { "label": "Control", "value": "Costo paramétrico por nivel y densidad rentable" }
   ],
   "gallery": [
     {
