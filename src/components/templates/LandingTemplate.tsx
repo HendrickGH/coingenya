@@ -1,21 +1,16 @@
 import { AboutSplitBand } from "@/components/organisms/AboutSplitBand";
 import { AlliancesBand } from "@/components/organisms/AlliancesBand";
+import { CapabilitiesStrip } from "@/components/organisms/CapabilitiesStrip";
 import { ContactForm } from "@/components/organisms/ContactForm";
 import { HeroSection } from "@/components/organisms/HeroSection";
-import { MetricsBand } from "@/components/organisms/MetricsBand";
-import { PinnedMethodology } from "@/components/organisms/PinnedMethodology";
 import { ProjectsShowcase } from "@/components/organisms/ProjectsShowcase";
-import { ServicesOverview } from "@/components/organisms/ServicesOverview";
-import { TestimonialsBand } from "@/components/organisms/TestimonialsBand";
 import type {
   AllianceItemData,
   ContactPageContent,
   HomePageContent,
-  MethodologyStep,
   ProjectItem,
   ServiceItem,
   SiteConfig,
-  TestimonialItem,
 } from "@/types/content";
 
 interface LandingTemplateProps {
@@ -23,23 +18,21 @@ interface LandingTemplateProps {
   home: HomePageContent;
   services: ServiceItem[];
   projects: ProjectItem[];
-  methodology: MethodologyStep[];
   alliances: AllianceItemData[];
-  testimonials: TestimonialItem[];
   contact: ContactPageContent;
 }
 
 /**
- * Plantilla de la página principal (`/`) con los 9 bloques solicitados en el brief.
+ * Plantilla concisa de la página principal (`/`): 6 bloques diferenciados
+ * (Hero 80svh, Qué hacemos + comparativa 3D/Obra, 4 capacidades tipográficas,
+ * Portafolio destacado, Alianzas y Contacto directo).
  */
 export function LandingTemplate({
   site,
   home,
   services,
   projects,
-  methodology,
   alliances,
-  testimonials,
   contact,
 }: LandingTemplateProps) {
   const { sectionsCopy } = home;
@@ -60,21 +53,13 @@ export function LandingTemplate({
 
       <AboutSplitBand content={home.aboutSummary} tone="canvas" />
 
-      <MetricsBand
-        eyebrow={home.metrics.eyebrow}
-        heading={home.metrics.heading}
-        items={home.metrics.items}
-        tone="bone"
-      />
-
-      <ServicesOverview
+      <CapabilitiesStrip
         eyebrow={sectionsCopy.servicesEyebrow}
         heading={sectionsCopy.servicesHeading}
         body={sectionsCopy.servicesBody}
         services={services}
-        whatsappNumber={site.whatsappNumber}
-        tone="canvas"
-        ctaLabel="Ver detalle por especialidad"
+        tone="bone"
+        ctaLabel="Ver detalle y alcances"
         ctaHref="/servicios"
       />
 
@@ -85,17 +70,9 @@ export function LandingTemplate({
         projects={projects}
         whatsappNumber={site.whatsappNumber}
         mode="featured"
-        tone="bone"
+        tone="canvas"
         ctaLabel="Explorar todo el portafolio"
         ctaHref="/proyectos"
-      />
-
-      <PinnedMethodology
-        eyebrow={sectionsCopy.methodologyEyebrow}
-        heading={sectionsCopy.methodologyHeading}
-        body={sectionsCopy.methodologyBody}
-        steps={methodology}
-        tone="canvas"
       />
 
       <AlliancesBand
@@ -105,14 +82,6 @@ export function LandingTemplate({
         alliances={alliances}
         sectors={site.sectors}
         tone="ink"
-      />
-
-      <TestimonialsBand
-        eyebrow={sectionsCopy.testimonialsEyebrow}
-        heading={sectionsCopy.testimonialsHeading}
-        body={sectionsCopy.testimonialsBody}
-        testimonials={testimonials}
-        tone="canvas"
       />
 
       <ContactForm

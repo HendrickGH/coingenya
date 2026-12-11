@@ -6,12 +6,13 @@ import {
   getHomeContent,
   getMethodologySteps,
   getSiteConfig,
+  getTestimonials,
 } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Nosotros y Alianzas Estratégicas",
+  title: "Nosotros, Metodología y Alianzas",
   description:
-    "Más de 18 años integrando metodologías PMI, LEAN Construction, BIM y preconstrucción financiera junto a clientes corporativos, residenciales y desarrolladores.",
+    "Más de 18 años diseñando, presupuestando y construyendo proyectos residenciales, corporativos e instalaciones técnicas en México.",
   alternates: {
     canonical: "/nosotros",
   },
@@ -22,6 +23,7 @@ export default function NosotrosPage() {
   const about = getAboutContent();
   const home = getHomeContent();
   const alliances = getAlliances();
+  const testimonials = getTestimonials();
   const methodology = getMethodologySteps();
 
   return (
@@ -30,6 +32,7 @@ export default function NosotrosPage() {
       about={about}
       metrics={home.metrics}
       alliances={alliances}
+      testimonials={testimonials}
       methodology={methodology}
       methodologyHeading={home.sectionsCopy}
     />

@@ -3,12 +3,14 @@ import { FirmPhilosophyBand } from "@/components/organisms/FirmPhilosophyBand";
 import { HeroSection } from "@/components/organisms/HeroSection";
 import { MetricsBand } from "@/components/organisms/MetricsBand";
 import { PinnedMethodology } from "@/components/organisms/PinnedMethodology";
+import { TestimonialsBand } from "@/components/organisms/TestimonialsBand";
 import type {
   AboutPageContent,
   AllianceItemData,
   HomePageContent,
   MethodologyStep,
   SiteConfig,
+  TestimonialItem,
 } from "@/types/content";
 
 interface AboutTemplateProps {
@@ -16,18 +18,20 @@ interface AboutTemplateProps {
   about: AboutPageContent;
   metrics: HomePageContent["metrics"];
   alliances: AllianceItemData[];
+  testimonials: TestimonialItem[];
   methodology: MethodologyStep[];
   methodologyHeading: HomePageContent["sectionsCopy"];
 }
 
 /**
- * Plantilla de `/nosotros`: La Firma, filosofía, cifras, Clientes/Alianzas y metodología.
+ * Plantilla de `/nosotros`: La Firma, filosofía, cifras, Alianzas, Testimonios y metodología.
  */
 export function AboutTemplate({
   site,
   about,
   metrics,
   alliances,
+  testimonials,
   methodology,
   methodologyHeading,
 }: AboutTemplateProps) {
@@ -58,6 +62,14 @@ export function AboutTemplate({
         alliances={alliances}
         sectors={site.sectors}
         tone="ink"
+      />
+
+      <TestimonialsBand
+        eyebrow={methodologyHeading.testimonialsEyebrow}
+        heading={methodologyHeading.testimonialsHeading}
+        body={methodologyHeading.testimonialsBody}
+        testimonials={testimonials}
+        tone="canvas"
       />
 
       <PinnedMethodology
