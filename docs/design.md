@@ -15,13 +15,17 @@ Se conservan estrictamente los colores corporativos actuales de la firma en comb
 | Token CSS | Valor Hex | Rol en la Interfaz |
 |---|---|---|
 | `--color-canvas` | `#ffffff` | Superficie principal de página y lectura. |
+| `--color-ivory` | `#f7f6f2` | Superficie editorial cálida intermedia para bloques estratégicos y manifiestos. |
 | `--color-bone` | `#eeede9` | Superficie alternada cálida (bandas editoriales e inputs sobre fondo claro). |
 | `--color-bone-hover` | `#e3e1db` | Estado hover de controles neutros sobre fondo claro. |
+| `--color-bone-line` | `#dcd9d0` | Filetes divisorios arquitectónicos (`1px`) sobre fondos claros. |
 | `--color-ink` | `#181a1d` | Tinta principal de lectura, escenarios oscuros (Hero, Footer, bandas técnicas) y hover de CTA primario. |
 | `--color-ink-muted` | `#4e5158` | Texto secundario, descripciones y etiquetas de metadatos. |
 | `--color-brand-navy` | `#0e1e52` | Color institucional primario (logotipo). Reservado para CTAs primarios, indicadores activos y botón WhatsApp. |
 | `--color-brand-navy-dark` | `#09153b` | Estado hover/active de acciones en azul marino. |
-| `--color-brand-sand` | `#b5a486` | Acento cálido tierra (arena/piedra). Usado en kickers sobre oscuro, numeración de pasos, énfasis técnicos y detalle editorial. |
+| `--color-brand-sand` | `#b5a486` | Acento cálido tierra base (arena/piedra) para kickers sobre oscuro y trazos secundarios. |
+| `--color-brand-champagne` | `#d4c4a8` | Acento cálido luminoso de alto contraste (`> 10:1` sobre `#181a1d`) para palabras clave editoriales y contadores sobre escenarios oscuros. |
+| `--color-brand-bronze` | `#745b32` | Acento metálico cálido con contraste WCAG AA (`>= 5.2:1`) sobre `canvas` y `bone` para énfasis editoriales, numerales y filetes en fondos claros. |
 | `--color-surface-elevated` | `#22252a` | Tarjetas o controles sutiles dentro de secciones `--color-ink`. |
 
 ### Reglas de Uso de Color
@@ -32,16 +36,18 @@ Se conservan estrictamente los colores corporativos actuales de la firma en comb
 
 ---
 
-## 2. Tipografía
+## 2. Tipografía (Sistema Tri-Stack Editorial)
 
-Se utiliza una pareja arquitectónica moderna cargada mediante `next/font/google` en `src/app/layout.tsx`:
+Se utiliza una tríada arquitectónica cargada mediante `next/font/google` en `src/app/layout.tsx`:
 
-| Rol | Fuente | Pesos | Uso Permitido |
+| Rol | Fuente | Pesos / Ejes | Uso Permitido |
 |---|---|---|---|
-| **Display y Titulares** | `Space Grotesk` (`--font-display`) | `400`, `500`, `600`, `700` | `h1`, `h2`, `h3`, cifras destacadas, palabra de marca y encabezados de sección. |
-| **Cuerpo y Etiquetas** | `Inter` (`--font-sans`) | `400`, `500`, `600` | Párrafos (`max-w-[65ch]`), navegación, botones, formularios y datos técnicos. |
+| **Display y Estructura** | `Space Grotesk` (`--font-display`) | `400`, `500`, `600`, `700` | `h1`–`h4`, cifras destacadas, navegación, botones y kickers técnicos. |
+| **Acento Editorial** | `Newsreader` (`--font-editorial`) | Variable (`opsz`, `normal` / `italic`) | Palabras clave marcadas con `*...*` dentro de titulares (`font-editorial italic`), citas testimoniales (`blockquote`), manifiestos y numeración editorial de pasos. |
+| **Cuerpo y Datos** | `Inter` (`--font-sans`) | `400`, `500`, `600` | Párrafos (`16px` base, `max-w-[65ch]`), formularios, listas de entregables y fichas técnicas. |
 
-- **Regla numérica:** Todas las métricas (`18+`, `m²`, contadores de pasos secuenciales `01 / 06` en metodología, teléfonos y fichas técnicas) usan `font-variant-numeric: tabular-nums` en `Space Grotesk` o `Inter`. Los años calendario (`2017`) se renderizan fijos sin separador de miles ni animación de conteo, y no se numeran tarjetas o bloques paralelos sin orden secuencial obligatorio. Se evita `font-mono`.
+- **Piso de accesibilidad y escala modular:** Todo texto visible mantiene un piso estricto de **`12px` (`text-xs`)** — prohibidos los tamaños sub-12px (`10px`, `11px`) y valores arbitrarios fuera de escala (`13px`, `15px`). La jerarquía de títulos diferencia explícitamente Hero Home (`60px`), Hero de página (`48px`), Sección `h2` (`40px`) y Tarjeta `h3` (`26px`).
+- **Regla numérica:** Todas las métricas (`18+`, `m²`, contadores de pasos secuenciales `01 / 06` en metodología, teléfonos y fichas técnicas) usan `font-variant-numeric: tabular-nums`. Los años calendario (`2017`) se renderizan fijos sin separador de miles ni animación de conteo, y no se numeran tarjetas o bloques paralelos sin orden secuencial obligatorio. Se evita `font-mono`.
 - **Logotipo:** Se mantiene intacto el logotipo oficial de Coingenya (`public/brand/logo-coingenya.png` sobre claro y `public/brand/logo-coingenya-light.png` sobre oscuro, hasta recibir la versión vectorial editable del cliente).
 
 ---
