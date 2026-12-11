@@ -146,11 +146,11 @@ export interface HomePageContent {
   hero: {
     eyebrow: string;
     headline: string;
-    subheadline: string;
-    primaryCtaLabel: string;
-    primaryCtaHref: string;
-    secondaryCtaLabel: string;
-    secondaryCtaHref: string;
+    subheadline?: string;
+    primaryCtaLabel?: string;
+    primaryCtaHref?: string;
+    secondaryCtaLabel?: string;
+    secondaryCtaHref?: string;
     slides: HeroSlide[];
   };
   aboutSummary: {

@@ -148,11 +148,11 @@ const homeSchema = z.object({
   hero: z.object({
     eyebrow: z.string(),
     headline: z.string(),
-    subheadline: z.string(),
-    primaryCtaLabel: z.string(),
-    primaryCtaHref: z.string(),
-    secondaryCtaLabel: z.string(),
-    secondaryCtaHref: z.string(),
+    subheadline: z.string().optional(),
+    primaryCtaLabel: z.string().optional(),
+    primaryCtaHref: z.string().optional(),
+    secondaryCtaLabel: z.string().optional(),
+    secondaryCtaHref: z.string().optional(),
     slides: z
       .array(
         mediaAssetSchema.extend({

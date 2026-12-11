@@ -1,12 +1,9 @@
 {
   "hero": {
     "eyebrow": "Construcción · Ingeniería · Arquitectura",
-    "headline": "Diseñamos para *construir*, presupuestamos para *decidir*, gestionamos para *cumplir*.",
-    "subheadline": "Más de 18 años integrando diseño arquitectónico, preconstrucción financiera, ingeniería MEP y ejecución llave en mano para proyectos residenciales, corporativos e inmobiliarios de alta exigencia.",
-    "primaryCtaLabel": "Cotizar Proyecto",
-    "primaryCtaHref": "/contacto",
-    "secondaryCtaLabel": "Explorar Portafolio",
-    "secondaryCtaHref": "/proyectos",
+    "headline": "Diseñamos para *construir*,\npresupuestamos para *decidir*,\ngestionamos para *cumplir*.",
+    "primaryCtaLabel": "Explorar Portafolio",
+    "primaryCtaHref": "/proyectos",
     "slides": [
       {
         "src": "/images/catalog/hero/01-hero-corporativo-nielsen.avif",

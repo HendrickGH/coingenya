@@ -247,12 +247,12 @@ collections:
             widget: object
             fields:
               - { name: eyebrow, label: Kicker Superior, widget: string }
-              - { name: headline, label: Titular Principal (H1), widget: string, hint: "Opcional: encierra entre *asteriscos* palabras clave para destacarlas en tipografía editorial." }
-              - { name: subheadline, label: Subtítulo / Frase Clave, widget: text }
-              - { name: primaryCtaLabel, label: Botón Primario, widget: string }
-              - { name: primaryCtaHref, label: Ruta Botón Primario, widget: string }
-              - { name: secondaryCtaLabel, label: Botón Secundario, widget: string }
-              - { name: secondaryCtaHref, label: Ruta Botón Secundario, widget: string }
+              - { name: headline, label: Titular Principal (H1), widget: text, hint: "Opcional: usa saltos de línea para forzar renglones y *asteriscos* para destacar palabras en tipografía editorial." }
+              - { name: subheadline, label: Subtítulo / Frase Clave (Opcional), widget: text, required: false }
+              - { name: primaryCtaLabel, label: Botón Primario, widget: string, required: false }
+              - { name: primaryCtaHref, label: Ruta Botón Primario, widget: string, required: false }
+              - { name: secondaryCtaLabel, label: Botón Secundario (Opcional), widget: string, required: false }
+              - { name: secondaryCtaHref, label: Ruta Botón Secundario (Opcional), widget: string, required: false }
               - name: slides
                 label: Fotografías / Renders de Portada
                 widget: list

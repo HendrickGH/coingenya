@@ -24,7 +24,7 @@ interface HeroSectionProps {
   variant: "home" | "page";
   eyebrow: string;
   headline: string;
-  subheadline: string;
+  subheadline?: string;
   slides?: HeroSlide[];
   image?: MediaAsset;
   primaryCtaLabel?: string;
@@ -78,7 +78,24 @@ export function HeroSection({
   }, [mediaList.length, reduceMotion]);
 
   const isHome = variant === "home";
+  const hasSubheadline = Boolean(subheadline && subheadline.trim().length > 0);
   const activeCaption = mediaList[activeSlide]?.captionLabel ?? "";
+
+  const ctaGroup =
+    primaryCtaLabel && primaryCtaHref ? (
+      <Reveal trigger="mount" variant="pop" delay={0.22}>
+        <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+          <Button href={primaryCtaHref} variant="primary" arrow>
+            {primaryCtaLabel}
+          </Button>
+          {secondaryCtaLabel && secondaryCtaHref ? (
+            <Button href={secondaryCtaHref} variant="outline">
+              {secondaryCtaLabel}
+            </Button>
+          ) : null}
+        </div>
+      </Reveal>
+    ) : null;
 
   return (
     <section
@@ -142,7 +159,12 @@ export function HeroSection({
         <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
           <motion.div
             style={reduceMotion ? undefined : { y: fgLeftY, opacity: fgOpacity }}
-            className="space-y-4 will-change-transform lg:col-span-7"
+            className={cx(
+              "will-change-transform",
+              hasSubheadline
+                ? "space-y-4 lg:col-span-7"
+                : "space-y-6 lg:col-span-8",
+            )}
           >
             <Reveal trigger="mount" variant="left" delay={0.04}>
               <Text as="p" variant="eyebrow" className="text-brand-sand">
@@ -154,7 +176,10 @@ export function HeroSection({
               as="h1"
               size={isHome ? "display" : "page"}
               tone="dark"
-              className="max-w-[19ch] text-white"
+              className={cx(
+                "text-white",
+                hasSubheadline ? "max-w-[19ch]" : "max-w-none",
+              )}
             >
               <MaskText
                 text={headline}
@@ -164,90 +189,92 @@ export function HeroSection({
                 stagger={0.032}
               />
             </Heading>
+
+            {!hasSubheadline && ctaGroup ? (
+              <div className="pt-2">{ctaGroup}</div>
+            ) : null}
           </motion.div>
 
-          <motion.div
-            style={reduceMotion ? undefined : { y: fgRightY, opacity: fgOpacity }}
-            className="space-y-6 border-t border-white/15 pt-6 will-change-transform lg:col-span-5 lg:border-t-0 lg:border-l lg:border-white/15 lg:pt-0 lg:pl-8"
-          >
-            <Reveal trigger="mount" variant="blur-up" delay={0.18}>
-              <Text variant="base" className="text-white/90">
-                {subheadline}
-              </Text>
-            </Reveal>
+          {hasSubheadline || mediaList.length > 1 ? (
+            <motion.div
+              style={
+                reduceMotion ? undefined : { y: fgRightY, opacity: fgOpacity }
+              }
+              className={cx(
+                "space-y-6 will-change-transform",
+                hasSubheadline
+                  ? "border-t border-white/15 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:border-white/15 lg:pt-0 lg:pl-8"
+                  : "lg:col-span-4 lg:pl-4",
+              )}
+            >
+              {hasSubheadline ? (
+                <Reveal trigger="mount" variant="blur-up" delay={0.18}>
+                  <Text variant="base" className="text-white/90">
+                    {subheadline}
+                  </Text>
+                </Reveal>
+              ) : null}
 
-            {primaryCtaLabel && primaryCtaHref ? (
-              <Reveal trigger="mount" variant="pop" delay={0.26}>
-                <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-                  <Button href={primaryCtaHref} variant="primary" arrow>
-                    {primaryCtaLabel}
-                  </Button>
-                  {secondaryCtaLabel && secondaryCtaHref ? (
-                    <Button href={secondaryCtaHref} variant="outline">
-                      {secondaryCtaLabel}
-                    </Button>
-                  ) : null}
-                </div>
-              </Reveal>
-            ) : null}
+              {hasSubheadline ? ctaGroup : null}
 
-            {mediaList.length > 1 ? (
-              <Reveal trigger="mount" variant="fade" delay={0.32}>
-                <div
-                  aria-label="Obra destacada en portada"
-                  className="space-y-3 pt-2"
-                >
-                  <div className="flex items-center justify-between gap-4 font-display text-xs uppercase tracking-[0.14em] text-white/85">
-                    <TextMorph text={activeCaption} />
-                    <span className="shrink-0 font-editorial italic text-sm normal-case tracking-normal tabular-nums text-brand-champagne">
-                      {String(activeSlide + 1).padStart(2, "0")} /{" "}
-                      {String(mediaList.length).padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  <LayoutGroup id={`hero-slide-dots-${heroGroupId}`}>
-                    <div className="flex items-center gap-1.5">
-                      {mediaList.map((item, idx) => {
-                        const selected = idx === activeSlide;
-                        return (
-                          <button
-                            key={`${item.src}-${idx}`}
-                            type="button"
-                            onClick={() => setActiveSlide(idx)}
-                            aria-label={`Mostrar obra ${idx + 1}: ${item.captionLabel || item.alt}`}
-                            className="relative h-1.5 flex-1 overflow-hidden bg-white/20 cursor-pointer"
-                          >
-                            {selected ? (
-                              <>
-                                <motion.span
-                                  layoutId={`hero-active-slide-bar-${heroGroupId}`}
-                                  transition={TACTILE_SPRING}
-                                  className="absolute inset-0 bg-brand-sand/35"
-                                />
-                                {!reduceMotion ? (
-                                  <motion.span
-                                    key={activeSlide}
-                                    initial={{ scaleX: 0 }}
-                                    animate={{ scaleX: 1 }}
-                                    transition={{
-                                      duration: SLIDE_INTERVAL_MS / 1000,
-                                      ease: "linear",
-                                    }}
-                                    style={{ transformOrigin: "left" }}
-                                    className="absolute inset-0 bg-brand-sand"
-                                  />
-                                ) : null}
-                              </>
-                            ) : null}
-                          </button>
-                        );
-                      })}
+              {mediaList.length > 1 ? (
+                <Reveal trigger="mount" variant="fade" delay={0.28}>
+                  <div
+                    aria-label="Obra destacada en portada"
+                    className="space-y-3 pt-2"
+                  >
+                    <div className="flex items-center justify-between gap-4 font-display text-xs uppercase tracking-[0.14em] text-white/85">
+                      <TextMorph text={activeCaption} />
+                      <span className="shrink-0 font-editorial italic text-sm normal-case tracking-normal tabular-nums text-brand-champagne">
+                        {String(activeSlide + 1).padStart(2, "0")} /{" "}
+                        {String(mediaList.length).padStart(2, "0")}
+                      </span>
                     </div>
-                  </LayoutGroup>
-                </div>
-              </Reveal>
-            ) : null}
-          </motion.div>
+
+                    <LayoutGroup id={`hero-slide-dots-${heroGroupId}`}>
+                      <div className="flex items-center gap-1.5">
+                        {mediaList.map((item, idx) => {
+                          const selected = idx === activeSlide;
+                          return (
+                            <button
+                              key={`${item.src}-${idx}`}
+                              type="button"
+                              onClick={() => setActiveSlide(idx)}
+                              aria-label={`Mostrar obra ${idx + 1}: ${item.captionLabel || item.alt}`}
+                              className="relative h-1.5 flex-1 overflow-hidden bg-white/20 cursor-pointer"
+                            >
+                              {selected ? (
+                                <>
+                                  <motion.span
+                                    layoutId={`hero-active-slide-bar-${heroGroupId}`}
+                                    transition={TACTILE_SPRING}
+                                    className="absolute inset-0 bg-brand-sand/35"
+                                  />
+                                  {!reduceMotion ? (
+                                    <motion.span
+                                      key={activeSlide}
+                                      initial={{ scaleX: 0 }}
+                                      animate={{ scaleX: 1 }}
+                                      transition={{
+                                        duration: SLIDE_INTERVAL_MS / 1000,
+                                        ease: "linear",
+                                      }}
+                                      style={{ transformOrigin: "left" }}
+                                      className="absolute inset-0 bg-brand-sand"
+                                    />
+                                  ) : null}
+                                </>
+                              ) : null}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </LayoutGroup>
+                  </div>
+                </Reveal>
+              ) : null}
+            </motion.div>
+          ) : null}
         </div>
       </Container>
     </section>
