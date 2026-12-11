@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { SiteChrome } from "@/components/templates/SiteChrome";
 import { getSiteConfig } from "@/lib/content";
+import { normalizeHandle } from "@/lib/whatsapp";
 import "./globals.css";
 
 const inter = Inter({
@@ -28,7 +29,8 @@ export const metadata: Metadata = {
   description:
     "Diseñamos para construir, presupuestamos para decidir, gestionamos para cumplir. Más de 18 años en arquitectura, preconstrucción BIM e ingeniería MEP en México.",
   icons: {
-    icon: "/brand/logo-coingenya.png",
+    icon: "/brand/icon.png",
+    apple: "/brand/icon.png",
   },
   openGraph: {
     type: "website",
@@ -37,7 +39,21 @@ export const metadata: Metadata = {
     title: "COINGENYA — Construcción, Ingeniería y Arquitectura",
     description:
       "Proyectos residenciales de alta gama, adecuaciones corporativas, coordinación BIM e ingeniería MEP con control físico-financiero.",
-    images: ["/images/catalog/hero/01-hero-corporativo-nielsen.avif"],
+    images: [
+      {
+        url: "/brand/og-cover.jpg",
+        width: 1200,
+        height: 630,
+        alt: "COINGENYA — Construcción, Ingeniería y Arquitectura",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "COINGENYA — Construcción, Ingeniería y Arquitectura",
+    description:
+      "Proyectos residenciales de alta gama, adecuaciones corporativas, coordinación BIM e ingeniería MEP con control físico-financiero.",
+    images: ["/brand/og-cover.jpg"],
   },
 };
 
@@ -47,6 +63,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const site = getSiteConfig();
+  const instagramSlug = normalizeHandle(site.instagramHandle);
+  const tiktokSlug = normalizeHandle(site.tiktokHandle);
+  const sameAs = [
+    instagramSlug ? `https://www.instagram.com/${instagramSlug}/` : null,
+    tiktokSlug ? `https://www.tiktok.com/@${tiktokSlug}` : null,
+  ].filter((item): item is string => Boolean(item));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -57,10 +79,7 @@ export default function RootLayout({
     areaServed: "MX",
     telephone: site.directors[0]?.phone.split("·")[0]?.trim(),
     email: site.directors[0]?.email,
-    sameAs: [
-      `https://www.instagram.com/${site.instagramHandle.replace(/^@/, "")}/`,
-      `https://www.tiktok.com/${site.tiktokHandle}`,
-    ],
+    sameAs,
   };
 
   return (
