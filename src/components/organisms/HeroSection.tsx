@@ -12,9 +12,11 @@ import { cx } from "@/lib/cx";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Heading } from "@/components/atoms/Heading";
+import { MaskText } from "@/components/atoms/MaskText";
 import { Photo } from "@/components/atoms/Photo";
-import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
+import { Reveal } from "@/components/atoms/Reveal";
 import { Text } from "@/components/atoms/Text";
+import { TextMorph } from "@/components/atoms/TextMorph";
 import { ARCHITECTURAL_EASE, TACTILE_SPRING } from "@/lib/motion/presets";
 import type { HeroSlide, MediaAsset } from "@/types/content";
 
@@ -34,8 +36,8 @@ interface HeroSectionProps {
 const SLIDE_INTERVAL_MS = 5500;
 
 /**
- * Hero reutilizable para la portada principal (`variant="home"`) y las páginas
- * secundarias (`variant="page"`), con Parallax sutil y entrada orquestada.
+ * Hero multi-capa con Parallax diferencial, Reveal por máscara + blur en titular,
+ * TextMorph en obra destacada y selector direccional de diapositivas.
  */
 export function HeroSection({
   variant,
@@ -57,7 +59,11 @@ export function HeroSection({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
+
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+  const fgLeftY = useTransform(scrollYProgress, [0, 1], ["0px", "-42px"]);
+  const fgRightY = useTransform(scrollYProgress, [0, 1], ["0px", "-18px"]);
+  const fgOpacity = useTransform(scrollYProgress, [0.45, 1], [1, 0.25]);
 
   const mediaList: Array<MediaAsset & { captionLabel?: string }> =
     slides && slides.length > 0 ? slides : image ? [image] : [];
@@ -71,6 +77,7 @@ export function HeroSection({
   }, [mediaList.length, reduceMotion]);
 
   const isHome = variant === "home";
+  const activeCaption = mediaList[activeSlide]?.captionLabel ?? "";
 
   return (
     <section
@@ -82,10 +89,10 @@ export function HeroSection({
           : "min-h-[54svh] py-14 sm:py-20",
       )}
     >
-      {/* Fondo fotográfico con Parallax arquitectónico */}
+      {/* Fondo fotográfico con Parallax y zoom sutil */}
       <motion.div
         style={reduceMotion ? undefined : { y: bgY }}
-        className="pointer-events-none absolute inset-x-0 -top-[12%] bottom-0 will-change-transform"
+        className="pointer-events-none absolute inset-x-0 -top-[14%] bottom-0 will-change-transform"
       >
         {mediaList.map((item, idx) => {
           const isCurrent = idx === activeSlide;
@@ -94,7 +101,7 @@ export function HeroSection({
               key={item.src}
               className={cx(
                 "absolute inset-0 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                isCurrent ? "opacity-100 scale-100" : "opacity-0 scale-[1.04]",
+                isCurrent ? "opacity-100 scale-100" : "opacity-0 scale-[1.06]",
               )}
             >
               <Photo
@@ -116,40 +123,45 @@ export function HeroSection({
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/60 to-ink/40"
       />
 
-      {/* Contenido en primer plano con orquestación escalonada */}
+      {/* Contenido en primer plano con planos Parallax independientes y Mask + Blur reveal */}
       <Container className="relative z-10 w-full">
-        <StaggerGroup
-          trigger="mount"
-          stagger={0.08}
-          delayChildren={0.04}
-          className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12"
-        >
-          <div className="space-y-4 lg:col-span-8">
-            <StaggerItem>
+        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+          <motion.div
+            style={reduceMotion ? undefined : { y: fgLeftY, opacity: fgOpacity }}
+            className="space-y-4 will-change-transform lg:col-span-8"
+          >
+            <Reveal trigger="mount" variant="left" delay={0.04}>
               <Text as="p" variant="eyebrow" className="text-brand-sand">
                 {eyebrow}
               </Text>
-            </StaggerItem>
-            <StaggerItem>
-              <Heading
-                as="h1"
-                size={isHome ? "display" : "xl"}
-                className="max-w-[20ch] text-white"
-              >
-                {headline}
-              </Heading>
-            </StaggerItem>
-          </div>
+            </Reveal>
 
-          <div className="space-y-6 lg:col-span-4">
-            <StaggerItem>
+            <Heading
+              as="h1"
+              size={isHome ? "display" : "xl"}
+              className="max-w-[20ch] text-white"
+            >
+              <MaskText
+                text={headline}
+                trigger="mount"
+                delay={0.08}
+                stagger={0.032}
+              />
+            </Heading>
+          </motion.div>
+
+          <motion.div
+            style={reduceMotion ? undefined : { y: fgRightY, opacity: fgOpacity }}
+            className="space-y-6 will-change-transform lg:col-span-4"
+          >
+            <Reveal trigger="mount" variant="blur-up" delay={0.18}>
               <Text variant="base" className="text-white/90">
                 {subheadline}
               </Text>
-            </StaggerItem>
+            </Reveal>
 
             {primaryCtaLabel && primaryCtaHref ? (
-              <StaggerItem>
+              <Reveal trigger="mount" variant="pop" delay={0.26}>
                 <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
                   <Button href={primaryCtaHref} variant="primary" arrow>
                     {primaryCtaLabel}
@@ -160,24 +172,17 @@ export function HeroSection({
                     </Button>
                   ) : null}
                 </div>
-              </StaggerItem>
+              </Reveal>
             ) : null}
 
             {mediaList.length > 1 ? (
-              <StaggerItem>
+              <Reveal trigger="mount" variant="fade" delay={0.32}>
                 <div
                   aria-label="Obra destacada en portada"
                   className="space-y-2.5 pt-2"
                 >
-                  <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-white/75 tabular-nums">
-                    <motion.span
-                      key={activeSlide}
-                      initial={reduceMotion ? false : { opacity: 0, y: 4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.35, ease: ARCHITECTURAL_EASE }}
-                    >
-                      {mediaList[activeSlide]?.captionLabel}
-                    </motion.span>
+                  <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-white/80 tabular-nums">
+                    <TextMorph text={activeCaption} />
                     <span>
                       {String(activeSlide + 1).padStart(2, "0")} /{" "}
                       {String(mediaList.length).padStart(2, "0")}
@@ -194,14 +199,29 @@ export function HeroSection({
                             type="button"
                             onClick={() => setActiveSlide(idx)}
                             aria-label={`Mostrar obra ${idx + 1}: ${item.captionLabel || item.alt}`}
-                            className="relative h-1 flex-1 bg-white/20 cursor-pointer"
+                            className="relative h-1.5 flex-1 overflow-hidden bg-white/20 cursor-pointer"
                           >
                             {selected ? (
-                              <motion.span
-                                layoutId="hero-active-slide-bar"
-                                transition={TACTILE_SPRING}
-                                className="absolute inset-0 bg-brand-sand"
-                              />
+                              <>
+                                <motion.span
+                                  layoutId="hero-active-slide-bar"
+                                  transition={TACTILE_SPRING}
+                                  className="absolute inset-0 bg-brand-sand/35"
+                                />
+                                {!reduceMotion ? (
+                                  <motion.span
+                                    key={activeSlide}
+                                    initial={{ scaleX: 0 }}
+                                    animate={{ scaleX: 1 }}
+                                    transition={{
+                                      duration: SLIDE_INTERVAL_MS / 1000,
+                                      ease: "linear",
+                                    }}
+                                    style={{ transformOrigin: "left" }}
+                                    className="absolute inset-0 bg-brand-sand"
+                                  />
+                                ) : null}
+                              </>
                             ) : null}
                           </button>
                         );
@@ -209,11 +229,22 @@ export function HeroSection({
                     </div>
                   </LayoutGroup>
                 </div>
-              </StaggerItem>
+              </Reveal>
             ) : null}
-          </div>
-        </StaggerGroup>
+          </motion.div>
+        </div>
       </Container>
+
+      {isHome && !reduceMotion ? (
+        <motion.div
+          aria-hidden="true"
+          animate={{ y: [0, 6, 0], opacity: [0.45, 0.85, 0.45] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: ARCHITECTURAL_EASE }}
+          className="pointer-events-none absolute bottom-4 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 lg:flex"
+        >
+          <span className="h-5 w-px bg-brand-sand/80" />
+        </motion.div>
+      ) : null}
     </section>
   );
 }

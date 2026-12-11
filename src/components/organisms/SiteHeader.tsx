@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  LayoutGroup,
+  motion,
+  useReducedMotion,
+} from "motion/react";
 import { cx } from "@/lib/cx";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
@@ -11,7 +16,11 @@ import { Icon } from "@/components/atoms/Icon";
 import { Logo } from "@/components/atoms/Logo";
 import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { NavItem } from "@/components/molecules/NavItem";
-import { ARCHITECTURAL_EASE, TACTILE_SPRING } from "@/lib/motion/presets";
+import {
+  ARCHITECTURAL_EASE,
+  OVERSHOOT_POP_SPRING,
+  TACTILE_SPRING,
+} from "@/lib/motion/presets";
 import type { SiteConfig } from "@/types/content";
 
 interface SiteHeaderProps {
@@ -19,8 +28,8 @@ interface SiteHeaderProps {
 }
 
 /**
- * Cabecera principal smart-sticky con subrayado compartido (`layoutId`), menú móvil animado
- * y medición de altura para sincronizar el offset de anclas y bloques sticky.
+ * Cabecera principal smart-sticky con subrayado compartido (`layoutId`), drawer móvil
+ * Origin-aware cerrable por Swipe to dismiss y medición dinámica de altura.
  */
 export function SiteHeader({ site }: SiteHeaderProps) {
   const pathname = usePathname();
@@ -127,13 +136,19 @@ export function SiteHeader({ site }: SiteHeaderProps) {
 
       {/* Navegación principal */}
       <Container className="flex h-18 items-center justify-between gap-4 sm:h-20">
-        <Link
-          href="/"
-          className="inline-flex min-h-[44px] items-center transition-opacity duration-200 hover:opacity-85"
-          aria-label={`${site.brandName} — Inicio`}
+        <motion.div
+          whileHover={prefersReducedMotion ? undefined : { scale: 1.03 }}
+          whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
+          transition={TACTILE_SPRING}
         >
-          <Logo src={site.logoLightGround} alt={site.brandName} priority />
-        </Link>
+          <Link
+            href="/"
+            className="inline-flex min-h-[44px] items-center"
+            aria-label={`${site.brandName} — Inicio`}
+          >
+            <Logo src={site.logoLightGround} alt={site.brandName} priority />
+          </Link>
+        </motion.div>
 
         <LayoutGroup id="desktop-nav">
           <nav
@@ -171,8 +186,8 @@ export function SiteHeader({ site }: SiteHeaderProps) {
           <motion.button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
-            transition={TACTILE_SPRING}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+            transition={OVERSHOOT_POP_SPRING}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
@@ -183,52 +198,76 @@ export function SiteHeader({ site }: SiteHeaderProps) {
         </div>
       </Container>
 
-      {/* Menú móvil a pantalla completa con presencia y cascada */}
+      {/* Menú móvil Origin-aware (nace desde esquina superior derecha) y cerrable por Swipe */}
       <AnimatePresence>
         {mobileOpen ? (
           <motion.div
             id="mobile-navigation"
-            initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
-            transition={{ duration: 0.24, ease: ARCHITECTURAL_EASE }}
-            className="fixed inset-x-0 top-[var(--chrome-h)] bottom-0 z-50 flex flex-col justify-between bg-ink px-6 py-8 text-canvas lg:hidden"
+            initial={
+              prefersReducedMotion
+                ? false
+                : { opacity: 0, scale: 0.94, y: -10 }
+            }
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={
+              prefersReducedMotion
+                ? undefined
+                : { opacity: 0, scale: 0.96, y: -14 }
+            }
+            transition={{ duration: 0.28, ease: ARCHITECTURAL_EASE }}
+            style={{ transformOrigin: "top right" }}
+            drag={prefersReducedMotion ? false : "y"}
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0.25, bottom: 0.06 }}
+            onDragEnd={(_, info) => {
+              if (info.offset.y < -80 || info.velocity.y < -380) {
+                setMobileOpen(false);
+              }
+            }}
+            className="fixed inset-x-0 top-[var(--chrome-h)] bottom-0 z-50 flex flex-col justify-between bg-ink px-6 pt-4 pb-8 text-canvas lg:hidden"
           >
-            <nav
-              aria-label="Navegación móvil"
-              className="flex flex-col"
-            >
-              <StaggerGroup
-                trigger="mount"
-                stagger={0.05}
-                delayChildren={0.05}
-                className="flex flex-col gap-2"
-              >
-                {site.navigation.map((item) => {
-                  const active =
-                    item.href === "/"
-                      ? pathname === "/"
-                      : pathname.startsWith(item.href);
-                  return (
-                    <StaggerItem key={item.href} variant="left">
-                      <NavItem
-                        href={item.href}
-                        label={item.label}
-                        active={active}
-                        tone="dark"
-                        onClick={() => setMobileOpen(false)}
-                        className="py-3 text-base"
-                      />
-                    </StaggerItem>
-                  );
-                })}
-              </StaggerGroup>
-            </nav>
+            <div className="space-y-4">
+              <div
+                aria-hidden="true"
+                className="mx-auto h-1 w-12 bg-white/25"
+              />
+              <nav aria-label="Navegación móvil" className="flex flex-col">
+                <StaggerGroup
+                  trigger="mount"
+                  stagger={0.055}
+                  delayChildren={0.06}
+                  className="flex flex-col gap-2"
+                >
+                  {site.navigation.map((item) => {
+                    const active =
+                      item.href === "/"
+                        ? pathname === "/"
+                        : pathname.startsWith(item.href);
+                    return (
+                      <StaggerItem key={item.href} variant="left">
+                        <NavItem
+                          href={item.href}
+                          label={item.label}
+                          active={active}
+                          tone="dark"
+                          onClick={() => setMobileOpen(false)}
+                          className="py-3 text-base"
+                        />
+                      </StaggerItem>
+                    );
+                  })}
+                </StaggerGroup>
+              </nav>
+            </div>
 
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.22, ease: ARCHITECTURAL_EASE }}
+              transition={{
+                duration: 0.32,
+                delay: 0.22,
+                ease: ARCHITECTURAL_EASE,
+              }}
               className="space-y-4 pt-6"
             >
               <Button

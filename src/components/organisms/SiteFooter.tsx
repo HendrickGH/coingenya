@@ -5,12 +5,13 @@ import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Icon } from "@/components/atoms/Icon";
+import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import { Logo } from "@/components/atoms/Logo";
 import { Reveal } from "@/components/atoms/Reveal";
 import { Rule } from "@/components/atoms/Rule";
 import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { Text } from "@/components/atoms/Text";
-import { TACTILE_SPRING } from "@/lib/motion/presets";
+import { OVERSHOOT_POP_SPRING } from "@/lib/motion/presets";
 import type { SiteConfig } from "@/types/content";
 
 interface SiteFooterProps {
@@ -18,7 +19,8 @@ interface SiteFooterProps {
 }
 
 /**
- * Pie de página institucional sobre fondo oscuro `--color-ink` con cascada ordenada por columna.
+ * Pie de página institucional sobre fondo oscuro `--color-ink` con cascada por columna,
+ * trazado CAD en bloque directo y separador animado `Line drawing`.
  */
 export function SiteFooter({ site }: SiteFooterProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -33,7 +35,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
           className="grid grid-cols-1 gap-12 pb-14 md:grid-cols-12"
         >
           {/* Identidad y propósito */}
-          <StaggerItem className="space-y-5 md:col-span-4">
+          <StaggerItem variant="blur-up" className="space-y-5 md:col-span-4">
             <Logo src={site.logoDarkGround} alt={site.brandName} />
             <Text variant="base" className="max-w-[36ch] text-canvas/80">
               {site.valueStatement}
@@ -53,7 +55,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-block py-1 text-canvas/80 transition-all duration-200 hover:translate-x-1 hover:text-white"
+                    className="inline-block py-1 text-canvas/80 transition-all duration-200 hover:translate-x-1.5 hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -74,41 +76,45 @@ export function SiteFooter({ site }: SiteFooterProps) {
             </ul>
           </StaggerItem>
 
-          {/* Contacto Directo */}
-          <StaggerItem className="space-y-4 md:col-span-3">
-            <Text variant="label" className="text-brand-sand">
-              Contacto Directo
-            </Text>
-            <div className="space-y-3 text-xs text-canvas/80">
-              {site.directors.slice(0, 2).map((dir) => (
-                <div key={dir.email} className="space-y-0.5">
-                  <p className="font-medium text-white">{dir.name}</p>
-                  <p className="tabular-nums text-canvas/70">{dir.phone}</p>
-                  <a
-                    href={`mailto:${dir.email}`}
-                    className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-brand-sand"
-                  >
-                    {dir.email}
-                  </a>
+          {/* Contacto Directo con marco CAD Line drawing */}
+          <StaggerItem variant="pop" className="md:col-span-3">
+            <LineDrawingFrame tone="dark" className="bg-surface-elevated/60 p-5">
+              <div className="space-y-4">
+                <Text variant="label" className="text-brand-sand">
+                  Contacto Directo
+                </Text>
+                <div className="space-y-3 text-xs text-canvas/80">
+                  {site.directors.slice(0, 2).map((dir) => (
+                    <div key={dir.email} className="space-y-0.5">
+                      <p className="font-medium text-white">{dir.name}</p>
+                      <p className="tabular-nums text-canvas/70">{dir.phone}</p>
+                      <a
+                        href={`mailto:${dir.email}`}
+                        className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-brand-sand"
+                      >
+                        {dir.email}
+                      </a>
+                    </div>
+                  ))}
+                  <div className="pt-2">
+                    <Button
+                      href={whatsappUrl}
+                      external
+                      variant="inverse"
+                      size="sm"
+                      arrow
+                      className="w-full sm:w-auto"
+                    >
+                      WhatsApp Comercial
+                    </Button>
+                  </div>
+                  <div className="pt-2 text-[11px] text-canvas/65">
+                    <span className="mr-4">IG: {site.instagramHandle}</span>
+                    <span>TK: {site.tiktokHandle}</span>
+                  </div>
                 </div>
-              ))}
-              <div className="pt-2">
-                <Button
-                  href={whatsappUrl}
-                  external
-                  variant="inverse"
-                  size="sm"
-                  arrow
-                  className="w-full sm:w-auto"
-                >
-                  WhatsApp Comercial
-                </Button>
               </div>
-              <div className="pt-2 text-[11px] text-canvas/65">
-                <span className="mr-4">IG: {site.instagramHandle}</span>
-                <span>TK: {site.tiktokHandle}</span>
-              </div>
-            </div>
+            </LineDrawingFrame>
           </StaggerItem>
         </StaggerGroup>
 
@@ -123,15 +129,15 @@ export function SiteFooter({ site }: SiteFooterProps) {
           <motion.button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-            whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
-            transition={TACTILE_SPRING}
+            whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
+            transition={OVERSHOOT_POP_SPRING}
             className="group inline-flex min-h-[44px] items-center gap-2 font-display text-[11px] uppercase tracking-[0.14em] text-canvas/80 transition-colors hover:text-white cursor-pointer"
           >
             <span>Volver arriba</span>
             <Icon
               name="arrow-up"
-              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-1"
             />
           </motion.button>
         </Reveal>
