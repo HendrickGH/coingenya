@@ -43,8 +43,7 @@ atoms  ──▶  molecules  ──▶  organisms  ──▶  templates  ──�
 - `ScrollProgress.tsx`: Indicador superior de lectura acoplado al scroll mediante `useScroll` + `useSpring`.
 - `Reveal.tsx`: Átomo de entrada declarativa (`up`, `left`, `right`, `scale`, `clip`, `fade`, `pop`, `blur-up`) compatible con Server Components padres y umbrales seguros en viewport.
 - `MaskText.tsx` & `TextMorph.tsx`: Átomos tipográficos para revelado por máscara + blur y morfismo carácter por carácter en títulos activos.
-- `LineDrawingFrame.tsx` & `Rule.tsx`: Trazo vectorial SVG (`pathLength`) y separadores lineales animados al entrar en viewport.
-- `MarqueeStrip.tsx`: Banda continua (`Marquee`) pausable al hover y respetuosa de `prefers-reduced-motion`.
+- `LineDrawingFrame.tsx` & `Rule.tsx`: Trazo vectorial SVG (`pathLength`) reservado a piezas focales (comparador 3D/Obra y visor de metodología) y separadores lineales animados.
 - `StaggerGrid.tsx`: Par de átomos (`StaggerGroup` + `StaggerItem`) para orquestar cascadas ordenadas en grillas y listas.
 - `ScrollParallaxBox.tsx`: Contenedor acoplado al `scrollYProgress` para escala/paneo continuo sin *layout thrashing*.
 - `Icon.tsx`, `Logo.tsx`.
@@ -54,7 +53,7 @@ atoms  ──▶  molecules  ──▶  organisms  ──▶  templates  ──�
 - `SectionHeading.tsx`: Orden canónico Eyebrow → Heading → Body Lede → Slot opcional `action`.
 - `ProjectCard.tsx`: Tarjeta de obra limpia que delega el click al visor/modal sin acoplarse al router.
 - `ServiceCard.tsx`: Tarjeta de especialidad con disparador al modal de alcances.
-- `ProcessStepCard.tsx`: Unidad individual de paso (`01..N`) usada dentro de `PinnedMethodology`.
+- `ProcessStepCard.tsx`: Unidad individual de paso secuencial (`01..N`) usada exclusivamente dentro de `PinnedMethodology`.
 - `StatItem.tsx`, `TestimonialCard.tsx`, `AllianceItem.tsx`, `GalleryTile.tsx`.
 - `FormField.tsx`, `Tabs.tsx`, `NavItem.tsx`, `ModalShell.tsx` (accesible con focus trap y `Escape`).
 
