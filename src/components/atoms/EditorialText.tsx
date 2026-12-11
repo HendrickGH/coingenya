@@ -10,7 +10,8 @@ export interface EditorialTextProps {
 
 /**
  * Renderiza texto plano con palabras clave `*...*` en tipografía editorial
- * itálica (`Newsreader`) y color de acento con contraste WCAG AA según el tono.
+ * itálica (`Newsreader`), conservando saltos de línea explícitos (`\n`) y
+ * alineación exacta sobre la línea base tipográfica.
  */
 export function EditorialText({
   text,
@@ -18,26 +19,39 @@ export function EditorialText({
   className,
   emphasisClassName,
 }: EditorialTextProps) {
-  const segments = parseEditorialSegments(text);
+  const lines = text.split(/\r?\n/);
 
   return (
     <span className={className}>
-      {segments.map((segment, idx) =>
-        segment.emphasis ? (
-          <em
-            key={`${segment.text}-${idx}`}
-            className={cx(
-              "font-editorial italic font-normal text-[1.06em] tracking-[-0.01em]",
-              tone === "dark" ? "text-brand-champagne" : "text-brand-bronze",
-              emphasisClassName,
-            )}
-          >
-            {segment.text}
-          </em>
-        ) : (
-          <span key={`${segment.text}-${idx}`}>{segment.text}</span>
-        ),
-      )}
+      {lines.map((line, lineIdx) => {
+        const segments = parseEditorialSegments(line);
+        const content = segments.map((segment, idx) =>
+          segment.emphasis ? (
+            <em
+              key={`${segment.text}-${idx}`}
+              className={cx(
+                "font-editorial italic font-normal text-[1.05em] leading-[inherit] tracking-[-0.01em] align-baseline",
+                tone === "dark" ? "text-brand-champagne" : "text-brand-bronze",
+                emphasisClassName,
+              )}
+            >
+              {segment.text}
+            </em>
+          ) : (
+            <span key={`${segment.text}-${idx}`}>{segment.text}</span>
+          ),
+        );
+
+        if (lines.length === 1) {
+          return <span key={lineIdx}>{content}</span>;
+        }
+
+        return (
+          <span key={lineIdx} className="block">
+            {content}
+          </span>
+        );
+      })}
     </span>
   );
 }

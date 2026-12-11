@@ -15,10 +15,10 @@ interface HeadingProps {
 
 const SIZE_CLASSES: Record<HeadingSize, string> = {
   display:
-    "font-display text-3xl sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.04] tracking-[-0.025em]",
+    "font-display text-3xl sm:text-[2.5rem] lg:text-[2.625rem] xl:text-[3.375rem] font-semibold leading-[1.08] tracking-[-0.025em]",
   page:
-    "font-display text-3xl sm:text-4xl lg:text-[3rem] font-semibold leading-[1.08] tracking-[-0.02em]",
-  xl: "font-display text-2xl sm:text-3xl lg:text-[2.5rem] font-semibold leading-[1.12] tracking-[-0.015em]",
+    "font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.08] tracking-[-0.02em]",
+  xl: "font-display text-2xl sm:text-3xl lg:text-[2.375rem] font-semibold leading-[1.12] tracking-[-0.015em]",
   lg: "font-display text-xl sm:text-[1.375rem] lg:text-[1.625rem] font-medium leading-[1.22] tracking-[-0.01em]",
   md: "font-display text-lg sm:text-xl font-medium leading-[1.28]",
   sm: "font-display text-base font-semibold leading-[1.35]",

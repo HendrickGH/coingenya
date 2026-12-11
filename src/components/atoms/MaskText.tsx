@@ -22,7 +22,7 @@ interface MaskWord {
   chunks: EditorialSegment[];
 }
 
-function tokenizeMaskWords(input: string): MaskWord[] {
+function tokenizeLineWords(input: string): MaskWord[] {
   const segments = parseEditorialSegments(input.trim());
   const words: MaskWord[] = [];
   let current: EditorialSegment[] = [];
@@ -79,7 +79,11 @@ export function MaskText({
   className,
 }: MaskTextProps) {
   const prefersReducedMotion = useReducedMotion();
-  const words = tokenizeMaskWords(text);
+  const lines = text
+    .trim()
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
 
   if (prefersReducedMotion) {
     return <EditorialText text={text} tone={tone} className={className} />;
@@ -102,35 +106,48 @@ export function MaskText({
       whileInView={trigger === "inView" ? "visible" : undefined}
       viewport={trigger === "inView" ? VIEWPORT_ONCE : undefined}
     >
-      {words.map((word, idx) => (
-        <span key={`${word.chunks.map((c) => c.text).join("")}-${idx}`}>
-          <span className="inline-block overflow-hidden align-bottom px-[0.04em] -mx-[0.04em] pb-[0.18em] -mb-[0.18em]">
-            <motion.span
-              className="inline-block will-change-transform"
-              variants={wordVariants}
-            >
-              {word.chunks.map((chunk, cIdx) =>
-                chunk.emphasis ? (
-                  <em
-                    key={`${chunk.text}-${cIdx}`}
-                    className={cx(
-                      "font-editorial italic font-normal text-[1.06em] tracking-[-0.01em]",
-                      tone === "dark"
-                        ? "text-brand-champagne"
-                        : "text-brand-bronze",
-                    )}
-                  >
-                    {chunk.text}
-                  </em>
-                ) : (
-                  <span key={`${chunk.text}-${cIdx}`}>{chunk.text}</span>
-                ),
-              )}
-            </motion.span>
+      {lines.map((line, lineIdx) => {
+        const words = tokenizeLineWords(line);
+        const renderedWords = words.map((word, idx) => (
+          <span key={`${lineIdx}-${word.chunks.map((c) => c.text).join("")}-${idx}`}>
+            <span className="inline-block overflow-clip align-baseline px-[0.04em] -mx-[0.04em] pt-[0.08em] -mt-[0.08em] pb-[0.18em] -mb-[0.18em]">
+              <motion.span
+                className="inline-block align-baseline will-change-transform"
+                variants={wordVariants}
+              >
+                {word.chunks.map((chunk, cIdx) =>
+                  chunk.emphasis ? (
+                    <em
+                      key={`${chunk.text}-${cIdx}`}
+                      className={cx(
+                        "font-editorial italic font-normal text-[1.05em] leading-[inherit] tracking-[-0.01em] align-baseline",
+                        tone === "dark"
+                          ? "text-brand-champagne"
+                          : "text-brand-bronze",
+                      )}
+                    >
+                      {chunk.text}
+                    </em>
+                  ) : (
+                    <span key={`${chunk.text}-${cIdx}`}>{chunk.text}</span>
+                  ),
+                )}
+              </motion.span>
+            </span>
+            {idx < words.length - 1 ? " " : ""}
           </span>
-          {idx < words.length - 1 ? " " : ""}
-        </span>
-      ))}
+        ));
+
+        if (lines.length === 1) {
+          return <span key={lineIdx}>{renderedWords}</span>;
+        }
+
+        return (
+          <span key={lineIdx} className="block">
+            {renderedWords}
+          </span>
+        );
+      })}
     </motion.span>
   );
 }

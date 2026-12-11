@@ -34,10 +34,14 @@ export function parseEditorialSegments(input: string): EditorialSegment[] {
 }
 
 /**
- * Elimina marcadores editoriales `*...*` para atributos accesibles, JSON-LD,
- * títulos de ventana o rótulos animados por carácter (`TextMorph`).
+ * Elimina marcadores editoriales `*...*` y normaliza saltos de línea para atributos
+ * accesibles, JSON-LD, títulos de ventana o rótulos animados (`TextMorph`).
  */
 export function stripEditorialMarkup(input: string): string {
   if (!input) return "";
-  return input.replace(/\*([^*\n]+)\*/g, "$1");
+  return input
+    .replace(/\*([^*\n]+)\*/g, "$1")
+    .replace(/\r?\n+/g, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 }
