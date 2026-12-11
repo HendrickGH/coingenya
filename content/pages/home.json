@@ -28,11 +28,11 @@
     ]
   },
   "aboutSummary": {
-    "eyebrow": "La Firma",
-    "heading": "Más planificación, *menos impacto* en costo y desviaciones en obra.",
-    "lead": "En Coingenya articulamos arquitectura habitable, cálculo financiero desde la factibilidad y coordinación ejecutiva bajo metodologías PMI, LEAN Construction, Revit BIM y Neodata.",
-    "supporting": "Acompañamos tanto a clientes residenciales particulares como a empresas corporativas y desarrolladores que exigen certidumbre presupuestal, compatibilidad técnica de instalaciones y cumplimiento puntual de entregas.",
-    "ctaLabel": "Conocer la firma y alianzas",
+    "eyebrow": "Qué Hacemos",
+    "heading": "Diseñamos, presupuestamos y construimos *espacios listos* para operar.",
+    "lead": "Llevamos tu proyecto desde los primeros planos y el presupuesto real hasta la obra terminada, con fechas y costos claros desde el día uno.",
+    "supporting": "Construimos y remodelamos casas, oficinas corporativas, restaurantes e instalaciones técnicas, cuidando que cada peso invertido se refleje en el resultado final.",
+    "ctaLabel": "Cómo trabaja la firma",
     "ctaHref": "/nosotros",
     "leftImage": {
       "src": "/images/catalog/02-restaurante-el-sabor/03-render-patio-doble-altura.avif",
@@ -51,13 +51,13 @@
         "value": 18,
         "suffix": "+",
         "label": "Años de experiencia",
-        "detail": "Construcción, arquitectura e ingeniería MEP continua",
+        "detail": "Construcción, arquitectura e instalaciones en México",
         "isPlaceholder": false
       },
       {
         "value": 2017,
-        "label": "Coordinación BIM activa",
-        "detail": "Compatibilización ejecutiva en Revit y Neodata",
+        "label": "Modelado digital 3D",
+        "detail": "Planeación de obra y presupuestos digitales desde el inicio",
         "isYear": true,
         "isPlaceholder": false
       },
@@ -78,23 +78,23 @@
     ]
   },
   "sectionsCopy": {
-    "servicesEyebrow": "Capacidades Integrales",
-    "servicesHeading": "Soluciones técnicas desde la *factibilidad* hasta la operación post-obra.",
-    "servicesBody": "Integramos diseño, ingeniería de instalaciones, gerencia de construcción y operación en inmuebles activos sin detener el negocio.",
-    "projectsEyebrow": "Portafolio Selecto",
-    "projectsHeading": "*Obras ejecutadas* en los sectores corporativo, comercial, residencial y MEP.",
-    "projectsBody": "Cada expediente refleja control físico-financiero, coordinación de especialidades y calidad constructiva verificada en sitio.",
+    "servicesEyebrow": "Qué Resolvemos",
+    "servicesHeading": "Cuatro áreas para resolver tu obra *de principio a fin*.",
+    "servicesBody": "Desde el diseño y el cálculo de costos hasta las instalaciones y el mantenimiento de tu inmueble.",
+    "projectsEyebrow": "Obras Realizadas",
+    "projectsHeading": "Proyectos *construidos* en oficinas, comercios y vivienda.",
+    "projectsBody": "Haz clic en cualquier obra para ver fotos reales del proceso, acabados e instalaciones ejecutadas.",
     "methodologyEyebrow": "Cómo Trabajamos",
-    "methodologyHeading": "Un método estructurado para *decidir* antes de construir.",
-    "methodologyBody": "Nuestra metodología paso a paso elimina improvisaciones, anticipa interferencias en modelo digital y protege el presupuesto y el calendario del cliente.",
+    "methodologyHeading": "Seis pasos claros para *decidir* antes de construir.",
+    "methodologyBody": "Nuestro proceso evita improvisaciones, detecta ajustes en computadora antes de entrar a sitio y protege tu presupuesto.",
     "alliancesEyebrow": "Clientes y Alianzas",
-    "alliancesHeading": "Relaciones de *largo plazo* con desarrolladores y firmas globales.",
-    "alliancesBody": "Operamos como brazo técnico de confianza para corporativos, despachos de arquitectura, desarrolladores inmobiliarios y administradores de activos.",
+    "alliancesHeading": "Empresas y desarrolladores que *confían* en nuestro equipo.",
+    "alliancesBody": "Trabajamos directo con dueños de inmuebles, marcas globales y despachos de arquitectura en todo México.",
     "testimonialsEyebrow": "Voces de Obra",
-    "testimonialsHeading": "Lo que valoran nuestros *clientes* y aliados técnicos.",
-    "testimonialsBody": "La transparencia presupuestal y la respuesta en campo sostienen la continuidad con cada cliente.",
-    "contactEyebrow": "Atención Directa de Socios",
-    "contactHeading": "Cuéntanos tu proyecto y evaluemos su *factibilidad*.",
-    "contactBody": "Atendemos proyectos residenciales de alta gama, adecuaciones corporativas, desarrollos inmobiliarios y mantenimiento técnico en CDMX y el interior del país."
+    "testimonialsHeading": "Lo que valoran nuestros *clientes*.",
+    "testimonialsBody": "La claridad en costos y la respuesta puntual en obra sostienen la relación con cada cliente.",
+    "contactEyebrow": "Contacto Directo",
+    "contactHeading": "Cuéntanos qué necesitas *construir o remodelar*.",
+    "contactBody": "Atendemos residencias, oficinas corporativas, locales comerciales y mantenimiento técnico en CDMX y todo el país."
   }
 }

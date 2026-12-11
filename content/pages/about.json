@@ -1,33 +1,33 @@
 {
   "hero": {
     "eyebrow": "Nosotros · La Firma",
-    "heading": "Más de 18 años transformando planos en *certeza constructiva*.",
-    "subheadline": "Combinamos criterio arquitectónico, ingeniería de valor y gerencia de proyectos para que cada metro cuadrado construido responda al presupuesto y al plazo acordado.",
+    "heading": "Más de 18 años convirtiendo ideas en *obras bien hechas*.",
+    "subheadline": "Unimos diseño arquitectónico, cálculo real de costos y supervisión directa en sitio para entregar casas, oficinas y comercios en tiempo y presupuesto.",
     "image": {
       "src": "/images/catalog/01-corporativo-nielseniq/05-sala-juntas-acustica.avif",
       "alt": "Sala de juntas ejecutiva con cancelería acústica ejecutada por Coingenya"
     }
   },
   "missionTitle": "Misión",
-  "missionText": "Diseñar, presupuestar y ejecutar obras arquitectónicas e instalaciones de ingeniería con rigor financiero y trazabilidad técnica, protegiendo la inversión de clientes particulares, corporativos y desarrolladores.",
+  "missionText": "Diseñar, presupuestar y construir proyectos arquitectónicos e instalaciones con cuentas claras y calidad comprobable, cuidando la inversión de cada cliente.",
   "visionTitle": "Visión",
-  "visionText": "Consolidarnos como la firma mexicana referente en integración de preconstrucción BIM, arquitectura funcional y sistemas MEP confiables, reconocida por entregar proyectos sin sobrecostos ni retrabajos.",
+  "visionText": "Ser la firma mexicana de confianza cuando un cliente busca un solo equipo capaz de planear con precisión, diseñar con gusto y entregar obras sin sobrecostos.",
   "pillars": [
     {
-      "title": "Preconstrucción antes de ejecutar",
-      "description": "Analizamos factibilidad, catálogos de conceptos en Neodata y compatibilidad ejecutiva antes de movilizar cuadrillas al sitio."
+      "title": "Presupuesto claro antes de empezar",
+      "description": "Definimos costos reales, materiales y tiempos desde el inicio para evitar sorpresas económicas a mitad de obra."
     },
     {
-      "title": "Dirección directa por socios",
-      "description": "Cada proyecto mantiene interlocución directa con los ingenieros y arquitectos socios responsables de operación, costos e instalaciones."
+      "title": "Trato directo con los socios",
+      "description": "Hablas directamente con los ingenieros y arquitectos responsables de tu proyecto, sin intermediarios."
     },
     {
-      "title": "Coordinación multidisciplinaria",
-      "description": "Unimos arquitectura interior, estructura, HVAC, electricidad e hidrosanitaria en un mismo flujo ejecutivo para evitar conflictos en campo."
+      "title": "Diseño, obra e instalaciones juntos",
+      "description": "Coordinamos arquitectura, electricidad, aire acondicionado y plomería en un mismo equipo para que todo encaje a la primera."
     },
     {
-      "title": "Continuidad post-entrega",
-      "description": "Acompañamos el ciclo de vida del inmueble mediante planes de mantenimiento preventivo, SLAs medibles y cuadrillas especializadas."
+      "title": "Seguimiento después de la entrega",
+      "description": "Respaldamos garantías y ofrecemos mantenimiento continuo para que tu inmueble opere siempre al cien por ciento."
     }
   ]
 }

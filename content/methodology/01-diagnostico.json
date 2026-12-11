@@ -1,12 +1,12 @@
 {
   "stepNumber": "01",
-  "eyebrow": "Diagnóstico & Factibilidad",
-  "title": "Levantamiento técnico y alcance real",
-  "description": "Evaluamos el inmueble o terreno, condiciones estructurales, requerimientos MEP, normativa aplicable y objetivo de inversión antes de comprometer recursos.",
+  "eyebrow": "Diagnóstico Inicial",
+  "title": "Revisión del inmueble y alcance real",
+  "description": "Visitamos el espacio o terreno para revisar estructura, instalaciones existentes, permisos y tu presupuesto objetivo antes de invertir.",
   "deliverables": [
-    "Levantamiento físico y auditoría de instalaciones",
-    "Matriz de riesgos constructivos y restricciones operativas",
-    "Definición preliminar de programa y presupuesto meta"
+    "Levantamiento físico y revisión de instalaciones actuales",
+    "Detección temprana de riesgos y restricciones del inmueble",
+    "Definición inicial de programa, tiempos y presupuesto meta"
   ],
   "image": {
     "src": "/images/catalog/03-torre-playa-del-carmen/03-estudio-volumetrico-fachada.avif",

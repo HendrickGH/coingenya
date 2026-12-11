@@ -1,12 +1,12 @@
 {
   "stepNumber": "03",
   "eyebrow": "Presupuestamos para Decidir",
-  "title": "Preconstrucción financiera y coordinación BIM",
-  "description": "Integramos modelos en Revit y análisis de costos en Neodata con estructura WBS para dar certidumbre total sobre montos, partidas y ruta crítica.",
+  "title": "Presupuesto exacto y planos en 3D",
+  "description": "Armamos el modelo digital (Revit) y el presupuesto real (Neodata) para que conozcas costos, cantidades y fechas exactas antes de empezar.",
   "deliverables": [
-    "Catálogo de conceptos y explosión de insumos en Neodata",
-    "Compatibilización BIM de arquitectura, estructura y MEP",
-    "Cronograma maestro en MS Project y estrategia de licitación"
+    "Catálogo de conceptos y presupuesto detallado en Neodata",
+    "Cruce de planos en Revit entre arquitectura e instalaciones",
+    "Calendario maestro de obra y selección de proveedores"
   ],
   "image": {
     "src": "/images/catalog/04-ingenieria-mep-hvac/03-ducteria-espiral-plafon.avif",

@@ -1,20 +1,20 @@
 {
   "slug": "preconstruccion-bim",
   "division": "especialidad",
-  "eyebrow": "Preconstrucción & Gerencia",
-  "title": "Construcción, Preconstrucción Financiera y BIM",
-  "summary": "Presupuestos paramétricos, catálogo de conceptos, estructura WBS y coordinación ejecutiva en Revit y Neodata para decidir con certeza antes de construir.",
-  "details": "Alineamos el alcance arquitectónico con la viabilidad financiera real del proyecto. Detectamos interferencias entre especialidades mediante modelos Revit BIM antes de iniciar obra y gobernamos la ejecución con cronogramas en MS Project, metodología PMI y LEAN Construction.",
+  "eyebrow": "Planeación y Costos",
+  "title": "Diseño, Presupuesto y Planeación de Obra",
+  "summary": "Antes de construir, sabes exactamente cuánto cuesta tu proyecto, qué materiales lleva y cuánto tiempo tomará.",
+  "details": "Convertimos tu idea en planos completos y modelos 3D (Revit) con catálogo real de precios (Neodata) para que tomes decisiones con números claros y evites gastos imprevistos durante la obra.",
   "coverImage": {
     "src": "/images/catalog/02-restaurante-el-sabor/08-render-salon-interior.avif",
     "alt": "Render arquitectónico interior para coordinación BIM y preconstrucción"
   },
   "deliverables": [
-    "Presupuesto paramétrico y catálogo de conceptos en Neodata",
-    "Estructura de desglose de trabajo (WBS) y ruta crítica en MS Project",
-    "Coordinación BIM en Revit con detección previa de colisiones",
-    "Estrategia de licitación (RFPs) y comparativa técnica de contratistas",
-    "Gerencia de obra (PM externo), control físico-financiero y cierre técnico"
+    "Presupuesto detallado por partida y catálogo real de costos",
+    "Calendario maestro de obra con fechas de entrega claras",
+    "Modelo 3D en Revit para detectar cruces antes de construir",
+    "Comparativa transparente de proveedores y contratistas",
+    "Dirección y supervisión semanal de obra hasta la entrega"
   ],
   "featured": true,
   "order": 1

@@ -1,10 +1,10 @@
 {
   "hero": {
     "eyebrow": "Portafolio Curado",
-    "heading": "Obras y expedientes técnicos *verificados* en campo.",
-    "subheadline": "Explora proyectos ejecutados en los sectores corporativo, comercial, residencial e infraestructura electromecánica."
+    "heading": "Obras reales *terminadas* en campo.",
+    "subheadline": "Conoce proyectos ejecutados en oficinas corporativas, restaurantes, desarrollos residenciales e instalaciones técnicas."
   },
   "catalogEyebrow": "Catálogo de Obra",
   "catalogHeading": "Proyectos por *especialidad*",
-  "catalogBody": "Filtra por sector y abre cualquier expediente para revisar la ficha técnica, memoria descriptiva y galería de proceso."
+  "catalogBody": "Filtra por tipo de obra y abre cualquier proyecto para revisar materiales, ficha técnica y galería de proceso."
 }

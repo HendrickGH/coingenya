@@ -1,30 +1,30 @@
 {
   "hero": {
-    "eyebrow": "Contacto & Solicitud Técnica",
-    "heading": "Iniciemos la *evaluación técnica* de tu proyecto.",
-    "subheadline": "Atención directa por socios en Ciudad de México, Zona Metropolitana y proyectos en toda la República Mexicana.",
+    "eyebrow": "Contacto & Evaluación",
+    "heading": "Platiquemos sobre *tu proyecto*.",
+    "subheadline": "Atención directa de nuestros socios en CDMX, Área Metropolitana y proyectos en todo México.",
     "image": {
       "src": "/images/catalog/01-corporativo-nielseniq/06-estaciones-trabajo-iluminacion.avif",
       "alt": "Oficinas corporativas terminadas con iluminación arquitectónica"
     }
   },
-  "formEyebrow": "Solicitud de Alcance",
-  "formHeading": "Cuéntanos qué necesitas *construir, adecuar o mantener*",
-  "formDescription": "Comparte la especialidad requerida, el tipo de inmueble y tu plazo estimado. Tu solicitud llega directamente a nuestro equipo directivo.",
-  "estimatorNotice": "El cotizador paramétrico interactivo por m² y partida constructiva se integrará en la siguiente fase. Por ahora utiliza este formulario o nuestro canal de WhatsApp para recibir una estimación personalizada.",
+  "formEyebrow": "Contacto Directo",
+  "formHeading": "Cuéntanos qué quieres *construir, remodelar o mantener*",
+  "formDescription": "Compártenos qué necesitas, dónde está el inmueble y en qué plazo planeas iniciar. Un socio del equipo revisará tu solicitud.",
+  "estimatorNotice": "En esta versión Beta brindamos estimación personalizada directamente con nuestros socios mientras habilitamos el cotizador interactivo por m² en la siguiente fase.",
   "clientSegments": [
     "Residencial / Particular",
     "Comercial / Corporativo",
     "Desarrollador / Inversionista"
   ],
   "serviceOptions": [
-    "Preconstrucción Financiera & Coordinación BIM",
-    "Proyecto Ejecutivo Integral (Arquitectura, Estructuras, MEP)",
-    "Remodelación Corporativa / Comercial (Design & Build)",
-    "Construcción Residencial de Alta Gama",
-    "Gerencia y Supervisión de Obra (PM Externo)",
-    "Mantenimiento HVAC / MEP con SLAs",
-    "Coingenya Serv (Desmantelamiento, Mudanza y Limpieza)"
+    "Planeación y Presupuesto de Obra (Planos, 3D y Costos)",
+    "Arquitectura, Interiores y Construcción Llave en Mano",
+    "Remodelación de Oficinas, Restaurantes y Locales",
+    "Construcción o Remodelación Residencial",
+    "Supervisión y Dirección de Obra",
+    "Instalaciones Eléctricas, Clima (HVAC) y Mantenimiento",
+    "Coingenya Serv (Obra Nocturna, Desmontaje y Entrega)"
   ],
   "timelineOptions": [
     "Inmediato (1–2 meses)",

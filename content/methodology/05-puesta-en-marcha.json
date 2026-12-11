@@ -1,12 +1,12 @@
 {
   "stepNumber": "05",
   "eyebrow": "Puesta en Marcha",
-  "title": "Pruebas MEP, balanceo y limpieza fina",
-  "description": "Verificamos cada sistema electromecánico y de climatización con instrumentación real antes de entregar el inmueble listo para operar o habitar.",
+  "title": "Pruebas de instalaciones y limpieza fina",
+  "description": "Probamos cada circuito eléctrico, hidráulico y equipo de aire acondicionado con instrumentos reales antes de entregar el inmueble.",
   "deliverables": [
-    "Termografía infrarroja y balanceo de caudales HVAC",
-    "Pruebas eléctricas, hidrosanitarias y de voz y datos",
-    "Limpieza fina y cierre técnico documental (as-built)"
+    "Revisión térmica y balanceo de aire acondicionado",
+    "Pruebas completas de luz, agua, drenaje y red de datos",
+    "Limpieza fina y entrega de planos finales de obra"
   ],
   "image": {
     "src": "/images/catalog/04-ingenieria-mep-hvac/02-ajuste-difusor-iluminacion-lineal.avif",

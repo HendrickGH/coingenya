@@ -1,20 +1,20 @@
 {
   "slug": "arquitectura-biofilia",
   "division": "especialidad",
-  "eyebrow": "Arquitectura & Design-Build",
-  "title": "Arquitectura, Interiores y Biofilia",
-  "summary": "Diseño y ejecución llave en mano de residencias de alta gama, oficinas corporativas, restaurantes, hoteles y retail con integración biofílica.",
-  "details": "Transformamos espacios residenciales y comerciales desde el proyecto arquitectónico ejecutivo hasta los últimos detalles de carpintería, cancelería acústica, piedra natural y muros verdes vivos bajo modalidad Design & Build.",
+  "eyebrow": "Arquitectura e Interiores",
+  "title": "Arquitectura, Interiores y Construcción",
+  "summary": "Diseñamos y construimos casas, oficinas, restaurantes y locales llave en mano, incluyendo carpintería y muros verdes.",
+  "details": "Nos encargamos tanto del diseño espacial como de toda la ejecución: obra civil, acabados finos, cancelería acústica, herrería, mobiliario fijo e integración de vegetación viva.",
   "coverImage": {
     "src": "/images/catalog/02-restaurante-el-sabor/02-comedor-privado-jardin.avif",
     "alt": "Salón privado con ventanales hacia jardín vertical y piedra natural"
   },
   "deliverables": [
-    "Proyecto arquitectónico ejecutivo y visualización 3D fotorrealista",
+    "Proyecto arquitectónico completo y vistas 3D fotorrealistas",
     "Construcción residencial nueva, ampliaciones y remodelación integral",
-    "Habilitación de oficinas corporativas, hoteles y sucursales retail",
-    "Cancelería acústica, herrería arquitectónica y carpintería especializada",
-    "Diseño e instalación de jardines verticales y soluciones biofílicas"
+    "Adecuación llave en mano de oficinas, hoteles, restaurantes y tiendas",
+    "Cancelería acústica, herrería y carpintería hecha a medida",
+    "Diseño e instalación de jardines verticales y vegetación natural"
   ],
   "featured": true,
   "order": 2

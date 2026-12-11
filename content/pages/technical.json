@@ -1,25 +1,25 @@
 {
   "hero": {
     "eyebrow": "Enfoque Técnico & Sustentabilidad",
-    "heading": "Ingeniería de valor, coordinación BIM y *arquitectura biofílica* aplicada.",
-    "subheadline": "Reducimos desperdicios materiales, optimizamos la eficiencia energética de sistemas HVAC/MEP e integramos vegetación viva y luz natural en cada espacio.",
+    "heading": "Planeación digital, ahorro energético y *espacios más humanos*.",
+    "subheadline": "Usamos modelos 3D para detectar errores antes de construir, reducimos el consumo eléctrico y sumamos luz natural y vegetación viva en cada espacio.",
     "image": {
       "src": "/images/catalog/04-ingenieria-mep-hvac/05-tablero-control-electromecanico.avif",
       "alt": "Tablero de control electromecánico instalado y cableado para climatización"
     }
   },
-  "introEyebrow": "Rigor Técnico y Eficiencia",
-  "introHeading": "Sustentabilidad *medible* desde el modelo digital hasta la operación del edificio.",
-  "introBody": "Para Coingenya la sustentabilidad no es un adorno estético: comienza evitando demoliciones y retrabajos en obra mediante coordinación BIM/Revit, continúa con el balanceo térmico y eléctrico de equipos de bajo consumo, y se consolida integrando soluciones biofílicas y materiales durables.",
+  "introEyebrow": "Tecnología Práctica y Eficiencia",
+  "introHeading": "Ahorro *medible* desde los planos hasta la operación diaria del edificio.",
+  "introBody": "La sustentabilidad empieza antes de poner el primer tabique: al revisar todo en computadora (Revit BIM y Neodata) evitamos demoliciones y desperdicios; luego calibramos el consumo de aire acondicionado e iluminación, e integramos materiales durables con vegetación natural.",
   "disciplines": [
     {
-      "tag": "BIM & Preconstrucción",
-      "title": "Modelado Revit y *presupuestos paramétricos* en Neodata",
-      "description": "Detectamos colisiones entre ductería HVAC, charolas eléctricas, instalaciones hidrosanitarias y estructura antes de ejecutar en sitio, eliminando desperdicios de material y órdenes de cambio imprevistas.",
+      "tag": "Modelado 3D & Costos",
+      "title": "Modelos Revit y *presupuestos exactos* en Neodata",
+      "description": "Detectamos en computadora dónde chocarían ductos de aire, tuberías o cables antes de iniciar la obra, evitando demoliciones y gastos extras.",
       "metrics": [
-        "Compatibilización previa de especialidades en Revit",
-        "Estructura WBS y catálogo de conceptos trazable",
-        "Control físico-financiero de estimaciones y avances"
+        "Cruce previo de planos de arquitectura, estructura e instalaciones",
+        "Catálogo de conceptos claro y trazable desde el inicio",
+        "Control real de avances y pagos semanales"
       ],
       "image": {
         "src": "/images/catalog/02-restaurante-el-sabor/08-render-salon-interior.avif",
@@ -27,13 +27,13 @@
       }
     },
     {
-      "tag": "Eficiencia MEP & HVAC",
-      "title": "Balanceo térmico, termografía e *iluminación de bajo consumo*",
-      "description": "Diseñamos, instalamos y calibramos sistemas de aire acondicionado, control eléctrico e iluminación LED con mediciones instrumentales reales para reducir carga térmica y consumo operativo.",
+      "tag": "Clima & Ahorro Eléctrico",
+      "title": "Aire acondicionado calibrado e *iluminación eficiente*",
+      "description": "Instalamos y ajustamos sistemas de climatización e iluminación LED con mediciones reales en sitio para consumir menos energía sin perder confort.",
       "metrics": [
-        "Termografía infrarroja y medición de caudales en difusores",
-        "Automatización de controles electromecánicos",
-        "Mantenimiento preventivo y predictivo bajo SLAs y KPIs"
+        "Revisión con cámara térmica y medición real de flujo de aire",
+        "Tableros automatizados para optimizar el gasto eléctrico",
+        "Mantenimiento preventivo programado con tiempos claros de atención"
       ],
       "image": {
         "src": "/images/catalog/04-ingenieria-mep-hvac/03-ducteria-espiral-plafon.avif",
@@ -41,13 +41,13 @@
       }
     },
     {
-      "tag": "Biofilia & Materialidad",
-      "title": "Jardines verticales, ventilación natural y *materiales nobles*",
-      "description": "Incorporamos muros verdes funcionales con sistemas de riego automatizado, piedra volcánica, granitos y maderas tratadas que mejoran el confort acústico, térmico y el bienestar de quienes habitan el espacio.",
+      "tag": "Vegetación & Materiales",
+      "title": "Muros verdes, luz natural y *materiales nobles*",
+      "description": "Integramos jardines verticales con riego automático, piedra volcánica, granitos y maderas que mejoran la acústica, temperatura y bienestar del lugar.",
       "metrics": [
-        "Muros verdes monumentales y jardinería interior corporativa",
-        "Selección de acabados de alta durabilidad y bajo mantenimiento",
-        "Diseño espacial orientado a luz natural y confort acústico"
+        "Muros verdes de gran formato y jardinería interior",
+        "Acabados resistentes que requieren bajo mantenimiento",
+        "Distribución pensada para aprovechar luz natural y confort acústico"
       ],
       "image": {
         "src": "/images/catalog/02-restaurante-el-sabor/07-render-nocturno-muro-verde.avif",
@@ -55,13 +55,13 @@
       }
     },
     {
-      "tag": "Gestión PMI & LEAN",
-      "title": "Obra limpia, segregación de materiales y *operación nocturna*",
-      "description": "Ejecutamos intervenciones dentro de edificios activos mediante protocolos estrictos de protección de acabados existentes, separación de residuos y programación de maniobras fuera de horario laboral.",
+      "tag": "Obra Limpia en Operación",
+      "title": "Cuidado de acabados y *trabajo nocturno*",
+      "description": "Trabajamos dentro de edificios en uso protegiendo pisos y elevadores, separando materiales y operando de noche para no molestar a tu equipo.",
       "metrics": [
-        "Protección integral de pisos, mármoles y elevadores",
-        "Separación controlada y retiro programado de materiales",
-        "Cero interrupción operativa en corporativos activos"
+        "Protección completa de pisos de mármol, muros y elevadores",
+        "Separación ordenada y retiro programado de escombro",
+        "Cero interrupciones en oficinas que siguen operando"
       ],
       "image": {
         "src": "/images/catalog/01-corporativo-nielseniq/07-proteccion-pisos-obra.avif",

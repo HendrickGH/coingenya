@@ -1,12 +1,12 @@
 {
   "stepNumber": "06",
   "eyebrow": "Post-Entrega",
-  "title": "Entrega llave en mano y mantenimiento con SLAs",
-  "description": "Entregamos el espacio operando y acompañamos su vida útil mediante planes de mantenimiento preventivo, correctivo y predictivo multi-sitio.",
+  "title": "Entrega llave en mano y mantenimiento",
+  "description": "Entregamos el espacio listo para usar o habitar y acompañamos su operación con pólizas de mantenimiento preventivo.",
   "deliverables": [
-    "Acta de entrega-recepción y garantías contractuales",
-    "Planes de mantenimiento HVAC / MEP por SLAs y KPIs",
-    "Respuesta rápida ante adecuaciones o expansiones futuras"
+    "Acta de entrega formal y garantías por escrito",
+    "Mantenimiento preventivo de clima, electricidad e instalaciones",
+    "Atención rápida ante futuras ampliaciones o ajustes"
   ],
   "image": {
     "src": "/images/catalog/01-corporativo-nielseniq/03-comedor-colaborativo.avif",

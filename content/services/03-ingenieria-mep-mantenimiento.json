@@ -1,20 +1,20 @@
 {
   "slug": "ingenieria-mep-mantenimiento",
   "division": "especialidad",
-  "eyebrow": "Ingeniería Especializada",
-  "title": "Ingeniería MEP & Mantenimiento con SLAs",
-  "summary": "Diseño, instalación y balanceo de sistemas HVAC, eléctricos e hidrosanitarios, más planes de mantenimiento preventivo y predictivo multi-sitio.",
-  "details": "Aseguramos el desempeño continuo de instalaciones mecánicas, eléctricas, aire acondicionado y redes de voz y datos mediante pruebas instrumentales (termografía infrarroja y medición de caudales) y contratos gobernados por SLAs y KPIs.",
+  "eyebrow": "Instalaciones Técnicas",
+  "title": "Climatización, Electricidad y Mantenimiento",
+  "summary": "Instalamos, calibramos y damos mantenimiento continuo a sistemas de aire acondicionado, electricidad, plomería y redes de datos.",
+  "details": "Nos aseguramos de que cada instalación eléctrica, hidráulica y de clima funcione de forma segura y eficiente, con pruebas técnicas reales (termografía y medición de aire) y pólizas de mantenimiento programado.",
   "coverImage": {
     "src": "/images/catalog/04-ingenieria-mep-hvac/04-medicion-caudal-aire-hvac.avif",
     "alt": "Medición instrumental de caudal y calibración HVAC en difusor"
   },
   "deliverables": [
-    "Ingeniería de detalle mecánica, eléctrica, hidráulica y sanitaria",
-    "Suministro, montaje y balanceo de sistemas HVAC y extracción",
-    "Diagnóstico con termografía infrarroja y control electromecánico",
-    "Mantenimiento preventivo, correctivo y predictivo multi-sitio",
-    "Tableros de cumplimiento gobernados por SLAs y KPIs"
+    "Diseño e instalación eléctrica, hidráulica, sanitaria y voz/datos",
+    "Aire acondicionado, ductería y extracción con balanceo de aire",
+    "Revisiones con cámara térmica para detectar fallas o sobrecargas",
+    "Mantenimiento preventivo, correctivo y atención multi-sitio",
+    "Reportes claros de desempeño y tiempos de respuesta garantizados"
   ],
   "featured": true,
   "order": 3

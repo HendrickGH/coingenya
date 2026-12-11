@@ -1,12 +1,12 @@
 {
   "stepNumber": "02",
   "eyebrow": "Diseñamos para Construir",
-  "title": "Anteproyecto arquitectónico y visualización 3D",
-  "description": "Convertimos las necesidades espaciales del cliente residencial, comercial o corporativo en soluciones constructivamente viables, estéticas y funcionales.",
+  "title": "Diseño arquitectónico y vistas 3D",
+  "description": "Convertimos lo que necesitas para tu casa, oficina o negocio en un diseño funcional, estético y totalmente construible.",
   "deliverables": [
-    "Propuesta arquitectónica, interiorismo y biofilia aplicada",
-    "Visualización 3D para validación temprana de materiales y luz",
-    "Criterios de durabilidad y mantenimiento desde el diseño"
+    "Propuesta arquitectónica, interiorismo y vegetación integrada",
+    "Vistas 3D para validar acabados, mobiliario e iluminación",
+    "Selección de materiales durables y fáciles de mantener"
   ],
   "image": {
     "src": "/images/catalog/03-torre-playa-del-carmen/02-elevacion-nocturna-biofilia.avif",
