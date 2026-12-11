@@ -1,7 +1,7 @@
 {
   "hero": {
     "eyebrow": "Contacto & Solicitud Técnica",
-    "heading": "Iniciemos la evaluación técnica de tu proyecto.",
+    "heading": "Iniciemos la *evaluación técnica* de tu proyecto.",
     "subheadline": "Atención directa por socios en Ciudad de México, Zona Metropolitana y proyectos en toda la República Mexicana.",
     "image": {
       "src": "/images/catalog/01-corporativo-nielseniq/06-estaciones-trabajo-iluminacion.avif",
@@ -9,7 +9,7 @@
     }
   },
   "formEyebrow": "Solicitud de Alcance",
-  "formHeading": "Cuéntanos qué necesitas construir, adecuar o mantener",
+  "formHeading": "Cuéntanos qué necesitas *construir, adecuar o mantener*",
   "formDescription": "Comparte la especialidad requerida, el tipo de inmueble y tu plazo estimado. Tu solicitud llega directamente a nuestro equipo directivo.",
   "estimatorNotice": "El cotizador paramétrico interactivo por m² y partida constructiva se integrará en la siguiente fase. Por ahora utiliza este formulario o nuestro canal de WhatsApp para recibir una estimación personalizada.",
   "clientSegments": [

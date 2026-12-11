@@ -1,7 +1,7 @@
 {
   "hero": {
     "eyebrow": "Construcción · Ingeniería · Arquitectura",
-    "headline": "Diseñamos para construir, presupuestamos para decidir, gestionamos para cumplir.",
+    "headline": "Diseñamos para *construir*, presupuestamos para *decidir*, gestionamos para *cumplir*.",
     "subheadline": "Más de 18 años integrando diseño arquitectónico, preconstrucción financiera, ingeniería MEP y ejecución llave en mano para proyectos residenciales, corporativos e inmobiliarios de alta exigencia.",
     "primaryCtaLabel": "Cotizar Proyecto",
     "primaryCtaHref": "/contacto",
@@ -32,7 +32,7 @@
   },
   "aboutSummary": {
     "eyebrow": "La Firma",
-    "heading": "Más planificación, menos impacto en costo y desviaciones en obra.",
+    "heading": "Más planificación, *menos impacto* en costo y desviaciones en obra.",
     "lead": "En Coingenya articulamos arquitectura habitable, cálculo financiero desde la factibilidad y coordinación ejecutiva bajo metodologías PMI, LEAN Construction, Revit BIM y Neodata.",
     "supporting": "Acompañamos tanto a clientes residenciales particulares como a empresas corporativas y desarrolladores que exigen certidumbre presupuestal, compatibilidad técnica de instalaciones y cumplimiento puntual de entregas.",
     "ctaLabel": "Conocer la firma y alianzas",
@@ -48,7 +48,7 @@
   },
   "metrics": {
     "eyebrow": "Respaldo Cuantificable",
-    "heading": "Cifras clave de trayectoria y control técnico",
+    "heading": "Cifras clave de *trayectoria* y control técnico",
     "items": [
       {
         "value": 18,
@@ -82,22 +82,22 @@
   },
   "sectionsCopy": {
     "servicesEyebrow": "Capacidades Integrales",
-    "servicesHeading": "Soluciones técnicas desde la factibilidad hasta la operación post-obra.",
+    "servicesHeading": "Soluciones técnicas desde la *factibilidad* hasta la operación post-obra.",
     "servicesBody": "Integramos diseño, ingeniería de instalaciones, gerencia de construcción y operación en inmuebles activos sin detener el negocio.",
     "projectsEyebrow": "Portafolio Selecto",
-    "projectsHeading": "Obras ejecutadas en los sectores corporativo, comercial, residencial y MEP.",
+    "projectsHeading": "*Obras ejecutadas* en los sectores corporativo, comercial, residencial y MEP.",
     "projectsBody": "Cada expediente refleja control físico-financiero, coordinación de especialidades y calidad constructiva verificada en sitio.",
     "methodologyEyebrow": "Cómo Trabajamos",
-    "methodologyHeading": "Un método estructurado para decidir antes de construir.",
+    "methodologyHeading": "Un método estructurado para *decidir* antes de construir.",
     "methodologyBody": "Nuestra metodología paso a paso elimina improvisaciones, anticipa interferencias en modelo digital y protege el presupuesto y el calendario del cliente.",
     "alliancesEyebrow": "Clientes y Alianzas",
-    "alliancesHeading": "Relaciones de largo plazo con desarrolladores y firmas globales.",
+    "alliancesHeading": "Relaciones de *largo plazo* con desarrolladores y firmas globales.",
     "alliancesBody": "Operamos como brazo técnico de confianza para corporativos, despachos de arquitectura, desarrolladores inmobiliarios y administradores de activos.",
     "testimonialsEyebrow": "Voces de Obra",
-    "testimonialsHeading": "Lo que valoran nuestros clientes y aliados técnicos.",
+    "testimonialsHeading": "Lo que valoran nuestros *clientes* y aliados técnicos.",
     "testimonialsBody": "La transparencia presupuestal y la respuesta en campo sostienen la continuidad con cada cliente.",
     "contactEyebrow": "Atención Directa de Socios",
-    "contactHeading": "Cuéntanos tu proyecto y evaluemos su factibilidad.",
+    "contactHeading": "Cuéntanos tu proyecto y evaluemos su *factibilidad*.",
     "contactBody": "Atendemos proyectos residenciales de alta gama, adecuaciones corporativas, desarrollos inmobiliarios y mantenimiento técnico en CDMX y el interior del país."
   }
 }

@@ -247,7 +247,7 @@ collections:
             widget: object
             fields:
               - { name: eyebrow, label: Kicker Superior, widget: string }
-              - { name: headline, label: Titular Principal (H1), widget: string }
+              - { name: headline, label: Titular Principal (H1), widget: string, hint: "Opcional: encierra entre *asteriscos* palabras clave para destacarlas en tipografía editorial." }
               - { name: subheadline, label: Subtítulo / Frase Clave, widget: text }
               - { name: primaryCtaLabel, label: Botón Primario, widget: string }
               - { name: primaryCtaHref, label: Ruta Botón Primario, widget: string }
@@ -265,7 +265,7 @@ collections:
             widget: object
             fields:
               - { name: eyebrow, label: Kicker, widget: string }
-              - { name: heading, label: Título, widget: string }
+              - { name: heading, label: Título, widget: string, hint: "Opcional: usa *palabra* para acento editorial." }
               - { name: lead, label: Párrafo Principal, widget: text }
               - { name: supporting, label: Párrafo Técnico, widget: text }
               - { name: ctaLabel, label: Texto Enlace, widget: string }
@@ -287,7 +287,7 @@ collections:
             widget: object
             fields:
               - { name: eyebrow, label: Kicker, widget: string }
-              - { name: heading, label: Título, widget: string }
+              - { name: heading, label: Título, widget: string, hint: "Opcional: usa *palabra* para acento editorial." }
               - name: items
                 label: Indicadores
                 widget: list

@@ -1,7 +1,7 @@
 {
   "hero": {
     "eyebrow": "Enfoque Técnico & Sustentabilidad",
-    "heading": "Ingeniería de valor, coordinación BIM y arquitectura biofílica aplicada.",
+    "heading": "Ingeniería de valor, coordinación BIM y *arquitectura biofílica* aplicada.",
     "subheadline": "Reducimos desperdicios materiales, optimizamos la eficiencia energética de sistemas HVAC/MEP e integramos vegetación viva y luz natural en cada espacio.",
     "image": {
       "src": "/images/catalog/04-ingenieria-mep-hvac/05-tablero-control-electromecanico.avif",
@@ -9,12 +9,12 @@
     }
   },
   "introEyebrow": "Rigor Técnico y Eficiencia",
-  "introHeading": "Sustentabilidad medible desde el modelo digital hasta la operación del edificio.",
+  "introHeading": "Sustentabilidad *medible* desde el modelo digital hasta la operación del edificio.",
   "introBody": "Para Coingenya la sustentabilidad no es un adorno estético: comienza evitando demoliciones y retrabajos en obra mediante coordinación BIM/Revit, continúa con el balanceo térmico y eléctrico de equipos de bajo consumo, y se consolida integrando soluciones biofílicas y materiales durables.",
   "disciplines": [
     {
       "tag": "BIM & Preconstrucción",
-      "title": "Modelado Revit y presupuestos paramétricos en Neodata",
+      "title": "Modelado Revit y *presupuestos paramétricos* en Neodata",
       "description": "Detectamos colisiones entre ductería HVAC, charolas eléctricas, instalaciones hidrosanitarias y estructura antes de ejecutar en sitio, eliminando desperdicios de material y órdenes de cambio imprevistas.",
       "metrics": [
         "Compatibilización previa de especialidades en Revit",
@@ -28,7 +28,7 @@
     },
     {
       "tag": "Eficiencia MEP & HVAC",
-      "title": "Balanceo térmico, termografía e iluminación de bajo consumo",
+      "title": "Balanceo térmico, termografía e *iluminación de bajo consumo*",
       "description": "Diseñamos, instalamos y calibramos sistemas de aire acondicionado, control eléctrico e iluminación LED con mediciones instrumentales reales para reducir carga térmica y consumo operativo.",
       "metrics": [
         "Termografía infrarroja y medición de caudales en difusores",
@@ -42,7 +42,7 @@
     },
     {
       "tag": "Biofilia & Materialidad",
-      "title": "Jardines verticales, ventilación natural y materiales nobles",
+      "title": "Jardines verticales, ventilación natural y *materiales nobles*",
       "description": "Incorporamos muros verdes funcionales con sistemas de riego automatizado, piedra volcánica, granitos y maderas tratadas que mejoran el confort acústico, térmico y el bienestar de quienes habitan el espacio.",
       "metrics": [
         "Muros verdes monumentales y jardinería interior corporativa",
@@ -56,7 +56,7 @@
     },
     {
       "tag": "Gestión PMI & LEAN",
-      "title": "Obra limpia, segregación de materiales y operación nocturna",
+      "title": "Obra limpia, segregación de materiales y *operación nocturna*",
       "description": "Ejecutamos intervenciones dentro de edificios activos mediante protocolos estrictos de protección de acabados existentes, separación de residuos y programación de maniobras fuera de horario laboral.",
       "metrics": [
         "Protección integral de pisos, mármoles y elevadores",
