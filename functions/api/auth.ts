@@ -2,6 +2,23 @@ interface Env {
   GITHUB_CLIENT_ID?: string;
 }
 
+const ALLOWED_SCOPES = new Set([
+  "repo",
+  "public_repo",
+  "user",
+  "read:user",
+  "user:email",
+]);
+
+function sanitizeScope(raw: string | null): string {
+  if (!raw) return "repo,user";
+  const parts = raw
+    .split(/[,\s]+/)
+    .map((s) => s.trim())
+    .filter((s) => ALLOWED_SCOPES.has(s));
+  return parts.length > 0 ? Array.from(new Set(parts)).join(",") : "repo,user";
+}
+
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
 
@@ -12,7 +29,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   }
 
   const url = new URL(request.url);
-  const scope = url.searchParams.get("scope") || "repo,user";
+  const scope = sanitizeScope(url.searchParams.get("scope"));
   const state = crypto.randomUUID();
   const redirectUri = `${url.origin}/api/callback`;
 
@@ -22,15 +39,16 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
   authUrl.searchParams.set("scope", scope);
   authUrl.searchParams.set("state", state);
 
-  const isLocal =
-    url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  const isHttpLocal =
+    url.protocol === "http:" &&
+    (url.hostname === "localhost" || url.hostname === "127.0.0.1");
   const cookieFlags = [
     `oauth_state=${state}`,
     "HttpOnly",
     "Path=/api/callback",
     "SameSite=Lax",
     "Max-Age=600",
-    ...(isLocal ? [] : ["Secure"]),
+    ...(isHttpLocal ? [] : ["Secure"]),
   ].join("; ");
 
   return new Response(null, {
