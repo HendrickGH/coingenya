@@ -4,10 +4,10 @@ import { useRef } from "react";
 import Image from "next/image";
 import {
   motion,
+  useInView,
   useReducedMotion,
   useScroll,
   useTransform,
-  type Variants,
 } from "motion/react";
 import { cx } from "@/lib/cx";
 import { ARCHITECTURAL_EASE, VIEWPORT_ONCE } from "@/lib/motion/presets";
@@ -40,39 +40,32 @@ const ASPECT_CLASSES: Record<PhotoAspect, string> = {
   auto: "",
 };
 
-function getShutterVariants(reveal: PhotoReveal, delay: number): Variants | undefined {
-  const transition = { duration: 0.76, delay, ease: ARCHITECTURAL_EASE };
+function getInitialShutter(reveal: PhotoReveal) {
   switch (reveal) {
     case "up":
-      return {
-        hidden: { clipPath: "inset(100% 0% 0% 0%)", opacity: 0.2 },
-        visible: { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, transition },
-      };
+      return { clipPath: "inset(100% 0% 0% 0%)", opacity: 0.15, scale: 1 };
     case "left":
-      return {
-        hidden: { clipPath: "inset(0% 100% 0% 0%)", opacity: 0.2 },
-        visible: { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, transition },
-      };
+      return { clipPath: "inset(0% 100% 0% 0%)", opacity: 0.15, scale: 1 };
     case "right":
-      return {
-        hidden: { clipPath: "inset(0% 0% 0% 100%)", opacity: 0.2 },
-        visible: { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, transition },
-      };
+      return { clipPath: "inset(0% 0% 0% 100%)", opacity: 0.15, scale: 1 };
     case "zoom":
-      return {
-        hidden: { scale: 0.9, opacity: 0 },
-        visible: { scale: 1, opacity: 1, transition },
-      };
+      return { clipPath: "inset(0% 0% 0% 0%)", opacity: 0, scale: 0.9 };
     case "none":
     default:
-      return undefined;
+      return { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1 };
   }
 }
 
+const VISIBLE_SHUTTER = {
+  clipPath: "inset(0% 0% 0% 0%)",
+  opacity: 1,
+  scale: 1,
+};
+
 /**
  * Wrapper único sobre `next/image` con geometría ortogonal `0px`,
- * soporte opcional a Reveal por máscara (`clipPath`), de-zoom óptico de entrada,
- * Parallax interno acoplado al scroll y zoom pronunciado al hover.
+ * observación de intersección sobre el contenedor sin recorte (`containerRef`),
+ * Reveal por máscara (`clipPath`), de-zoom óptico de entrada y Parallax vertical interno.
  */
 export function Photo({
   src,
@@ -91,6 +84,7 @@ export function Photo({
 }: PhotoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const inView = useInView(containerRef, VIEWPORT_ONCE);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -100,9 +94,8 @@ export function Photo({
 
   const enableReveal = reveal !== "none" && !prefersReducedMotion;
   const enableParallax = parallax && !prefersReducedMotion;
-  const shutterVariants = enableReveal
-    ? getShutterVariants(reveal, revealDelay)
-    : undefined;
+  const isRevealed = !enableReveal || revealTrigger === "mount" || inView;
+  const initialShutter = getInitialShutter(reveal);
 
   return (
     <div
@@ -114,44 +107,32 @@ export function Photo({
         className,
       )}
     >
-      {/* Cortina / Máscara de revelado de entrada */}
+      {/* Cortina / Máscara de revelado impulsada por containerRef */}
       <motion.div
-        variants={shutterVariants}
-        initial={enableReveal ? "hidden" : false}
-        animate={
-          enableReveal && revealTrigger === "mount" ? "visible" : undefined
-        }
-        whileInView={
-          enableReveal && revealTrigger === "inView" ? "visible" : undefined
-        }
-        viewport={
-          enableReveal && revealTrigger === "inView" ? VIEWPORT_ONCE : undefined
-        }
+        initial={enableReveal ? initialShutter : false}
+        animate={isRevealed ? VISIBLE_SHUTTER : initialShutter}
+        transition={{
+          duration: 0.78,
+          delay: revealDelay,
+          ease: ARCHITECTURAL_EASE,
+        }}
         className="relative h-full w-full will-change-transform"
       >
         {/* Capa interna de de-zoom óptico + Parallax vertical continuo al scrollear */}
         <motion.div
           initial={enableReveal ? { scale: 1.16 } : false}
           animate={
-            enableReveal && revealTrigger === "mount"
-              ? { scale: 1 }
-              : undefined
-          }
-          whileInView={
-            enableReveal && revealTrigger === "inView"
-              ? { scale: 1 }
-              : undefined
-          }
-          viewport={
-            enableReveal && revealTrigger === "inView"
-              ? VIEWPORT_ONCE
-              : undefined
-          }
-          transition={
             enableReveal
-              ? { duration: 0.96, delay: revealDelay, ease: ARCHITECTURAL_EASE }
+              ? isRevealed
+                ? { scale: 1 }
+                : { scale: 1.16 }
               : undefined
           }
+          transition={{
+            duration: 0.96,
+            delay: revealDelay,
+            ease: ARCHITECTURAL_EASE,
+          }}
           style={enableParallax ? { y: parallaxY } : undefined}
           className={cx(
             "will-change-transform",
