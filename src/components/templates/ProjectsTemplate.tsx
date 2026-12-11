@@ -4,11 +4,13 @@ import { ProjectsShowcase } from "@/components/organisms/ProjectsShowcase";
 import type {
   ContactPageContent,
   ProjectItem,
+  ProjectsPageContent,
   SiteConfig,
 } from "@/types/content";
 
 interface ProjectsTemplateProps {
   site: SiteConfig;
+  page: ProjectsPageContent;
   projects: ProjectItem[];
   contact: ContactPageContent;
 }
@@ -18,26 +20,27 @@ interface ProjectsTemplateProps {
  */
 export function ProjectsTemplate({
   site,
+  page,
   projects,
   contact,
 }: ProjectsTemplateProps) {
   const leadImage =
-    projects[0]?.wideCoverImage ?? projects[0]?.coverImage;
+    page.hero.image ?? projects[0]?.wideCoverImage ?? projects[0]?.coverImage;
 
   return (
     <>
       <HeroSection
         variant="page"
-        eyebrow="Portafolio Curado"
-        headline="Obras y expedientes técnicos verificados en campo."
-        subheadline="Explora proyectos ejecutados en los sectores corporativo, comercial, residencial e infraestructura electromecánica."
+        eyebrow={page.hero.eyebrow}
+        headline={page.hero.heading}
+        subheadline={page.hero.subheadline}
         image={leadImage}
       />
 
       <ProjectsShowcase
-        eyebrow="Catálogo de Obra"
-        heading="Proyectos por especialidad"
-        body="Filtra por sector y abre cualquier expediente para revisar la ficha técnica, memoria descriptiva y galería de proceso."
+        eyebrow={page.catalogEyebrow}
+        heading={page.catalogHeading}
+        body={page.catalogBody}
         projects={projects}
         whatsappNumber={site.whatsappNumber}
         mode="catalog"

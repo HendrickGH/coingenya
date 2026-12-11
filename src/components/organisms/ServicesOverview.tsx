@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { cx } from "@/lib/cx";
 import { Button } from "@/components/atoms/Button";
@@ -19,6 +19,7 @@ import { TACTILE_SPRING } from "@/lib/motion/presets";
 import type { ServiceItem } from "@/types/content";
 
 interface ServicesOverviewProps {
+  id?: string;
   eyebrow: string;
   heading: string;
   body: string;
@@ -36,6 +37,7 @@ const SERVICE_REVEALS: PhotoReveal[] = ["up", "left", "right", "up"];
  * con Reveal alternado y Parallax en todas sus fotografías.
  */
 export function ServicesOverview({
+  id = "servicios",
   eyebrow,
   heading,
   body,
@@ -45,6 +47,7 @@ export function ServicesOverview({
   ctaLabel,
   ctaHref,
 }: ServicesOverviewProps) {
+  const groupId = useId();
   const prefersReducedMotion = useReducedMotion();
   const [selected, setSelected] = useState<ServiceItem | null>(null);
   const isDark = tone === "ink";
@@ -152,8 +155,8 @@ export function ServicesOverview({
   };
 
   return (
-    <Section id="servicios" tone={tone}>
-      <LayoutGroup id={`services-overview-${services.length}`}>
+    <Section id={id} tone={tone}>
+      <LayoutGroup id={`services-overview-${groupId}`}>
         <Container>
           <SectionHeading
             eyebrow={eyebrow}

@@ -3,6 +3,7 @@ import { ServicesTemplate } from "@/components/templates/ServicesTemplate";
 import {
   getAllServices,
   getContactContent,
+  getServicesPageContent,
   getSiteConfig,
 } from "@/lib/content";
 
@@ -17,10 +18,16 @@ export const metadata: Metadata = {
 
 export default function ServiciosPage() {
   const site = getSiteConfig();
+  const page = getServicesPageContent();
   const services = getAllServices();
   const contact = getContactContent();
 
   return (
-    <ServicesTemplate site={site} services={services} contact={contact} />
+    <ServicesTemplate
+      site={site}
+      page={page}
+      services={services}
+      contact={contact}
+    />
   );
 }

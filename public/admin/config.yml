@@ -11,6 +11,20 @@ public_folder: /images/uploads
 
 output:
   omit_empty_optional_fields: true
+  encode_file_path: true
+
+media_libraries:
+  all:
+    max_file_size: 8388608
+    slugify_filename: true
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 2000
+        height: 2000
+      svg:
+        optimize: true
 
 slug:
   encoding: ascii
@@ -33,7 +47,10 @@ collections:
         direction: ascending
     summary: "{{order}} · {{title}} ({{category}})"
     fields:
-      - { name: slug, label: Slug URL, widget: string }
+      - name: slug
+        label: Slug URL
+        widget: string
+        pattern: ["^[a-z0-9-]+$", "Usa solo minúsculas, números y guiones (sin espacios)"]
       - { name: title, label: Título del Proyecto, widget: string }
       - name: category
         label: Categoría
@@ -90,7 +107,10 @@ collections:
     slug: "{{slug}}"
     summary: "{{order}} · {{title}}"
     fields:
-      - { name: slug, label: Slug, widget: string }
+      - name: slug
+        label: Slug
+        widget: string
+        pattern: ["^[a-z0-9-]+$", "Usa solo minúsculas, números y guiones (sin espacios)"]
       - name: division
         label: División
         widget: select
@@ -192,7 +212,7 @@ collections:
           - { name: valueStatement, label: Frase de Valor, widget: string }
           - { name: logoLightGround, label: Logo Fondo Claro, widget: image }
           - { name: logoDarkGround, label: Logo Fondo Oscuro, widget: image }
-          - { name: whatsappNumber, label: Número WhatsApp (solo dígitos, ej. 525561365772), widget: string }
+          - { name: whatsappNumber, label: "Número WhatsApp (solo dígitos, ej. 525561365772)", widget: string }
           - { name: whatsappDefaultMessage, label: Mensaje Inicial WhatsApp, widget: string }
           - { name: coverage, label: Cobertura Geográfica, widget: string }
           - { name: instagramHandle, label: Instagram, widget: string }
@@ -274,7 +294,7 @@ collections:
                 fields:
                   - { name: value, label: Valor Numérico, widget: number, value_type: int }
                   - { name: prefix, label: Prefijo (Opcional), widget: string, required: false }
-                  - { name: suffix, label: Sufijo (ej. +, m²), widget: string, required: false }
+                  - { name: suffix, label: "Sufijo (ej. +, m²)", widget: string, required: false }
                   - { name: label, label: Etiqueta, widget: string }
                   - { name: detail, label: Detalle, widget: string }
                   - { name: isYear, label: Es año calendario (sin coma ni ticker), widget: boolean, default: false, required: false }
@@ -404,3 +424,52 @@ collections:
             label: Plazos Proyectados
             widget: list
             field: { name: timeline, label: Plazo, widget: string }
+
+      - name: servicesPage
+        label: Página Servicios y Divisiones
+        file: content/pages/services.json
+        format: json
+        fields:
+          - name: hero
+            label: Hero de Página
+            widget: object
+            fields:
+              - { name: eyebrow, label: Kicker, widget: string }
+              - { name: heading, label: Título (H1), widget: string }
+              - { name: subheadline, label: Subtítulo, widget: text }
+              - name: image
+                label: Fotografía de Portada (Opcional)
+                widget: object
+                required: false
+                fields:
+                  - { name: src, label: Imagen, widget: image }
+                  - { name: alt, label: Alt, widget: string }
+          - { name: specialtiesEyebrow, label: Especialidades — Kicker, widget: string }
+          - { name: specialtiesHeading, label: Especialidades — Título, widget: string }
+          - { name: specialtiesBody, label: Especialidades — Bajada, widget: text }
+          - { name: servEyebrow, label: Coingenya Serv — Kicker, widget: string }
+          - { name: servHeading, label: Coingenya Serv — Título, widget: string }
+          - { name: servBody, label: Coingenya Serv — Bajada, widget: text }
+
+      - name: projectsPage
+        label: Página Portafolio de Proyectos
+        file: content/pages/projects.json
+        format: json
+        fields:
+          - name: hero
+            label: Hero de Página
+            widget: object
+            fields:
+              - { name: eyebrow, label: Kicker, widget: string }
+              - { name: heading, label: Título (H1), widget: string }
+              - { name: subheadline, label: Subtítulo, widget: text }
+              - name: image
+                label: Fotografía de Portada (Opcional)
+                widget: object
+                required: false
+                fields:
+                  - { name: src, label: Imagen, widget: image }
+                  - { name: alt, label: Alt, widget: string }
+          - { name: catalogEyebrow, label: Catálogo — Kicker, widget: string }
+          - { name: catalogHeading, label: Catálogo — Título, widget: string }
+          - { name: catalogBody, label: Catálogo — Bajada, widget: text }

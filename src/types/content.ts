@@ -216,3 +216,20 @@ export interface ContactPageContent {
   serviceOptions: string[];
   timelineOptions: string[];
 }
+
+export interface ServicesPageContent {
+  hero: Omit<PageHeroData, "image"> & { image?: MediaAsset };
+  specialtiesEyebrow: string;
+  specialtiesHeading: string;
+  specialtiesBody: string;
+  servEyebrow: string;
+  servHeading: string;
+  servBody: string;
+}
+
+export interface ProjectsPageContent {
+  hero: Omit<PageHeroData, "image"> & { image?: MediaAsset };
+  catalogEyebrow: string;
+  catalogHeading: string;
+  catalogBody: string;
+}

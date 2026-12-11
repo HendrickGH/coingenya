@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import {
   AnimatePresence,
   LayoutGroup,
@@ -58,6 +58,7 @@ export function ProjectsShowcase({
   ctaLabel,
   ctaHref,
 }: ProjectsShowcaseProps) {
+  const groupId = useId();
   const prefersReducedMotion = useReducedMotion();
   const [filter, setFilter] = useState<FilterValue>("todos");
   const [tabDirection, setTabDirection] = useState<number>(1);
@@ -110,7 +111,7 @@ export function ProjectsShowcase({
 
   return (
     <Section id="obras" tone={tone} className="overflow-x-clip">
-      <LayoutGroup id={`projects-${mode}`}>
+      <LayoutGroup id={`projects-${mode}-${groupId}`}>
         <Container>
           <SectionHeading
             eyebrow={eyebrow}
@@ -126,7 +127,7 @@ export function ProjectsShowcase({
             className="mb-10"
           />
 
-          {mode === "catalog" ? (
+          {mode === "catalog" && projects.length > 0 ? (
             <div className="mb-10">
               <Tabs
                 options={tabOptions}
@@ -137,39 +138,45 @@ export function ProjectsShowcase({
             </div>
           ) : null}
 
-          <AnimatePresence mode="wait" custom={tabDirection}>
-            <motion.div
-              key={mode === "catalog" ? filter : "featured"}
-              custom={tabDirection}
-              variants={prefersReducedMotion ? undefined : tabSlideVariants}
-              initial={hasFiltered && !prefersReducedMotion ? "enter" : false}
-              animate="center"
-              exit={prefersReducedMotion ? undefined : "exit"}
-            >
-              <StaggerGroup
-                trigger={hasFiltered ? "mount" : "inView"}
-                stagger={0.09}
-                delayChildren={0.03}
-                className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2"
+          {visibleProjects.length === 0 ? (
+            <div className="bg-bone p-10 text-center text-sm text-ink-muted">
+              No hay expedientes publicados en esta categoría por el momento.
+            </div>
+          ) : (
+            <AnimatePresence mode="wait" custom={tabDirection}>
+              <motion.div
+                key={mode === "catalog" ? filter : "featured"}
+                custom={tabDirection}
+                variants={prefersReducedMotion ? undefined : tabSlideVariants}
+                initial={hasFiltered && !prefersReducedMotion ? "enter" : false}
+                animate="center"
+                exit={prefersReducedMotion ? undefined : "exit"}
               >
-                {visibleProjects.map((project, idx) => (
-                  <StaggerItem key={project.slug} variant="blur-up">
-                    <ProjectCard
-                      project={project}
-                      aspect={idx < 2 ? "16/10" : "4/3"}
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      sharedLayout
-                      reveal={PROJECT_REVEALS[idx % PROJECT_REVEALS.length]}
-                      revealDelay={Math.min(idx * 0.08, 0.24)}
-                      revealTrigger={hasFiltered ? "mount" : "inView"}
-                      parallax
-                      onSelect={setActiveProject}
-                    />
-                  </StaggerItem>
-                ))}
-              </StaggerGroup>
-            </motion.div>
-          </AnimatePresence>
+                <StaggerGroup
+                  trigger={hasFiltered ? "mount" : "inView"}
+                  stagger={0.09}
+                  delayChildren={0.03}
+                  className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2"
+                >
+                  {visibleProjects.map((project, idx) => (
+                    <StaggerItem key={project.slug} variant="blur-up">
+                      <ProjectCard
+                        project={project}
+                        aspect={idx < 2 ? "16/10" : "4/3"}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        sharedLayout
+                        reveal={PROJECT_REVEALS[idx % PROJECT_REVEALS.length]}
+                        revealDelay={Math.min(idx * 0.08, 0.24)}
+                        revealTrigger={hasFiltered ? "mount" : "inView"}
+                        parallax
+                        onSelect={setActiveProject}
+                      />
+                    </StaggerItem>
+                  ))}
+                </StaggerGroup>
+              </motion.div>
+            </AnimatePresence>
+          )}
         </Container>
 
         <ProjectDossierModal

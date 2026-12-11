@@ -3,6 +3,7 @@ import { ProjectsTemplate } from "@/components/templates/ProjectsTemplate";
 import {
   getAllProjects,
   getContactContent,
+  getProjectsPageContent,
   getSiteConfig,
 } from "@/lib/content";
 
@@ -17,10 +18,16 @@ export const metadata: Metadata = {
 
 export default function ProyectosPage() {
   const site = getSiteConfig();
+  const page = getProjectsPageContent();
   const projects = getAllProjects();
   const contact = getContactContent();
 
   return (
-    <ProjectsTemplate site={site} projects={projects} contact={contact} />
+    <ProjectsTemplate
+      site={site}
+      page={page}
+      projects={projects}
+      contact={contact}
+    />
   );
 }

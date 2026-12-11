@@ -8,7 +8,9 @@ import type {
   HomePageContent,
   MethodologyStep,
   ProjectItem,
+  ProjectsPageContent,
   ServiceItem,
+  ServicesPageContent,
   SiteConfig,
   TechnicalPageContent,
   TestimonialItem,
@@ -17,10 +19,24 @@ import type {
 const CONTENT_ROOT = join(process.cwd(), "content");
 
 const mediaAssetSchema = z.object({
-  src: z.string().min(1),
-  alt: z.string().min(1),
+  src: z.string().trim().min(1),
+  alt: z
+    .string()
+    .optional()
+    .transform((v) => v?.trim() || "Fotografía de obra Coingenya"),
   stage: z.string().optional(),
 });
+
+/**
+ * Descarta objetos opcionales parcialmente vacíos generados al editar en CMS
+ * (por ejemplo `{ src: "", alt: "" }`) en lugar de abortar el build estático.
+ */
+const optionalMediaAssetSchema = z.preprocess((val) => {
+  if (!val || typeof val !== "object") return undefined;
+  const obj = val as Record<string, unknown>;
+  if (typeof obj.src !== "string" || obj.src.trim() === "") return undefined;
+  return obj;
+}, mediaAssetSchema.optional());
 
 const pageHeroSchema = z.object({
   eyebrow: z.string(),
@@ -29,8 +45,15 @@ const pageHeroSchema = z.object({
   image: mediaAssetSchema,
 });
 
+const optionalImageHeroSchema = z.object({
+  eyebrow: z.string(),
+  heading: z.string(),
+  subheadline: z.string(),
+  image: optionalMediaAssetSchema,
+});
+
 const projectSchema = z.object({
-  slug: z.string().min(1),
+  slug: z.string().trim().default(""),
   title: z.string().min(1),
   category: z.enum(["corporativo", "comercial", "residencial", "ingenieria"]),
   categoryLabel: z.string(),
@@ -41,27 +64,29 @@ const projectSchema = z.object({
   featured: z.boolean().default(true),
   order: z.number().default(10),
   coverImage: mediaAssetSchema,
-  wideCoverImage: mediaAssetSchema.optional(),
+  wideCoverImage: optionalMediaAssetSchema,
   summary: z.string(),
   descriptiveMemory: z.string(),
-  technicalSpecs: z.array(
-    z.object({
-      label: z.string(),
-      value: z.string(),
-    }),
-  ),
-  gallery: z.array(mediaAssetSchema),
+  technicalSpecs: z
+    .array(
+      z.object({
+        label: z.string(),
+        value: z.string(),
+      }),
+    )
+    .default([]),
+  gallery: z.array(mediaAssetSchema).default([]),
 });
 
 const serviceSchema = z.object({
-  slug: z.string().min(1),
+  slug: z.string().trim().default(""),
   division: z.enum(["especialidad", "coingenya-serv"]),
   eyebrow: z.string(),
   title: z.string().min(1),
   summary: z.string(),
   details: z.string(),
   coverImage: mediaAssetSchema,
-  deliverables: z.array(z.string()),
+  deliverables: z.array(z.string()).default([]),
   featured: z.boolean().default(true),
   order: z.number().default(10),
 });
@@ -71,7 +96,7 @@ const methodologySchema = z.object({
   eyebrow: z.string(),
   title: z.string(),
   description: z.string(),
-  deliverables: z.array(z.string()),
+  deliverables: z.array(z.string()).default([]),
   image: mediaAssetSchema,
   order: z.number().default(1),
 });
@@ -105,16 +130,18 @@ const siteSchema = z.object({
   instagramHandle: z.string(),
   tiktokHandle: z.string(),
   copyright: z.string(),
-  navigation: z.array(z.object({ label: z.string(), href: z.string() })),
-  directors: z.array(
-    z.object({
-      name: z.string(),
-      role: z.string(),
-      phone: z.string(),
-      email: z.string(),
-    }),
-  ),
-  sectors: z.array(z.string()),
+  navigation: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+  directors: z
+    .array(
+      z.object({
+        name: z.string(),
+        role: z.string(),
+        phone: z.string(),
+        email: z.string(),
+      }),
+    )
+    .default([]),
+  sectors: z.array(z.string()).default([]),
 });
 
 const homeSchema = z.object({
@@ -126,11 +153,13 @@ const homeSchema = z.object({
     primaryCtaHref: z.string(),
     secondaryCtaLabel: z.string(),
     secondaryCtaHref: z.string(),
-    slides: z.array(
-      mediaAssetSchema.extend({
-        captionLabel: z.string(),
-      }),
-    ),
+    slides: z
+      .array(
+        mediaAssetSchema.extend({
+          captionLabel: z.string(),
+        }),
+      )
+      .default([]),
   }),
   aboutSummary: z.object({
     eyebrow: z.string(),
@@ -145,17 +174,19 @@ const homeSchema = z.object({
   metrics: z.object({
     eyebrow: z.string(),
     heading: z.string(),
-    items: z.array(
-      z.object({
-        value: z.number(),
-        prefix: z.string().optional(),
-        suffix: z.string().optional(),
-        label: z.string(),
-        detail: z.string(),
-        isYear: z.boolean().default(false),
-        isPlaceholder: z.boolean().default(false),
-      }),
-    ),
+    items: z
+      .array(
+        z.object({
+          value: z.number(),
+          prefix: z.string().optional(),
+          suffix: z.string().optional(),
+          label: z.string(),
+          detail: z.string(),
+          isYear: z.boolean().default(false),
+          isPlaceholder: z.boolean().default(false),
+        }),
+      )
+      .default([]),
   }),
   sectionsCopy: z.object({
     servicesEyebrow: z.string(),
@@ -185,12 +216,14 @@ const aboutSchema = z.object({
   missionText: z.string(),
   visionTitle: z.string(),
   visionText: z.string(),
-  pillars: z.array(
-    z.object({
-      title: z.string(),
-      description: z.string(),
-    }),
-  ),
+  pillars: z
+    .array(
+      z.object({
+        title: z.string(),
+        description: z.string(),
+      }),
+    )
+    .default([]),
 });
 
 const technicalSchema = z.object({
@@ -198,15 +231,17 @@ const technicalSchema = z.object({
   introEyebrow: z.string(),
   introHeading: z.string(),
   introBody: z.string(),
-  disciplines: z.array(
-    z.object({
-      tag: z.string(),
-      title: z.string(),
-      description: z.string(),
-      metrics: z.array(z.string()),
-      image: mediaAssetSchema,
-    }),
-  ),
+  disciplines: z
+    .array(
+      z.object({
+        tag: z.string(),
+        title: z.string(),
+        description: z.string(),
+        metrics: z.array(z.string()).default([]),
+        image: mediaAssetSchema,
+      }),
+    )
+    .default([]),
 });
 
 const contactSchema = z.object({
@@ -215,9 +250,26 @@ const contactSchema = z.object({
   formHeading: z.string(),
   formDescription: z.string(),
   estimatorNotice: z.string(),
-  clientSegments: z.array(z.string()),
-  serviceOptions: z.array(z.string()),
-  timelineOptions: z.array(z.string()),
+  clientSegments: z.array(z.string()).default([]),
+  serviceOptions: z.array(z.string()).default([]),
+  timelineOptions: z.array(z.string()).default([]),
+});
+
+const servicesPageSchema = z.object({
+  hero: optionalImageHeroSchema,
+  specialtiesEyebrow: z.string(),
+  specialtiesHeading: z.string(),
+  specialtiesBody: z.string(),
+  servEyebrow: z.string(),
+  servHeading: z.string(),
+  servBody: z.string(),
+});
+
+const projectsPageSchema = z.object({
+  hero: optionalImageHeroSchema,
+  catalogEyebrow: z.string(),
+  catalogHeading: z.string(),
+  catalogBody: z.string(),
 });
 
 function readJsonFile<T>(relPath: string, schema: z.ZodType<T>): T {
@@ -245,6 +297,21 @@ function readJsonCollection<T>(
     });
 }
 
+function ensureUniqueSlugs<T extends { slug: string }>(items: T[]): T[] {
+  const seen = new Set<string>();
+  return items.map((item, idx) => {
+    const base = item.slug || `item-${idx + 1}`;
+    let candidate = base;
+    let n = 2;
+    while (seen.has(candidate)) {
+      candidate = `${base}-${n}`;
+      n += 1;
+    }
+    seen.add(candidate);
+    return candidate === item.slug ? item : { ...item, slug: candidate };
+  });
+}
+
 export function getSiteConfig(): SiteConfig {
   return readJsonFile("pages/site.json", siteSchema);
 }
@@ -265,13 +332,22 @@ export function getContactContent(): ContactPageContent {
   return readJsonFile("pages/contact.json", contactSchema);
 }
 
+export function getServicesPageContent(): ServicesPageContent {
+  return readJsonFile("pages/services.json", servicesPageSchema);
+}
+
+export function getProjectsPageContent(): ProjectsPageContent {
+  return readJsonFile("pages/projects.json", projectsPageSchema);
+}
+
 export function getAllProjects(): ProjectItem[] {
-  return readJsonCollection("projects", projectSchema)
+  const sorted = readJsonCollection("projects", projectSchema)
     .map(({ fileSlug, ...item }) => ({
       ...item,
       slug: item.slug || fileSlug,
     }))
     .sort((a, b) => a.order - b.order);
+  return ensureUniqueSlugs(sorted);
 }
 
 export function getFeaturedProjects(): ProjectItem[] {
@@ -279,12 +355,13 @@ export function getFeaturedProjects(): ProjectItem[] {
 }
 
 export function getAllServices(): ServiceItem[] {
-  return readJsonCollection("services", serviceSchema)
+  const sorted = readJsonCollection("services", serviceSchema)
     .map(({ fileSlug, ...item }) => ({
       ...item,
       slug: item.slug || fileSlug,
     }))
     .sort((a, b) => a.order - b.order);
+  return ensureUniqueSlugs(sorted);
 }
 
 export function getMethodologySteps(): MethodologyStep[] {

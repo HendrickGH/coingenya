@@ -4,11 +4,13 @@ import { ServicesOverview } from "@/components/organisms/ServicesOverview";
 import type {
   ContactPageContent,
   ServiceItem,
+  ServicesPageContent,
   SiteConfig,
 } from "@/types/content";
 
 interface ServicesTemplateProps {
   site: SiteConfig;
+  page: ServicesPageContent;
   services: ServiceItem[];
   contact: ContactPageContent;
 }
@@ -18,40 +20,46 @@ interface ServicesTemplateProps {
  */
 export function ServicesTemplate({
   site,
+  page,
   services,
   contact,
 }: ServicesTemplateProps) {
   const coreServices = services.filter((s) => s.division === "especialidad");
   const servDivision = services.filter((s) => s.division === "coingenya-serv");
-  const heroImage = coreServices[0]?.coverImage ?? services[0]?.coverImage;
+  const heroImage =
+    page.hero.image ?? coreServices[0]?.coverImage ?? services[0]?.coverImage;
 
   return (
     <>
       <HeroSection
         variant="page"
-        eyebrow="Servicios & Especialidades"
-        headline="Ingeniería, arquitectura y construcción con control técnico de punta a punta."
-        subheadline="Soluciones adaptadas a proyectos residenciales de alta gama, oficinas corporativas, comercios y operación multi-sitio."
+        eyebrow={page.hero.eyebrow}
+        headline={page.hero.heading}
+        subheadline={page.hero.subheadline}
         image={heroImage}
       />
 
-      <ServicesOverview
-        eyebrow="Especialidades Principales"
-        heading="Preconstrucción, Diseño Ejecutivo e Ingeniería MEP"
-        body="Selecciona cualquier especialidad para revisar los alcances técnicos y entregables incluidos."
-        services={coreServices}
-        whatsappNumber={site.whatsappNumber}
-        tone="canvas"
-      />
+      {coreServices.length > 0 ? (
+        <ServicesOverview
+          id="servicios"
+          eyebrow={page.specialtiesEyebrow}
+          heading={page.specialtiesHeading}
+          body={page.specialtiesBody}
+          services={coreServices}
+          whatsappNumber={site.whatsappNumber}
+          tone="canvas"
+        />
+      ) : null}
 
       {servDivision.length > 0 ? (
         <ServicesOverview
-          eyebrow="Operación en Inmuebles Activos"
-          heading="División COINGENYA SERV & Consultoría"
-          body="Cuadrillas diurnas y nocturnas para liberar, adecuar o entregar edificios corporativos sin detener el negocio."
+          id="coingenya-serv"
+          eyebrow={page.servEyebrow}
+          heading={page.servHeading}
+          body={page.servBody}
           services={servDivision}
           whatsappNumber={site.whatsappNumber}
-          tone="bone"
+          tone={coreServices.length > 0 ? "bone" : "canvas"}
         />
       ) : null}
 
@@ -65,7 +73,7 @@ export function ServicesTemplate({
         timelineOptions={contact.timelineOptions}
         whatsappNumber={site.whatsappNumber}
         coverage={site.coverage}
-        tone="canvas"
+        tone={servDivision.length > 0 || coreServices.length === 0 ? "canvas" : "bone"}
         compact
       />
     </>
