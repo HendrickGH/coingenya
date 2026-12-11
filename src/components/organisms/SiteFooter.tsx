@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
+import { buildWhatsAppUrl, normalizeHandle } from "@/lib/whatsapp";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Icon } from "@/components/atoms/Icon";
@@ -23,7 +24,12 @@ interface SiteFooterProps {
  */
 export function SiteFooter({ site }: SiteFooterProps) {
   const prefersReducedMotion = useReducedMotion();
-  const whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(site.whatsappDefaultMessage)}`;
+  const whatsappUrl = buildWhatsAppUrl(
+    site.whatsappNumber,
+    site.whatsappDefaultMessage,
+  );
+  const instagramHandle = normalizeHandle(site.instagramHandle);
+  const tiktokHandle = normalizeHandle(site.tiktokHandle);
 
   return (
     <footer className="bg-ink text-canvas pt-16 pb-10 sm:pt-20">
@@ -83,8 +89,8 @@ export function SiteFooter({ site }: SiteFooterProps) {
                   Contacto Directo
                 </Text>
                 <div className="space-y-3 text-xs text-canvas/80">
-                  {site.directors.slice(0, 2).map((dir) => (
-                    <div key={dir.email} className="space-y-0.5">
+                  {site.directors.slice(0, 2).map((dir, idx) => (
+                    <div key={`${dir.email}-${idx}`} className="space-y-0.5">
                       <p className="font-medium text-white">{dir.name}</p>
                       <p className="tabular-nums text-canvas/70">{dir.phone}</p>
                       <a
@@ -107,9 +113,27 @@ export function SiteFooter({ site }: SiteFooterProps) {
                       WhatsApp Comercial
                     </Button>
                   </div>
-                  <div className="pt-2 text-[11px] text-canvas/65">
-                    <span className="mr-4">IG: {site.instagramHandle}</span>
-                    <span>TK: {site.tiktokHandle}</span>
+                  <div className="flex flex-wrap gap-4 pt-2 text-[11px] text-canvas/70">
+                    {instagramHandle ? (
+                      <a
+                        href={`https://www.instagram.com/${instagramHandle}/`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-brand-sand"
+                      >
+                        IG: @{instagramHandle}
+                      </a>
+                    ) : null}
+                    {tiktokHandle ? (
+                      <a
+                        href={`https://www.tiktok.com/@${tiktokHandle}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-brand-sand"
+                      >
+                        TK: @{tiktokHandle}
+                      </a>
+                    ) : null}
                   </div>
                 </div>
               </div>

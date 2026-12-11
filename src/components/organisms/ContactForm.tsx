@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import {
   AnimatePresence,
   LayoutGroup,
@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 import { cx } from "@/lib/cx";
 import { sendContactEmail } from "@/lib/email/emailjs";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { AnimatedCheck } from "@/components/atoms/AnimatedCheck";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
@@ -47,7 +48,8 @@ interface FieldErrors {
 
 /**
  * Formulario placeholder de contacto y evaluación técnica con chips `layoutId`,
- * trazado CAD y alerta `Shake / Wiggle` al fallar validación.
+ * validación accesible (`aria-invalid` / `aria-describedby`), protección honeypot
+ * anti-spam y alerta `Shake / Wiggle` al fallar validación.
  */
 export function ContactForm({
   eyebrow,
@@ -63,6 +65,7 @@ export function ContactForm({
   tone = "bone",
   compact = false,
 }: ContactFormProps) {
+  const formUid = useId();
   const prefersReducedMotion = useReducedMotion();
   const [formScope, animateForm] = useAnimate();
   const [segment, setSegment] = useState(clientSegments[0] ?? "");
@@ -72,11 +75,29 @@ export function ContactForm({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<
     "idle" | "sending" | "sent" | "error"
   >("idle");
   const [feedback, setFeedback] = useState("");
+  const inCooldownRef = useRef(false);
+  const cooldownTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (cooldownTimerRef.current !== null) {
+        window.clearTimeout(cooldownTimerRef.current);
+      }
+    };
+  }, []);
+
+  const nameId = `${formUid}-name`;
+  const emailId = `${formUid}-email`;
+  const phoneId = `${formUid}-phone`;
+  const serviceId = `${formUid}-service`;
+  const messageId = `${formUid}-message`;
+  const honeypotId = `${formUid}-website`;
 
   const whatsappText = [
     "Hola Coingenya, quiero solicitar evaluación para un proyecto.",
@@ -88,10 +109,39 @@ export function ContactForm({
     .filter(Boolean)
     .join(" | ");
 
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
+  const whatsappUrl = buildWhatsAppUrl(whatsappNumber, whatsappText);
+
+  const clearFieldError = (field: keyof FieldErrors) => {
+    setErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+    if (status === "error" || status === "sent") {
+      setStatus("idle");
+      setFeedback("");
+    }
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+
+    if (honeypot.trim().length > 0) {
+      setStatus("sent");
+      setFeedback(
+        "Solicitud enviada correctamente. Un socio director responderá a la brevedad.",
+      );
+      return;
+    }
+
+    if (inCooldownRef.current) {
+      setFeedback(
+        "Tu solicitud anterior fue recibida recientemente. Espera unos segundos antes de enviar otra.",
+      );
+      return;
+    }
+
     const nextErrors: FieldErrors = {};
 
     if (!name.trim()) nextErrors.name = "Ingresa tu nombre o cargo.";
@@ -137,6 +187,13 @@ export function ContactForm({
       setEmail("");
       setPhone("");
       setMessage("");
+      inCooldownRef.current = true;
+      if (cooldownTimerRef.current !== null) {
+        window.clearTimeout(cooldownTimerRef.current);
+      }
+      cooldownTimerRef.current = window.setTimeout(() => {
+        inCooldownRef.current = false;
+      }, 15000);
     } else {
       setStatus("error");
       setFeedback(result.message);
@@ -171,8 +228,8 @@ export function ContactForm({
                     Atención Directa de Socios
                   </Text>
                 </StaggerItem>
-                {directors.map((dir) => (
-                  <StaggerItem key={dir.email} variant="pop">
+                {directors.map((dir, idx) => (
+                  <StaggerItem key={`${dir.email}-${idx}`} variant="pop">
                     <div className="border border-bone-line bg-canvas p-5">
                       <Heading as="h3" size="sm">
                         {dir.name}
@@ -210,229 +267,267 @@ export function ContactForm({
           {/* Formulario EmailJS con Shake/Wiggle */}
           <Reveal variant="blur-up" delay={0.1} className="lg:col-span-7">
             <div className="border border-bone-line bg-canvas p-6 sm:p-10">
-                <form
-                  ref={formScope}
-                  onSubmit={handleSubmit}
-                  noValidate
-                  className="space-y-6"
-                >
-                  {/* Selector de segmento */}
-                  {clientSegments.length > 0 ? (
-                    <div className="space-y-2.5">
-                      <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
-                        Tipo de Cliente
-                      </span>
-                      <LayoutGroup id="contact-segments">
-                        <div className="flex flex-wrap gap-2">
-                          {clientSegments.map((item) => {
-                            const active = segment === item;
-                            return (
-                              <motion.button
-                                key={item}
-                                type="button"
-                                onClick={() => setSegment(item)}
-                                whileTap={
-                                  prefersReducedMotion
-                                    ? undefined
-                                    : { scale: 0.95 }
-                                }
-                                className={cx(
-                                  "relative min-h-[44px] px-4 py-2 text-xs font-medium transition-colors cursor-pointer",
-                                  active
-                                    ? "font-semibold text-brand-navy"
-                                    : "bg-bone text-ink-muted hover:bg-bone-hover hover:text-ink",
-                                )}
-                              >
-                                {active ? (
-                                  <motion.span
-                                    layoutId="contact-segment-active"
-                                    transition={TACTILE_SPRING}
-                                    aria-hidden="true"
-                                    className="absolute inset-0 bg-brand-navy-soft"
-                                  />
-                                ) : null}
-                                <span className="relative z-10">{item}</span>
-                              </motion.button>
-                            );
-                          })}
-                        </div>
-                      </LayoutGroup>
-                    </div>
-                  ) : null}
+              <form
+                ref={formScope}
+                onSubmit={handleSubmit}
+                noValidate
+                className="space-y-6"
+              >
+                {/* Campo honeypot anti-spam oculto para usuarios reales */}
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor={honeypotId}>Sitio web</label>
+                  <input
+                    id={honeypotId}
+                    type="text"
+                    name="company_website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
 
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <FormField
-                      id="contact-name"
-                      label="Nombre y Cargo"
-                      required
-                      error={errors.name}
-                    >
-                      <input
-                        id="contact-name"
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Ej. Arq. Roberto Méndez"
-                        className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
-                      />
-                    </FormField>
-
-                    <FormField
-                      id="contact-email"
-                      label="Correo Electrónico"
-                      required
-                      error={errors.email}
-                    >
-                      <input
-                        id="contact-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="nombre@empresa.com"
-                        className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
-                      />
-                    </FormField>
+                {/* Selector de segmento */}
+                {clientSegments.length > 0 ? (
+                  <div className="space-y-2.5">
+                    <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
+                      Tipo de Cliente
+                    </span>
+                    <LayoutGroup id={`contact-segments-${formUid}`}>
+                      <div className="flex flex-wrap gap-2">
+                        {clientSegments.map((item, idx) => {
+                          const active = segment === item;
+                          return (
+                            <motion.button
+                              key={`${item}-${idx}`}
+                              type="button"
+                              onClick={() => setSegment(item)}
+                              whileTap={
+                                prefersReducedMotion
+                                  ? undefined
+                                  : { scale: 0.95 }
+                              }
+                              className={cx(
+                                "relative min-h-[44px] px-4 py-2 text-xs font-medium transition-colors cursor-pointer",
+                                active
+                                  ? "font-semibold text-brand-navy"
+                                  : "bg-bone text-ink-muted hover:bg-bone-hover hover:text-ink",
+                              )}
+                            >
+                              {active ? (
+                                <motion.span
+                                  layoutId={`contact-segment-active-${formUid}`}
+                                  transition={TACTILE_SPRING}
+                                  aria-hidden="true"
+                                  className="absolute inset-0 bg-brand-navy-soft"
+                                />
+                              ) : null}
+                              <span className="relative z-10">{item}</span>
+                            </motion.button>
+                          );
+                        })}
+                      </div>
+                    </LayoutGroup>
                   </div>
+                ) : null}
 
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <FormField id="contact-phone" label="Teléfono / WhatsApp">
-                      <input
-                        id="contact-phone"
-                        type="tel"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+52 55 ..."
-                        className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
-                      />
-                    </FormField>
-
-                    <FormField
-                      id="contact-service"
-                      label="Especialidad Requerida"
-                    >
-                      <select
-                        id="contact-service"
-                        value={service}
-                        onChange={(e) => setService(e.target.value)}
-                        className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink transition-colors focus:bg-bone-hover/60"
-                      >
-                        {serviceOptions.map((opt) => (
-                          <option key={opt} value={opt}>
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </FormField>
-                  </div>
-
-                  {!compact && timelineOptions.length > 0 ? (
-                    <div className="space-y-2.5">
-                      <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
-                        Plazo Proyectado
-                      </span>
-                      <LayoutGroup id="contact-timelines">
-                        <div className="flex flex-wrap gap-2">
-                          {timelineOptions.map((item) => {
-                            const active = timeline === item;
-                            return (
-                              <motion.button
-                                key={item}
-                                type="button"
-                                onClick={() => setTimeline(item)}
-                                whileTap={
-                                  prefersReducedMotion
-                                    ? undefined
-                                    : { scale: 0.95 }
-                                }
-                                className={cx(
-                                  "relative min-h-[44px] px-4 py-2 text-xs font-medium transition-colors cursor-pointer",
-                                  active
-                                    ? "font-semibold text-brand-navy"
-                                    : "bg-bone text-ink-muted hover:bg-bone-hover hover:text-ink",
-                                )}
-                              >
-                                {active ? (
-                                  <motion.span
-                                    layoutId="contact-timeline-active"
-                                    transition={TACTILE_SPRING}
-                                    aria-hidden="true"
-                                    className="absolute inset-0 bg-brand-navy-soft"
-                                  />
-                                ) : null}
-                                <span className="relative z-10">{item}</span>
-                              </motion.button>
-                            );
-                          })}
-                        </div>
-                      </LayoutGroup>
-                    </div>
-                  ) : null}
-
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <FormField
-                    id="contact-message"
-                    label="Alcance y Ubicación del Proyecto"
+                    id={nameId}
+                    label="Nombre y Cargo"
                     required
-                    error={errors.message}
+                    error={errors.name}
                   >
-                    <textarea
-                      id="contact-message"
-                      rows={compact ? 3 : 4}
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Describe ubicación, metros cuadrados aproximados y objetivo del proyecto..."
-                      className="w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
+                    <input
+                      id={nameId}
+                      type="text"
+                      autoComplete="name"
+                      aria-invalid={Boolean(errors.name) || undefined}
+                      aria-describedby={
+                        errors.name ? `${nameId}-error` : undefined
+                      }
+                      value={name}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        clearFieldError("name");
+                      }}
+                      placeholder="Ej. Arq. Roberto Méndez"
+                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
                     />
                   </FormField>
 
-                  <AnimatePresence>
-                    {feedback ? (
-                      <motion.div
-                        role="status"
-                        initial={
-                          prefersReducedMotion
-                            ? false
-                            : { opacity: 0, y: 8, scale: 0.98 }
-                        }
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={
-                          prefersReducedMotion
-                            ? undefined
-                            : { opacity: 0, y: -6 }
-                        }
-                        transition={{ duration: 0.25, ease: ARCHITECTURAL_EASE }}
-                        className={cx(
-                          "flex items-center gap-2.5 p-4 text-xs font-medium",
-                          status === "sent"
-                            ? "bg-brand-navy-soft text-brand-navy"
-                            : "bg-bone text-ink",
-                        )}
-                      >
-                        {status === "sent" ? <AnimatedCheck /> : null}
-                        <span>{feedback}</span>
-                      </motion.div>
-                    ) : null}
-                  </AnimatePresence>
+                  <FormField
+                    id={emailId}
+                    label="Correo Electrónico"
+                    required
+                    error={errors.email}
+                  >
+                    <input
+                      id={emailId}
+                      type="email"
+                      autoComplete="email"
+                      aria-invalid={Boolean(errors.email) || undefined}
+                      aria-describedby={
+                        errors.email ? `${emailId}-error` : undefined
+                      }
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        clearFieldError("email");
+                      }}
+                      placeholder="nombre@empresa.com"
+                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
+                    />
+                  </FormField>
+                </div>
 
-                  <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                    <Button
-                      type="submit"
-                      variant="primary"
-                      disabled={status === "sending"}
-                      arrow
-                    >
-                      {status === "sending" ? "Enviando..." : "Enviar Solicitud"}
-                    </Button>
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <FormField id={phoneId} label="Teléfono / WhatsApp">
+                    <input
+                      id={phoneId}
+                      type="tel"
+                      autoComplete="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+52 55 ..."
+                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
+                    />
+                  </FormField>
 
-                    <Button
-                      href={whatsappUrl}
-                      external
-                      variant="secondary"
-                      arrow
+                  <FormField
+                    id={serviceId}
+                    label="Especialidad Requerida"
+                  >
+                    <select
+                      id={serviceId}
+                      value={service}
+                      onChange={(e) => setService(e.target.value)}
+                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink transition-colors focus:bg-bone-hover/60"
                     >
-                      Escribir por WhatsApp
-                    </Button>
+                      {serviceOptions.map((opt, idx) => (
+                        <option key={`${opt}-${idx}`} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </FormField>
+                </div>
+
+                {!compact && timelineOptions.length > 0 ? (
+                  <div className="space-y-2.5">
+                    <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
+                      Plazo Proyectado
+                    </span>
+                    <LayoutGroup id={`contact-timelines-${formUid}`}>
+                      <div className="flex flex-wrap gap-2">
+                        {timelineOptions.map((item, idx) => {
+                          const active = timeline === item;
+                          return (
+                            <motion.button
+                              key={`${item}-${idx}`}
+                              type="button"
+                              onClick={() => setTimeline(item)}
+                              whileTap={
+                                prefersReducedMotion
+                                  ? undefined
+                                  : { scale: 0.95 }
+                              }
+                              className={cx(
+                                "relative min-h-[44px] px-4 py-2 text-xs font-medium transition-colors cursor-pointer",
+                                active
+                                  ? "font-semibold text-brand-navy"
+                                  : "bg-bone text-ink-muted hover:bg-bone-hover hover:text-ink",
+                              )}
+                            >
+                              {active ? (
+                                <motion.span
+                                  layoutId={`contact-timeline-active-${formUid}`}
+                                  transition={TACTILE_SPRING}
+                                  aria-hidden="true"
+                                  className="absolute inset-0 bg-brand-navy-soft"
+                                />
+                              ) : null}
+                              <span className="relative z-10">{item}</span>
+                            </motion.button>
+                          );
+                        })}
+                      </div>
+                    </LayoutGroup>
                   </div>
-                </form>
+                ) : null}
+
+                <FormField
+                  id={messageId}
+                  label="Alcance y Ubicación del Proyecto"
+                  required
+                  error={errors.message}
+                >
+                  <textarea
+                    id={messageId}
+                    rows={compact ? 3 : 4}
+                    aria-invalid={Boolean(errors.message) || undefined}
+                    aria-describedby={
+                      errors.message ? `${messageId}-error` : undefined
+                    }
+                    value={message}
+                    onChange={(e) => {
+                      setMessage(e.target.value);
+                      clearFieldError("message");
+                    }}
+                    placeholder="Describe ubicación, metros cuadrados aproximados y objetivo del proyecto..."
+                    className="w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
+                  />
+                </FormField>
+
+                <AnimatePresence>
+                  {feedback ? (
+                    <motion.div
+                      role="status"
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { opacity: 0, y: 8, scale: 0.98 }
+                      }
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={
+                        prefersReducedMotion
+                          ? undefined
+                          : { opacity: 0, y: -6 }
+                      }
+                      transition={{ duration: 0.25, ease: ARCHITECTURAL_EASE }}
+                      className={cx(
+                        "flex items-center gap-2.5 p-4 text-xs font-medium",
+                        status === "sent"
+                          ? "bg-brand-navy-soft text-brand-navy"
+                          : "bg-bone text-ink",
+                      )}
+                    >
+                      {status === "sent" ? <AnimatedCheck /> : null}
+                      <span>{feedback}</span>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+
+                <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    disabled={status === "sending"}
+                    arrow
+                  >
+                    {status === "sending" ? "Enviando..." : "Enviar Solicitud"}
+                  </Button>
+
+                  <Button
+                    href={whatsappUrl}
+                    external
+                    variant="secondary"
+                    arrow
+                  >
+                    Escribir por WhatsApp
+                  </Button>
+                </div>
+              </form>
             </div>
           </Reveal>
         </div>

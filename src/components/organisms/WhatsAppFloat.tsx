@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Icon } from "@/components/atoms/Icon";
 import { OVERSHOOT_POP_SPRING, TACTILE_SPRING } from "@/lib/motion/presets";
 
@@ -17,7 +18,7 @@ export function WhatsAppFloat({
   defaultMessage,
 }: WhatsAppFloatProps) {
   const prefersReducedMotion = useReducedMotion();
-  const href = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;
+  const href = buildWhatsAppUrl(phoneNumber, defaultMessage);
 
   return (
     <motion.div

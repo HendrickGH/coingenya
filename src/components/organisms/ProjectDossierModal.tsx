@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Heading } from "@/components/atoms/Heading";
@@ -90,7 +91,7 @@ export function ProjectDossierModal({
 
                 <div className="flex items-center gap-3">
                   <Button
-                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`}
+                    href={buildWhatsAppUrl(whatsappNumber, whatsappText)}
                     external
                     variant="inverse"
                     size="sm"
@@ -251,7 +252,7 @@ export function ProjectDossierModal({
                     Solicitar Evaluación
                   </Button>
                   <Button
-                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`}
+                    href={buildWhatsAppUrl(whatsappNumber, whatsappText)}
                     external
                     variant="secondary"
                   >

@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { AnimatedCheck } from "@/components/atoms/AnimatedCheck";
 import { Button } from "@/components/atoms/Button";
 import { Heading } from "@/components/atoms/Heading";
@@ -124,7 +125,7 @@ export function ServiceScopeModal({
                 Solicitar Alcance
               </Button>
               <Button
-                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`}
+                href={buildWhatsAppUrl(whatsappNumber, whatsappText)}
                 external
                 variant="secondary"
               >

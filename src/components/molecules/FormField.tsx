@@ -45,6 +45,7 @@ export function FormField({
       <AnimatePresence mode="wait">
         {error ? (
           <motion.p
+            id={`${id}-error`}
             key={error}
             role="alert"
             initial={prefersReducedMotion ? false : { opacity: 0, y: -4 }}

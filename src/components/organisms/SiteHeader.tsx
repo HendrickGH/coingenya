@@ -10,6 +10,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { cx } from "@/lib/cx";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import {
   acquireBodyScrollLock,
   registerModalLayer,
@@ -150,7 +151,10 @@ export function SiteHeader({ site }: SiteHeaderProps) {
               </a>
             ) : null}
             <a
-              href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(site.whatsappDefaultMessage)}`}
+              href={buildWhatsAppUrl(
+                site.whatsappNumber,
+                site.whatsappDefaultMessage,
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-canvas/85 hover:text-brand-sand transition-colors"
