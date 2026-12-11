@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ARCHITECTURAL_EASE } from "@/lib/motion/presets";
+import { stripEditorialMarkup } from "@/lib/typography/editorial-spans";
 
 export interface TextMorphProps {
   text: string;
@@ -14,29 +15,30 @@ export interface TextMorphProps {
  */
 export function TextMorph({ text, className }: TextMorphProps) {
   const prefersReducedMotion = useReducedMotion();
+  const cleanText = stripEditorialMarkup(text);
 
   if (prefersReducedMotion) {
-    return <span className={className}>{text}</span>;
+    return <span className={className}>{cleanText}</span>;
   }
 
-  const chars = Array.from(text);
+  const chars = Array.from(cleanText);
 
   return (
     <AnimatePresence mode="wait">
       <motion.span
-        key={text}
+        key={cleanText}
         className={className}
-        aria-label={text}
+        aria-label={cleanText}
         initial="initial"
         animate="animate"
         exit="exit"
         variants={{
           initial: {},
           animate: {
-            transition: { staggerChildren: 0.012 },
+            transition: { staggerChildren: 0.004 },
           },
           exit: {
-            transition: { staggerChildren: 0.008, staggerDirection: -1 },
+            transition: { staggerChildren: 0.003, staggerDirection: -1 },
           },
         }}
       >
@@ -46,18 +48,16 @@ export function TextMorph({ text, className }: TextMorphProps) {
             aria-hidden="true"
             className="inline-block will-change-transform"
             variants={{
-              initial: { opacity: 0, y: 7, filter: "blur(4px)" },
+              initial: { opacity: 0, y: 4 },
               animate: {
                 opacity: 1,
                 y: 0,
-                filter: "blur(0px)",
-                transition: { duration: 0.24, ease: ARCHITECTURAL_EASE },
+                transition: { duration: 0.16, ease: ARCHITECTURAL_EASE },
               },
               exit: {
                 opacity: 0,
-                y: -6,
-                filter: "blur(3px)",
-                transition: { duration: 0.14, ease: ARCHITECTURAL_EASE },
+                y: -4,
+                transition: { duration: 0.1, ease: ARCHITECTURAL_EASE },
               },
             }}
           >

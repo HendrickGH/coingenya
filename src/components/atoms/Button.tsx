@@ -43,14 +43,14 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   secondary:
     "bg-bone text-ink hover:bg-bone-hover active:scale-[0.98]",
   outline:
-    "bg-surface-elevated/90 text-canvas hover:bg-canvas hover:text-ink active:scale-[0.98]",
+    "border border-white/25 bg-ink/55 text-canvas backdrop-blur-[2px] hover:border-canvas hover:bg-canvas hover:text-ink active:scale-[0.98]",
   ghost:
     "text-ink underline decoration-ink/40 underline-offset-8 hover:text-brand-navy hover:decoration-brand-navy px-0!",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "min-h-[44px] px-5 py-2.5 text-[11px]",
-  md: "min-h-[48px] px-7 py-3.5 text-xs",
+  sm: "min-h-[44px] px-5 py-2.5 text-xs sm:whitespace-nowrap",
+  md: "min-h-[48px] px-6 py-3.5 text-xs sm:whitespace-nowrap",
 };
 
 /**
