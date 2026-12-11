@@ -7,7 +7,6 @@ import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
-import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import { Photo, type PhotoReveal } from "@/components/atoms/Photo";
 import { Reveal } from "@/components/atoms/Reveal";
 import { Section, type SectionTone } from "@/components/atoms/Section";
@@ -53,76 +52,76 @@ export function ServicesOverview({
   const renderGrid = () => {
     if (services.length === 1) {
       const featured = services[0];
-      const surfaceClass = isDark ? "bg-surface-elevated" : "bg-canvas";
+      const surfaceClass = isDark
+        ? "border border-white/10 bg-surface-elevated"
+        : "border border-bone-line bg-canvas";
       return (
         <Reveal variant="pop" duration={0.62}>
-          <LineDrawingFrame tone={isDark ? "dark" : "light"}>
-            <article className={cx("group", surfaceClass)}>
-              <motion.button
-                type="button"
-                onClick={() => setSelected(featured)}
-                whileHover={prefersReducedMotion ? undefined : { y: -5 }}
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+          <article className={cx("group", surfaceClass)}>
+            <motion.button
+              type="button"
+              onClick={() => setSelected(featured)}
+              whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+              transition={TACTILE_SPRING}
+              className="grid w-full grid-cols-1 items-center text-left lg:grid-cols-12 cursor-pointer"
+            >
+              <motion.div
+                layoutId={
+                  prefersReducedMotion
+                    ? undefined
+                    : `service-cover-${featured.slug}`
+                }
                 transition={TACTILE_SPRING}
-                className="grid w-full grid-cols-1 items-center text-left lg:grid-cols-12 cursor-pointer"
+                className="lg:col-span-6"
               >
-                <motion.div
-                  layoutId={
-                    prefersReducedMotion
-                      ? undefined
-                      : `service-cover-${featured.slug}`
-                  }
-                  transition={TACTILE_SPRING}
-                  className="lg:col-span-6"
-                >
-                  <Photo
-                    src={featured.coverImage.src}
-                    alt={featured.coverImage.alt}
-                    aspect="16/10"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    zoomOnHover
-                    reveal="left"
-                    parallax
-                    surface={isDark ? "ink" : "bone"}
-                  />
-                </motion.div>
+                <Photo
+                  src={featured.coverImage.src}
+                  alt={featured.coverImage.alt}
+                  aspect="16/10"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  zoomOnHover
+                  reveal="left"
+                  parallax
+                  surface={isDark ? "ink" : "bone"}
+                />
+              </motion.div>
 
-                <div className="space-y-4 p-6 sm:p-10 lg:col-span-6">
-                  <Text
-                    variant="label"
-                    className={isDark ? "text-brand-sand" : "text-brand-navy"}
-                  >
-                    {featured.eyebrow}
-                  </Text>
-                  <Heading
-                    as="h3"
-                    size="lg"
-                    className={isDark ? "text-canvas" : "text-ink"}
-                  >
-                    {featured.title}
-                  </Heading>
-                  <Text
-                    variant="base"
-                    className={isDark ? "text-canvas/80" : "text-ink-muted"}
-                  >
-                    {featured.details}
-                  </Text>
-                  <span
-                    className={cx(
-                      "inline-flex min-h-[44px] items-center gap-2 pt-2 font-display text-xs uppercase tracking-[0.12em] font-semibold",
-                      isDark ? "text-canvas" : "text-brand-navy",
-                    )}
-                  >
-                    <span>Ver alcances y entregables</span>
-                    <Icon
-                      name="arrow-right"
-                      className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5"
-                    />
-                  </span>
-                </div>
-              </motion.button>
-            </article>
-          </LineDrawingFrame>
+              <div className="space-y-4 p-6 sm:p-10 lg:col-span-6">
+                <Text
+                  variant="label"
+                  className={isDark ? "text-brand-sand" : "text-brand-navy"}
+                >
+                  {featured.eyebrow}
+                </Text>
+                <Heading
+                  as="h3"
+                  size="lg"
+                  className={isDark ? "text-canvas" : "text-ink"}
+                >
+                  {featured.title}
+                </Heading>
+                <Text
+                  variant="base"
+                  className={isDark ? "text-canvas/80" : "text-ink-muted"}
+                >
+                  {featured.details}
+                </Text>
+                <span
+                  className={cx(
+                    "inline-flex min-h-[44px] items-center gap-2 pt-2 font-display text-xs uppercase tracking-[0.12em] font-semibold",
+                    isDark ? "text-canvas" : "text-brand-navy",
+                  )}
+                >
+                  <span>Ver alcances</span>
+                  <Icon
+                    name="arrow-right"
+                    className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5"
+                  />
+                </span>
+              </div>
+            </motion.button>
+          </article>
         </Reveal>
       );
     }

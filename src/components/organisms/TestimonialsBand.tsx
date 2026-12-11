@@ -1,5 +1,4 @@
 import { Container } from "@/components/atoms/Container";
-import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import { Section, type SectionTone } from "@/components/atoms/Section";
 import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
@@ -15,7 +14,7 @@ interface TestimonialsBandProps {
 }
 
 /**
- * Banda de testimonios de clientes con cascada `blur-up`, marcos CAD y citas trazadas.
+ * Banda de testimonios de clientes con cascada `blur-up` y citas trazadas.
  */
 export function TestimonialsBand({
   eyebrow,
@@ -40,11 +39,9 @@ export function TestimonialsBand({
           stagger={0.1}
           className="grid grid-cols-1 gap-6 md:grid-cols-3"
         >
-          {testimonials.map((item, idx) => (
+          {testimonials.map((item) => (
             <StaggerItem key={item.slug} variant="blur-up" className="h-full">
-              <LineDrawingFrame delay={0.1 + idx * 0.06} className="h-full">
-                <TestimonialCard testimonial={item} />
-              </LineDrawingFrame>
+              <TestimonialCard testimonial={item} />
             </StaggerItem>
           ))}
         </StaggerGroup>

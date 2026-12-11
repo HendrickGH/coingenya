@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { cx } from "@/lib/cx";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
-import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import { Photo, type PhotoReveal } from "@/components/atoms/Photo";
 import { Text } from "@/components/atoms/Text";
 import { TACTILE_SPRING } from "@/lib/motion/presets";
@@ -22,8 +21,8 @@ interface ServiceCardProps {
 }
 
 /**
- * Tarjeta de especialidad técnica con trazado CAD, Reveal de máscara + Parallax
- * en la fotografía, Shared element transition opcional y feedback resorte.
+ * Tarjeta de especialidad técnica con Reveal de máscara + Parallax en la fotografía,
+ * Shared element transition opcional y feedback táctil sobrio.
  */
 export function ServiceCard({
   service,
@@ -40,30 +39,28 @@ export function ServiceCard({
 
   const cardInner = (
     <>
-      <LineDrawingFrame tone={tone} delay={0.08 + revealDelay} className="w-full">
-        <motion.div
-          layoutId={
-            sharedLayout && !prefersReducedMotion
-              ? `service-cover-${service.slug}`
-              : undefined
-          }
-          transition={TACTILE_SPRING}
+      <motion.div
+        layoutId={
+          sharedLayout && !prefersReducedMotion
+            ? `service-cover-${service.slug}`
+            : undefined
+        }
+        transition={TACTILE_SPRING}
+        className="w-full"
+      >
+        <Photo
+          src={service.coverImage.src}
+          alt={service.coverImage.alt}
+          aspect="16/10"
+          sizes="(max-width: 768px) 100vw, 50vw"
+          zoomOnHover
+          reveal={reveal}
+          revealDelay={revealDelay}
+          parallax={parallax}
+          surface={isDark ? "ink" : "bone"}
           className="w-full"
-        >
-          <Photo
-            src={service.coverImage.src}
-            alt={service.coverImage.alt}
-            aspect="16/10"
-            sizes="(max-width: 768px) 100vw, 50vw"
-            zoomOnHover
-            reveal={reveal}
-            revealDelay={revealDelay}
-            parallax={parallax}
-            surface={isDark ? "ink" : "bone"}
-            className="w-full"
-          />
-        </motion.div>
-      </LineDrawingFrame>
+        />
+      </motion.div>
 
       <div className="flex flex-1 flex-col justify-between gap-4 p-6 sm:p-8">
         <div className="space-y-3">
@@ -100,7 +97,7 @@ export function ServiceCard({
               isDark ? "text-canvas" : "text-brand-navy",
             )}
           >
-            <span>Ver alcances y entregables</span>
+            <span>Ver alcances</span>
             <Icon
               name="arrow-right"
               className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5"
@@ -111,7 +108,9 @@ export function ServiceCard({
     </>
   );
 
-  const surfaceClass = isDark ? "bg-surface-elevated" : "bg-canvas";
+  const surfaceClass = isDark
+    ? "border border-white/10 bg-surface-elevated"
+    : "border border-bone-line bg-canvas";
 
   if (onSelect) {
     return (
@@ -119,7 +118,7 @@ export function ServiceCard({
         <motion.button
           type="button"
           onClick={() => onSelect(service)}
-          whileHover={prefersReducedMotion ? undefined : { y: -6 }}
+          whileHover={prefersReducedMotion ? undefined : { y: -2 }}
           whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
           transition={TACTILE_SPRING}
           className="flex h-full w-full flex-col text-left cursor-pointer"
@@ -131,12 +130,8 @@ export function ServiceCard({
   }
 
   return (
-    <motion.article
-      whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-      transition={TACTILE_SPRING}
-      className={cx("group flex flex-col", surfaceClass, className)}
-    >
+    <article className={cx("group flex flex-col", surfaceClass, className)}>
       {cardInner}
-    </motion.article>
+    </article>
   );
 }

@@ -150,7 +150,7 @@ export function Photo({
             className={cx(
               "object-cover object-center",
               zoomOnHover &&
-                "transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.08]",
+                "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]",
               imgClassName,
             )}
           />

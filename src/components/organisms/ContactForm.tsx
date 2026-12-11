@@ -15,7 +15,6 @@ import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
-import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import { Reveal } from "@/components/atoms/Reveal";
 import { Section, type SectionTone } from "@/components/atoms/Section";
 import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
@@ -172,28 +171,26 @@ export function ContactForm({
                     Atención Directa de Socios
                   </Text>
                 </StaggerItem>
-                {directors.map((dir, idx) => (
+                {directors.map((dir) => (
                   <StaggerItem key={dir.email} variant="pop">
-                    <LineDrawingFrame delay={0.08 + idx * 0.05}>
-                      <div className="bg-canvas p-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5">
-                        <Heading as="h3" size="sm">
-                          {dir.name}
-                        </Heading>
-                        <p className="mt-0.5 text-xs text-ink-muted">
-                          {dir.role}
-                        </p>
-                        <div className="mt-3 flex flex-col gap-1 text-xs tabular-nums text-ink">
-                          <span>{dir.phone}</span>
-                          <a
-                            href={`mailto:${dir.email}`}
-                            className="inline-flex items-center gap-1.5 text-brand-navy underline underline-offset-4"
-                          >
-                            <Icon name="mail" className="h-3.5 w-3.5" />
-                            <span>{dir.email}</span>
-                          </a>
-                        </div>
+                    <div className="border border-bone-line bg-canvas p-5">
+                      <Heading as="h3" size="sm">
+                        {dir.name}
+                      </Heading>
+                      <p className="mt-0.5 text-xs text-ink-muted">
+                        {dir.role}
+                      </p>
+                      <div className="mt-3 flex flex-col gap-1 text-xs tabular-nums text-ink">
+                        <span>{dir.phone}</span>
+                        <a
+                          href={`mailto:${dir.email}`}
+                          className="inline-flex items-center gap-1.5 text-brand-navy underline underline-offset-4"
+                        >
+                          <Icon name="mail" className="h-3.5 w-3.5" />
+                          <span>{dir.email}</span>
+                        </a>
                       </div>
-                    </LineDrawingFrame>
+                    </div>
                   </StaggerItem>
                 ))}
               </StaggerGroup>
@@ -210,10 +207,9 @@ export function ContactForm({
             </Reveal>
           </div>
 
-          {/* Formulario EmailJS con Shake/Wiggle y marco CAD */}
+          {/* Formulario EmailJS con Shake/Wiggle */}
           <Reveal variant="blur-up" delay={0.1} className="lg:col-span-7">
-            <LineDrawingFrame delay={0.16}>
-              <div className="bg-canvas p-6 sm:p-10">
+            <div className="border border-bone-line bg-canvas p-6 sm:p-10">
                 <form
                   ref={formScope}
                   onSubmit={handleSubmit}
@@ -437,8 +433,7 @@ export function ContactForm({
                     </Button>
                   </div>
                 </form>
-              </div>
-            </LineDrawingFrame>
+            </div>
           </Reveal>
         </div>
       </Container>

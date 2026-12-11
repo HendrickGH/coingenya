@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Icon } from "@/components/atoms/Icon";
-import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import { Logo } from "@/components/atoms/Logo";
 import { Reveal } from "@/components/atoms/Reveal";
 import { Rule } from "@/components/atoms/Rule";
@@ -19,8 +18,8 @@ interface SiteFooterProps {
 }
 
 /**
- * Pie de página institucional sobre fondo oscuro `--color-ink` con cascada por columna,
- * trazado CAD en bloque directo y separador animado `Line drawing`.
+ * Pie de página institucional sobre fondo oscuro `--color-ink` con cascada por columna
+ * y separador animado `Line drawing`.
  */
 export function SiteFooter({ site }: SiteFooterProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -76,9 +75,9 @@ export function SiteFooter({ site }: SiteFooterProps) {
             </ul>
           </StaggerItem>
 
-          {/* Contacto Directo con marco CAD Line drawing */}
+          {/* Contacto Directo */}
           <StaggerItem variant="pop" className="md:col-span-3">
-            <LineDrawingFrame tone="dark" className="bg-surface-elevated/60 p-5">
+            <div className="border border-white/10 bg-surface-elevated/60 p-5">
               <div className="space-y-4">
                 <Text variant="label" className="text-brand-sand">
                   Contacto Directo
@@ -114,7 +113,7 @@ export function SiteFooter({ site }: SiteFooterProps) {
                   </div>
                 </div>
               </div>
-            </LineDrawingFrame>
+            </div>
           </StaggerItem>
         </StaggerGroup>
 

@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { cx } from "@/lib/cx";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
-import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import {
   Photo,
   type PhotoAspect,
@@ -28,8 +27,8 @@ interface ProjectCardProps {
 }
 
 /**
- * Tarjeta interactiva de proyecto con Reveal de obturador + Parallax interno,
- * Shared element transition hacia el expediente y trazado CAD.
+ * Tarjeta interactiva de proyecto con Reveal de obturador + Parallax interno
+ * y Shared element transition hacia el expediente.
  */
 export function ProjectCard({
   project,
@@ -54,36 +53,34 @@ export function ProjectCard({
       <motion.button
         type="button"
         onClick={() => onSelect(project)}
-        whileHover={prefersReducedMotion ? undefined : { y: -6 }}
+        whileHover={prefersReducedMotion ? undefined : { y: -2 }}
         whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
         transition={TACTILE_SPRING}
         className="flex w-full flex-col text-left cursor-pointer"
         aria-label={`Ver expediente de ${project.title}`}
       >
-        <LineDrawingFrame tone="light" delay={0.08 + revealDelay} className="w-full">
-          <motion.div
-            layoutId={
-              sharedLayout && !prefersReducedMotion
-                ? `project-cover-${project.slug}`
-                : undefined
-            }
-            transition={TACTILE_SPRING}
+        <motion.div
+          layoutId={
+            sharedLayout && !prefersReducedMotion
+              ? `project-cover-${project.slug}`
+              : undefined
+          }
+          transition={TACTILE_SPRING}
+          className="w-full"
+        >
+          <Photo
+            src={media.src}
+            alt={media.alt}
+            aspect={aspect}
+            sizes={sizes}
+            zoomOnHover
+            reveal={reveal}
+            revealDelay={revealDelay}
+            revealTrigger={revealTrigger}
+            parallax={parallax}
             className="w-full"
-          >
-            <Photo
-              src={media.src}
-              alt={media.alt}
-              aspect={aspect}
-              sizes={sizes}
-              zoomOnHover
-              reveal={reveal}
-              revealDelay={revealDelay}
-              revealTrigger={revealTrigger}
-              parallax={parallax}
-              className="w-full"
-            />
-          </motion.div>
-        </LineDrawingFrame>
+          />
+        </motion.div>
 
         <div className="flex flex-1 flex-col gap-2 pt-5">
           <div className="flex items-center justify-between gap-4">
@@ -107,7 +104,7 @@ export function ProjectCard({
             {project.summary}
           </Text>
 
-          <span className="mt-2 inline-flex min-h-[44px] items-center gap-2 font-display text-xs uppercase tracking-[0.12em] font-semibold text-ink transition-colors group-hover:text-brand-navy">
+          <span className="mt-2 inline-flex min-h-[44px] items-center gap-2 font-display text-xs uppercase tracking-[0.12em] font-semibold text-ink-muted transition-colors group-hover:text-brand-navy">
             <span>Ver expediente</span>
             <Icon
               name="arrow-right"

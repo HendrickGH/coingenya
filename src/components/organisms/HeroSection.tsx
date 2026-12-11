@@ -194,12 +194,8 @@ export function HeroSection({
                   aria-label="Obra destacada en portada"
                   className="space-y-2.5 pt-2"
                 >
-                  <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-white/80 tabular-nums">
+                  <div className="flex items-center text-[11px] uppercase tracking-[0.14em] text-white/80">
                     <TextMorph text={activeCaption} />
-                    <span>
-                      {String(activeSlide + 1).padStart(2, "0")} /{" "}
-                      {String(mediaList.length).padStart(2, "0")}
-                    </span>
                   </div>
 
                   <LayoutGroup id="hero-slide-dots">
@@ -247,17 +243,6 @@ export function HeroSection({
           </motion.div>
         </div>
       </Container>
-
-      {isHome && !reduceMotion ? (
-        <motion.div
-          aria-hidden="true"
-          animate={{ y: [0, 6, 0], opacity: [0.45, 0.85, 0.45] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: ARCHITECTURAL_EASE }}
-          className="pointer-events-none absolute bottom-4 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 lg:flex"
-        >
-          <span className="h-5 w-px bg-brand-sand/80" />
-        </motion.div>
-      ) : null}
     </section>
   );
 }

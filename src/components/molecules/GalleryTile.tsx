@@ -1,7 +1,6 @@
 "use client";
 
 import { cx } from "@/lib/cx";
-import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import {
   Photo,
   type PhotoAspect,
@@ -38,27 +37,25 @@ export function GalleryTile({
 }: GalleryTileProps) {
   if (onSelect) {
     return (
-      <LineDrawingFrame delay={0.05 + revealDelay} className={className}>
-        <button
-          type="button"
-          onClick={() => onSelect(media)}
-          className="group block w-full overflow-hidden text-left cursor-pointer"
-          aria-label={`Ampliar fotografía: ${media.alt}`}
-        >
-          <Photo
-            src={media.src}
-            alt={media.alt}
-            aspect={aspect}
-            sizes={sizes}
-            zoomOnHover
-            reveal={reveal}
-            revealDelay={revealDelay}
-            revealTrigger={revealTrigger}
-            parallax={parallax}
-            className="w-full"
-          />
-        </button>
-      </LineDrawingFrame>
+      <button
+        type="button"
+        onClick={() => onSelect(media)}
+        className={cx("group block w-full overflow-hidden text-left cursor-pointer", className)}
+        aria-label={`Ampliar fotografía: ${media.alt}`}
+      >
+        <Photo
+          src={media.src}
+          alt={media.alt}
+          aspect={aspect}
+          sizes={sizes}
+          zoomOnHover
+          reveal={reveal}
+          revealDelay={revealDelay}
+          revealTrigger={revealTrigger}
+          parallax={parallax}
+          className="w-full"
+        />
+      </button>
     );
   }
 

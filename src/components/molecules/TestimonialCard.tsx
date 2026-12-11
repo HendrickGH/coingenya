@@ -25,7 +25,7 @@ export function TestimonialCard({
   return (
     <article
       className={cx(
-        "flex h-full flex-col justify-between bg-bone p-7 sm:p-8 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1",
+        "flex h-full flex-col justify-between bg-bone p-7 sm:p-8",
         className,
       )}
     >

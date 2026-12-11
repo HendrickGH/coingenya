@@ -128,36 +128,31 @@ export function PinnedMethodology({
 
               <div className="space-y-6 lg:space-y-8">
                 {steps.map((step, idx) => (
-                  <Reveal
+                  <div
                     key={step.stepNumber}
-                    variant="blur-up"
-                    delay={Math.min(idx * 0.05, 0.2)}
+                    ref={(el) => {
+                      stepRefs.current[idx] = el;
+                    }}
+                    data-step-index={idx}
                   >
-                    <div
-                      ref={(el) => {
-                        stepRefs.current[idx] = el;
-                      }}
-                      data-step-index={idx}
-                    >
-                      <ProcessStepCard
-                        step={step}
-                        active={idx === activeIndex}
-                        layoutId="methodology-active-bar"
-                        onActivate={() => handleSelectStep(idx)}
+                    <ProcessStepCard
+                      step={step}
+                      active={idx === activeIndex}
+                      layoutId="methodology-active-bar"
+                      onActivate={() => handleSelectStep(idx)}
+                    />
+                    {/* Vista móvil: fotografía inline con Reveal + Parallax */}
+                    <div className="mt-3 lg:hidden">
+                      <Photo
+                        src={step.image.src}
+                        alt={step.image.alt}
+                        aspect="16/10"
+                        sizes="100vw"
+                        reveal={idx % 2 === 0 ? "up" : "left"}
+                        parallax
                       />
-                      {/* Vista móvil: fotografía inline con Reveal + Parallax */}
-                      <div className="mt-3 lg:hidden">
-                        <Photo
-                          src={step.image.src}
-                          alt={step.image.alt}
-                          aspect="16/10"
-                          sizes="100vw"
-                          reveal={idx % 2 === 0 ? "up" : "left"}
-                          parallax
-                        />
-                      </div>
                     </div>
-                  </Reveal>
+                  </div>
                 ))}
               </div>
             </div>
