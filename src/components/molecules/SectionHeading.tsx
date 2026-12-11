@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { Heading } from "@/components/atoms/Heading";
+import { MaskText } from "@/components/atoms/MaskText";
 import { Reveal } from "@/components/atoms/Reveal";
 import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { Text } from "@/components/atoms/Text";
@@ -16,7 +17,7 @@ interface SectionHeadingProps {
 }
 
 /**
- * Encabezado canónico de sección con orquestación secuencial: Eyebrow → Heading → Lede + Action.
+ * Encabezado canónico de sección con Mask + Blur reveal en el título y orquestación secuencial.
  */
 export function SectionHeading({
   eyebrow,
@@ -32,13 +33,13 @@ export function SectionHeading({
   return (
     <div
       className={cx(
-        "flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between",
+        "flex flex-col gap-6 overflow-x-clip lg:flex-row lg:items-end lg:justify-between",
         className,
       )}
     >
       <StaggerGroup stagger={0.07} delayChildren={0} className="space-y-3">
         {eyebrow ? (
-          <StaggerItem>
+          <StaggerItem variant="left">
             <Text
               as="p"
               variant="eyebrow"
@@ -48,20 +49,20 @@ export function SectionHeading({
             </Text>
           </StaggerItem>
         ) : null}
-        <StaggerItem>
-          <Heading
-            as={as}
-            size="xl"
-            className={cx(
-              "max-w-[26ch]",
-              isDark ? "text-canvas" : "text-ink",
-            )}
-          >
-            {heading}
-          </Heading>
-        </StaggerItem>
+
+        <Heading
+          as={as}
+          size="xl"
+          className={cx(
+            "max-w-[26ch]",
+            isDark ? "text-canvas" : "text-ink",
+          )}
+        >
+          <MaskText text={heading} />
+        </Heading>
+
         {body ? (
-          <StaggerItem>
+          <StaggerItem variant="blur-up">
             <Text
               variant="lede"
               className={cx(
@@ -76,7 +77,7 @@ export function SectionHeading({
       </StaggerGroup>
 
       {action ? (
-        <Reveal variant="up" delay={0.14} className="shrink-0">
+        <Reveal variant="pop" delay={0.14} className="shrink-0">
           {action}
         </Reveal>
       ) : null}

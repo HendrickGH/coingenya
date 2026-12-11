@@ -1,4 +1,4 @@
-import type { Transition, Variants } from "motion/react";
+import type { TargetAndTransition, Transition, Variants } from "motion/react";
 
 /**
  * Curva de desaceleracion arquitectonica inspirada en el trazo editorial
@@ -13,9 +13,9 @@ export const ARCHITECTURAL_TRANSITION: Transition = {
 
 export const TACTILE_SPRING: Transition = {
   type: "spring",
-  stiffness: 380,
+  stiffness: 400,
   damping: 30,
-  mass: 0.9,
+  mass: 0.85,
 };
 
 export const POP_SPRING: Transition = {
@@ -23,6 +23,13 @@ export const POP_SPRING: Transition = {
   stiffness: 360,
   damping: 22,
   mass: 0.85,
+};
+
+export const OVERSHOOT_POP_SPRING: Transition = {
+  type: "spring",
+  stiffness: 360,
+  damping: 16,
+  mass: 0.82,
 };
 
 /**
@@ -34,7 +41,15 @@ export const VIEWPORT_ONCE = {
   amount: "some" as const,
 };
 
-export type RevealVariant = "up" | "left" | "right" | "scale" | "clip" | "fade";
+export type RevealVariant =
+  | "up"
+  | "left"
+  | "right"
+  | "scale"
+  | "clip"
+  | "fade"
+  | "pop"
+  | "blur-up";
 
 export function buildRevealVariants(
   variant: RevealVariant = "up",
@@ -50,32 +65,54 @@ export function buildRevealVariants(
   switch (variant) {
     case "left":
       return {
-        hidden: { opacity: 0, x: -24 },
+        hidden: { opacity: 0, x: -32 },
         visible: { opacity: 1, x: 0, transition },
       };
     case "right":
       return {
-        hidden: { opacity: 0, x: 24 },
+        hidden: { opacity: 0, x: 32 },
         visible: { opacity: 1, x: 0, transition },
       };
     case "scale":
       return {
-        hidden: { opacity: 0, scale: 0.95 },
+        hidden: { opacity: 0, scale: 0.94 },
         visible: { opacity: 1, scale: 1, transition },
+      };
+    case "pop":
+      return {
+        hidden: { opacity: 0, scale: 0.86, y: 14 },
+        visible: {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          transition: { ...OVERSHOOT_POP_SPRING, delay },
+        },
+      };
+    case "blur-up":
+      return {
+        hidden: { opacity: 0, y: 24, filter: "blur(6px)" },
+        visible: {
+          opacity: 1,
+          y: 0,
+          filter: "blur(0px)",
+          transition,
+        },
       };
     case "clip":
       return {
         hidden: {
           opacity: 0,
-          clipPath: "inset(14% 0% 0% 0%)",
-          scale: 1.03,
+          clipPath: "inset(100% 0% 0% 0%)",
+          scale: 1.06,
+          filter: "blur(4px)",
         },
         visible: {
           opacity: 1,
           clipPath: "inset(0% 0% 0% 0%)",
           scale: 1,
+          filter: "blur(0px)",
           transition: {
-            duration: Math.max(duration, 0.68),
+            duration: Math.max(duration, 0.72),
             delay,
             ease: ARCHITECTURAL_EASE,
           },
@@ -89,7 +126,7 @@ export function buildRevealVariants(
     case "up":
     default:
       return {
-        hidden: { opacity: 0, y: 18 },
+        hidden: { opacity: 0, y: 22 },
         visible: { opacity: 1, y: 0, transition },
       };
   }
@@ -109,3 +146,39 @@ export function buildStaggerContainerVariants(
     },
   };
 }
+
+export function buildDirectionalSlideVariants(distance = 84): Variants {
+  return {
+    enter: (direction: number) => ({
+      opacity: 0,
+      x: direction >= 0 ? distance : -distance,
+      scale: 0.97,
+      filter: "blur(4px)",
+    }),
+    center: {
+      opacity: 1,
+      x: 0,
+      scale: 1,
+      filter: "blur(0px)",
+      transition: {
+        duration: 0.34,
+        ease: ARCHITECTURAL_EASE,
+      },
+    },
+    exit: (direction: number) => ({
+      opacity: 0,
+      x: direction >= 0 ? -distance : distance,
+      scale: 0.97,
+      filter: "blur(4px)",
+      transition: {
+        duration: 0.24,
+        ease: ARCHITECTURAL_EASE,
+      },
+    }),
+  };
+}
+
+export const SHAKE_WIGGLE_ANIMATE: TargetAndTransition = {
+  x: [0, -10, 9, -6, 4, 0],
+  transition: { duration: 0.42, ease: "easeInOut" },
+};

@@ -96,4 +96,29 @@
   .scrollbar-none::-webkit-scrollbar {
     display: none;
   }
+
+  @keyframes coingenya-marquee {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .animate-marquee {
+    animation: coingenya-marquee var(--marquee-duration, 32s) linear infinite;
+  }
+
+  .group:hover .animate-marquee,
+  .group:focus-within .animate-marquee {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee {
+      animation: none;
+      transform: none;
+    }
+  }
 }

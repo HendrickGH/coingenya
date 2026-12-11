@@ -41,11 +41,16 @@ atoms  ──▶  molecules  ──▶  organisms  ──▶  templates  ──�
 - `NumberTicker.tsx`: Client atom con `tabular-nums` y respeto a `prefers-reduced-motion`.
 - `MotionProvider.tsx`: Envoltorio raíz `<MotionConfig reducedMotion="user">` para respetar preferencias del sistema.
 - `ScrollProgress.tsx`: Indicador superior de lectura acoplado al scroll mediante `useScroll` + `useSpring`.
-- `Reveal.tsx`: Átomo de entrada declarativa (`up`, `left`, `right`, `scale`, `clip`) compatible con Server Components padres y umbrales seguros en viewport.
+- `Reveal.tsx`: Átomo de entrada declarativa (`up`, `left`, `right`, `scale`, `clip`, `fade`, `pop`, `blur-up`) compatible con Server Components padres y umbrales seguros en viewport.
+- `MaskText.tsx` & `TextMorph.tsx`: Átomos tipográficos para revelado por máscara + blur y morfismo carácter por carácter en títulos activos.
+- `LineDrawingFrame.tsx` & `Rule.tsx`: Trazo vectorial SVG (`pathLength`) y separadores lineales animados al entrar en viewport.
+- `MarqueeStrip.tsx`: Banda continua (`Marquee`) pausable al hover y respetuosa de `prefers-reduced-motion`.
 - `StaggerGrid.tsx`: Par de átomos (`StaggerGroup` + `StaggerItem`) para orquestar cascadas ordenadas en grillas y listas.
-- `Icon.tsx`, `Logo.tsx`, `Rule.tsx`.
+- `ScrollParallaxBox.tsx`: Contenedor acoplado al `scrollYProgress` para escala/paneo continuo sin *layout thrashing*.
+- `Icon.tsx`, `Logo.tsx`.
 
 ### `molecules/`
+- `BeforeAfterSlider.tsx`: Comparador arquitectónico arrastrable (*Before / after slider*) para modelo 3D vs obra real.
 - `SectionHeading.tsx`: Orden canónico Eyebrow → Heading → Body Lede → Slot opcional `action`.
 - `ProjectCard.tsx`: Tarjeta de obra limpia que delega el click al visor/modal sin acoplarse al router.
 - `ServiceCard.tsx`: Tarjeta de especialidad con disparador al modal de alcances.
