@@ -208,8 +208,44 @@ export function ProjectDossierModal({
                 </aside>
               </motion.div>
 
+              {/* Caso de Estudio: Reto → Solución → Resultado */}
+              {active.challenge || active.solution || active.outcome ? (
+                <div className="mt-12 grid grid-cols-1 gap-6 border-y border-bone-line py-8 md:grid-cols-3">
+                  {active.challenge ? (
+                    <div className="space-y-2 border-l-2 border-brand-bronze pl-4">
+                      <Text variant="label" className="text-brand-bronze">
+                        01 · Reto
+                      </Text>
+                      <Text variant="sm" className="leading-relaxed text-ink">
+                        {active.challenge}
+                      </Text>
+                    </div>
+                  ) : null}
+                  {active.solution ? (
+                    <div className="space-y-2 border-l-2 border-brand-navy pl-4">
+                      <Text variant="label" className="text-brand-navy">
+                        02 · Solución
+                      </Text>
+                      <Text variant="sm" className="leading-relaxed text-ink">
+                        {active.solution}
+                      </Text>
+                    </div>
+                  ) : null}
+                  {active.outcome ? (
+                    <div className="space-y-2 border-l-2 border-ink pl-4">
+                      <Text variant="label" className="text-ink">
+                        03 · Resultado
+                      </Text>
+                      <Text variant="sm" className="leading-relaxed text-ink">
+                        {active.outcome}
+                      </Text>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+
               {/* Memoria Descriptiva */}
-              <div className="mt-12 max-w-[75ch] space-y-3">
+              <div className="mt-10 max-w-[75ch] space-y-3">
                 <Text variant="label" className="text-brand-navy">
                   Memoria Descriptiva
                 </Text>

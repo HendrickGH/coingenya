@@ -31,6 +31,7 @@ interface HeroSectionProps {
   primaryCtaHref?: string;
   secondaryCtaLabel?: string;
   secondaryCtaHref?: string;
+  proofLine?: string;
 }
 
 const SLIDE_INTERVAL_MS = 5500;
@@ -50,6 +51,7 @@ export function HeroSection({
   primaryCtaHref,
   secondaryCtaLabel,
   secondaryCtaHref,
+  proofLine,
 }: HeroSectionProps) {
   const heroGroupId = useId();
   const sectionRef = useRef<HTMLElement>(null);
@@ -191,7 +193,16 @@ export function HeroSection({
             </Heading>
 
             {!hasSubheadline && ctaGroup ? (
-              <div className="pt-2">{ctaGroup}</div>
+              <div className="space-y-3 pt-2">
+                {ctaGroup}
+                {proofLine ? (
+                  <Reveal trigger="mount" variant="fade" delay={0.28}>
+                    <p className="font-display text-xs uppercase tracking-[0.14em] text-brand-champagne/90">
+                      {proofLine}
+                    </p>
+                  </Reveal>
+                ) : null}
+              </div>
             ) : null}
           </motion.div>
 

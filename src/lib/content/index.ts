@@ -67,6 +67,9 @@ const projectSchema = z.object({
   wideCoverImage: optionalMediaAssetSchema,
   summary: z.string(),
   descriptiveMemory: z.string(),
+  challenge: z.string().optional(),
+  solution: z.string().optional(),
+  outcome: z.string().optional(),
   technicalSpecs: z
     .array(
       z.object({
@@ -153,6 +156,7 @@ const homeSchema = z.object({
     primaryCtaHref: z.string().optional(),
     secondaryCtaLabel: z.string().optional(),
     secondaryCtaHref: z.string().optional(),
+    proofLine: z.string().optional(),
     slides: z
       .array(
         mediaAssetSchema.extend({
@@ -253,6 +257,16 @@ const contactSchema = z.object({
   clientSegments: z.array(z.string()).default([]),
   serviceOptions: z.array(z.string()).default([]),
   timelineOptions: z.array(z.string()).default([]),
+  faqEyebrow: z.string().optional(),
+  faqHeading: z.string().optional(),
+  faqItems: z
+    .array(
+      z.object({
+        question: z.string(),
+        answer: z.string(),
+      }),
+    )
+    .default([]),
 });
 
 const servicesPageSchema = z.object({

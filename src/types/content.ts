@@ -30,6 +30,9 @@ export interface ProjectItem {
   wideCoverImage?: MediaAsset;
   summary: string;
   descriptiveMemory: string;
+  challenge?: string;
+  solution?: string;
+  outcome?: string;
   technicalSpecs: TechnicalSpec[];
   gallery: MediaAsset[];
 }
@@ -151,6 +154,7 @@ export interface HomePageContent {
     primaryCtaHref?: string;
     secondaryCtaLabel?: string;
     secondaryCtaHref?: string;
+    proofLine?: string;
     slides: HeroSlide[];
   };
   aboutSummary: {
@@ -206,6 +210,11 @@ export interface TechnicalPageContent {
   disciplines: TechnicalDiscipline[];
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface ContactPageContent {
   hero: PageHeroData;
   formEyebrow: string;
@@ -215,6 +224,9 @@ export interface ContactPageContent {
   clientSegments: string[];
   serviceOptions: string[];
   timelineOptions: string[];
+  faqEyebrow?: string;
+  faqHeading?: string;
+  faqItems?: FaqItem[];
 }
 
 export interface ServicesPageContent {
