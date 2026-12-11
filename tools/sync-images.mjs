@@ -12,6 +12,8 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  rmdirSync,
+  rmSync,
   statSync,
   writeFileSync,
 } from "node:fs";
@@ -43,8 +45,31 @@ if (!existsSync(source)) {
 }
 
 const files = collectAvif(source).sort();
+const expected = new Set(files);
 let copied = 0;
 let skipped = 0;
+let removed = 0;
+
+function pruneOrphans(dir, base = dir) {
+  if (!existsSync(dir)) return;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      pruneOrphans(full, base);
+      if (readdirSync(full).length === 0) {
+        rmdirSync(full);
+      }
+    } else {
+      const rel = relative(base, full);
+      if (!expected.has(rel)) {
+        rmSync(full);
+        removed++;
+      }
+    }
+  }
+}
+
+pruneOrphans(target);
 
 for (const rel of files) {
   const from = join(source, rel);
@@ -82,5 +107,5 @@ if (existsSync(manifestPath)) {
 
 writeFileSync(tablePath, JSON.stringify(variants, null, 2) + "\n");
 console.log(
-  `sync-images: ${copied} copiadas, ${skipped} sin cambios -> public/images/catalog (${files.length} archivos AVIF, ${Object.keys(variants).length} entradas)`,
+  `sync-images: ${copied} copiadas, ${skipped} sin cambios, ${removed} eliminadas -> public/images/catalog (${files.length} archivos AVIF, ${Object.keys(variants).length} entradas)`,
 );

@@ -26,7 +26,8 @@ function collectFiles(dir, extList, found = []) {
 
 const htmlFiles = collectFiles(outDir, [".html"]);
 const refs = new Set();
-const pattern = /\/(?:images|brand)\/[a-zA-Z0-9_./-]+\.(?:avif|jpg|jpeg|png|webp|svg)/g;
+const pattern =
+  /\/(?:images|brand)\/[a-zA-Z0-9_.%/-]+\.(?:avif|jpg|jpeg|png|webp|svg|gif|jfif)/gi;
 
 for (const file of htmlFiles) {
   const content = readFileSync(file, "utf8");
@@ -38,8 +39,16 @@ for (const file of htmlFiles) {
 
 const missing = [];
 for (const ref of refs) {
-  const diskPath = join(outDir, ref.slice(1));
-  if (!existsSync(diskPath)) missing.push(ref);
+  let decodedRef = ref;
+  try {
+    decodedRef = decodeURIComponent(ref);
+  } catch {
+    decodedRef = ref;
+  }
+
+  const diskPath = join(outDir, decodedRef.slice(1));
+  const rawDiskPath = join(outDir, ref.slice(1));
+  if (!existsSync(diskPath) && !existsSync(rawDiskPath)) missing.push(ref);
 }
 
 if (missing.length > 0) {

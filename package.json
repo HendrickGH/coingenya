@@ -7,9 +7,10 @@
     "dev": "next dev",
     "prebuild": "node tools/sync-cms.mjs && node tools/sync-images.mjs",
     "build": "next build",
-    "start": "next start",
+    "postbuild": "node tools/check-image-urls.mjs",
+    "start": "node tools/serve-out.mjs",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p functions/tsconfig.json --noEmit",
     "check:images": "node tools/check-image-urls.mjs",
     "images:sync": "node tools/sync-images.mjs",
     "cms:sync": "node tools/sync-cms.mjs"

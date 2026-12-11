@@ -53,8 +53,8 @@ while IFS= read -r -d '' src; do
   read -r fw fh <<< "$(magick identify -format '%w %h' "$base.avif")"
   slong=$(( sw > sh ? sw : sh ))
 
-  orig_bytes="$(stat -f %z "$src")"
-  avif_bytes="$(stat -f %z "$base.avif")"
+  orig_bytes="$(wc -c < "$src" | tr -d '[:space:]')"
+  avif_bytes="$(wc -c < "$base.avif" | tr -d '[:space:]')"
   total_orig=$((total_orig + orig_bytes))
   total_avif=$((total_avif + avif_bytes))
   count=$((count + 1))
