@@ -5,7 +5,11 @@ import { cx } from "@/lib/cx";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
 import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
-import { Photo, type PhotoAspect } from "@/components/atoms/Photo";
+import {
+  Photo,
+  type PhotoAspect,
+  type PhotoReveal,
+} from "@/components/atoms/Photo";
 import { Text } from "@/components/atoms/Text";
 import { TACTILE_SPRING } from "@/lib/motion/presets";
 import type { ProjectItem } from "@/types/content";
@@ -15,19 +19,27 @@ interface ProjectCardProps {
   aspect?: PhotoAspect;
   sizes?: string;
   sharedLayout?: boolean;
+  reveal?: PhotoReveal;
+  revealDelay?: number;
+  revealTrigger?: "inView" | "mount";
+  parallax?: boolean;
   onSelect: (project: ProjectItem) => void;
   className?: string;
 }
 
 /**
- * Tarjeta interactiva de proyecto con Shared element transition opcional
- * hacia el modal de expediente, trazado CAD y respuesta táctil en hover/tap.
+ * Tarjeta interactiva de proyecto con Reveal de obturador + Parallax interno,
+ * Shared element transition hacia el expediente y trazado CAD.
  */
 export function ProjectCard({
   project,
   aspect = "4/3",
   sizes = "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw",
   sharedLayout = false,
+  reveal = "up",
+  revealDelay = 0,
+  revealTrigger = "inView",
+  parallax = true,
   onSelect,
   className,
 }: ProjectCardProps) {
@@ -48,7 +60,7 @@ export function ProjectCard({
         className="flex w-full flex-col text-left cursor-pointer"
         aria-label={`Ver expediente de ${project.title}`}
       >
-        <LineDrawingFrame tone="light" className="w-full">
+        <LineDrawingFrame tone="light" delay={0.08 + revealDelay} className="w-full">
           <motion.div
             layoutId={
               sharedLayout && !prefersReducedMotion
@@ -64,6 +76,10 @@ export function ProjectCard({
               aspect={aspect}
               sizes={sizes}
               zoomOnHover
+              reveal={reveal}
+              revealDelay={revealDelay}
+              revealTrigger={revealTrigger}
+              parallax={parallax}
               className="w-full"
             />
           </motion.div>

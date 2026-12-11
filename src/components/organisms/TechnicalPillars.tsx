@@ -5,7 +5,6 @@ import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import { MaskText } from "@/components/atoms/MaskText";
 import { Photo } from "@/components/atoms/Photo";
 import { Reveal } from "@/components/atoms/Reveal";
-import { ScrollParallaxBox } from "@/components/atoms/ScrollParallaxBox";
 import { Section, type SectionTone } from "@/components/atoms/Section";
 import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { Text } from "@/components/atoms/Text";
@@ -22,7 +21,7 @@ interface TechnicalPillarsProps {
 
 /**
  * Pilares alternados de enfoque técnico BIM, MEP, sustentabilidad y biofilia
- * con Parallax ligado al scroll, MaskText, marcos CAD y checks trazados.
+ * con Parallax interno en fotografías, Reveal direccional, MaskText y marcos CAD.
  */
 export function TechnicalPillars({
   eyebrow,
@@ -92,27 +91,24 @@ export function TechnicalPillars({
                   </StaggerGroup>
                 </Reveal>
 
-                <Reveal
-                  variant="clip"
-                  delay={0.1}
+                <div
                   className={
-                    reversed
-                      ? "overflow-hidden lg:order-1 lg:col-span-6"
-                      : "overflow-hidden lg:col-span-6"
+                    reversed ? "lg:order-1 lg:col-span-6" : "lg:col-span-6"
                   }
                 >
-                  <ScrollParallaxBox yRange={[18, -18]} scaleRange={[1.06, 1]}>
-                    <LineDrawingFrame delay={0.16}>
-                      <Photo
-                        src={item.image.src}
-                        alt={item.image.alt}
-                        aspect="4/3"
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        zoomOnHover
-                      />
-                    </LineDrawingFrame>
-                  </ScrollParallaxBox>
-                </Reveal>
+                  <LineDrawingFrame delay={0.14}>
+                    <Photo
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      aspect="4/3"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      reveal={reversed ? "left" : "right"}
+                      revealDelay={0.08}
+                      parallax
+                      zoomOnHover
+                    />
+                  </LineDrawingFrame>
+                </div>
               </div>
             );
           })}

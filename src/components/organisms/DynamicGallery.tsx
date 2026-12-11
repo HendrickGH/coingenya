@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { cx } from "@/lib/cx";
+import type { PhotoReveal } from "@/components/atoms/Photo";
 import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { GalleryTile } from "@/components/molecules/GalleryTile";
 import type { MediaAsset } from "@/types/content";
@@ -18,9 +19,11 @@ interface DynamicGalleryProps {
   className?: string;
 }
 
+const TILE_REVEALS: PhotoReveal[] = ["up", "left", "right", "zoom"];
+
 /**
  * Galería dinámica reusable alimentada por props (`items`, `layout`, `onItemClick`),
- * con revelado geométrico `clip` y tira arrastrable (`Drag` + `Rubber-banding`).
+ * con Reveal alternado + Parallax en cuadrículas y tira arrastrable (`Drag` + `Rubber-banding`).
  */
 export function DynamicGallery({
   items,
@@ -69,6 +72,9 @@ export function DynamicGallery({
                 media={media}
                 aspect="4/3"
                 sizes="(max-width: 640px) 80vw, 360px"
+                reveal={TILE_REVEALS[idx % TILE_REVEALS.length]}
+                revealDelay={Math.min(idx * 0.05, 0.2)}
+                revealTrigger={trigger}
                 onSelect={
                   onItemClick
                     ? (item) => {
@@ -99,7 +105,7 @@ export function DynamicGallery({
           return (
             <StaggerItem
               key={`${media.src}-${idx}`}
-              variant={isWide ? "clip" : "blur-up"}
+              variant="blur-up"
               className={isWide ? "lg:col-span-6" : "lg:col-span-3"}
             >
               <GalleryTile
@@ -110,6 +116,10 @@ export function DynamicGallery({
                     ? "(max-width: 1024px) 100vw, 50vw"
                     : "(max-width: 1024px) 50vw, 25vw"
                 }
+                reveal={TILE_REVEALS[idx % TILE_REVEALS.length]}
+                revealDelay={Math.min(idx * 0.05, 0.25)}
+                revealTrigger={trigger}
+                parallax
                 onSelect={
                   onItemClick ? (item) => onItemClick(item, idx) : undefined
                 }
@@ -131,11 +141,15 @@ export function DynamicGallery({
       )}
     >
       {items.map((media, idx) => (
-        <StaggerItem key={`${media.src}-${idx}`} variant="clip">
+        <StaggerItem key={`${media.src}-${idx}`} variant="blur-up">
           <GalleryTile
             media={media}
             aspect="4/3"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            reveal={TILE_REVEALS[idx % TILE_REVEALS.length]}
+            revealDelay={Math.min(idx * 0.05, 0.25)}
+            revealTrigger={trigger}
+            parallax
             onSelect={
               onItemClick ? (item) => onItemClick(item, idx) : undefined
             }

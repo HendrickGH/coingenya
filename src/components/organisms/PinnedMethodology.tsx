@@ -9,7 +9,6 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { cx } from "@/lib/cx";
 import { Container } from "@/components/atoms/Container";
 import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import { Photo } from "@/components/atoms/Photo";
@@ -19,6 +18,7 @@ import { Text } from "@/components/atoms/Text";
 import { TextMorph } from "@/components/atoms/TextMorph";
 import { ProcessStepCard } from "@/components/molecules/ProcessStepCard";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
+import { ARCHITECTURAL_EASE } from "@/lib/motion/presets";
 import type { MethodologyStep } from "@/types/content";
 
 interface PinnedMethodologyProps {
@@ -31,8 +31,8 @@ interface PinnedMethodologyProps {
 
 /**
  * Bloque Pinned Scrollytelling ("Cómo trabajamos"): en desktop fija la fotografía
- * contextual con zoom ligado al scroll, riel vertical, TextMorph en el título activo
- * y Accordion por paso; en móvil despliega los pasos con Reveal geométrico.
+ * contextual con transición por máscara y zoom al cambiar de paso, riel vertical,
+ * TextMorph y Accordion; en móvil revela cada fotografía con obturador y Parallax.
  */
 export function PinnedMethodology({
   eyebrow,
@@ -145,15 +145,17 @@ export function PinnedMethodology({
                         layoutId="methodology-active-bar"
                         onActivate={() => handleSelectStep(idx)}
                       />
-                      {/* Vista móvil: fotografía inline junto a su paso */}
-                      <Reveal variant="clip" className="mt-3 lg:hidden">
+                      {/* Vista móvil: fotografía inline con Reveal + Parallax */}
+                      <div className="mt-3 lg:hidden">
                         <Photo
                           src={step.image.src}
                           alt={step.image.alt}
                           aspect="16/10"
                           sizes="100vw"
+                          reveal={idx % 2 === 0 ? "up" : "left"}
+                          parallax
                         />
-                      </Reveal>
+                      </div>
                     </div>
                   </Reveal>
                 ))}
@@ -161,7 +163,7 @@ export function PinnedMethodology({
             </div>
           </LayoutGroup>
 
-          {/* Columna sticky desktop con zoom Scroll-driven, marco CAD y TextMorph */}
+          {/* Columna sticky desktop con zoom Scroll-driven, wipe por máscara y TextMorph */}
           <div className="hidden lg:col-span-6 lg:sticky lg:top-[calc(var(--chrome-h)+2rem)] lg:block">
             <Reveal variant="pop" delay={0.1}>
               <LineDrawingFrame tone="dark">
@@ -171,31 +173,41 @@ export function PinnedMethodology({
                       style={reduceMotion ? undefined : { scale: previewScale }}
                       className="relative h-full w-full will-change-transform"
                     >
-                      {steps.map((step, idx) => (
-                        <div
-                          key={step.stepNumber}
-                          aria-hidden={idx !== activeIndex}
-                          className={cx(
-                            "absolute inset-0",
-                            reduceMotion
-                              ? idx === activeIndex
-                                ? "opacity-100"
-                                : "opacity-0"
-                              : "transition-opacity duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                            idx === activeIndex
-                              ? "opacity-100 z-10"
-                              : "opacity-0 z-0",
-                          )}
-                        >
-                          <Photo
-                            src={step.image.src}
-                            alt={step.image.alt}
-                            aspect="4/3"
-                            sizes="50vw"
-                            surface="ink"
-                          />
-                        </div>
-                      ))}
+                      {steps.map((step, idx) => {
+                        const isCurrent = idx === activeIndex;
+                        return (
+                          <motion.div
+                            key={step.stepNumber}
+                            aria-hidden={!isCurrent}
+                            initial={false}
+                            animate={
+                              reduceMotion
+                                ? { opacity: isCurrent ? 1 : 0 }
+                                : {
+                                    opacity: isCurrent ? 1 : 0,
+                                    scale: isCurrent ? 1 : 1.09,
+                                    clipPath: isCurrent
+                                      ? "inset(0% 0% 0% 0%)"
+                                      : "inset(10% 0% 0% 0%)",
+                                  }
+                            }
+                            transition={{
+                              duration: 0.62,
+                              ease: ARCHITECTURAL_EASE,
+                            }}
+                            style={{ zIndex: isCurrent ? 10 : 0 }}
+                            className="absolute inset-0 will-change-transform"
+                          >
+                            <Photo
+                              src={step.image.src}
+                              alt={step.image.alt}
+                              aspect="4/3"
+                              sizes="50vw"
+                              surface="ink"
+                            />
+                          </motion.div>
+                        );
+                      })}
                     </motion.div>
                   </div>
 

@@ -9,6 +9,7 @@ import {
 } from "motion/react";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
+import type { PhotoReveal } from "@/components/atoms/Photo";
 import { Section, type SectionTone } from "@/components/atoms/Section";
 import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { ProjectCard } from "@/components/molecules/ProjectCard";
@@ -39,11 +40,12 @@ const CATEGORY_LABELS: Record<ProjectCategory, string> = {
   ingenieria: "Ingeniería MEP",
 };
 
+const PROJECT_REVEALS: PhotoReveal[] = ["up", "right", "left", "up"];
 const tabSlideVariants = buildDirectionalSlideVariants(44);
 
 /**
  * Muestra filtrable de proyectos con Direction-aware transition entre pestañas,
- * Shared element transition hacia el expediente y cascada en tarjetas.
+ * Reveal + Parallax independiente por fotografía y Shared element transition al expediente.
  */
 export function ProjectsShowcase({
   eyebrow,
@@ -146,7 +148,7 @@ export function ProjectsShowcase({
             >
               <StaggerGroup
                 trigger={hasFiltered ? "mount" : "inView"}
-                stagger={0.07}
+                stagger={0.09}
                 delayChildren={0.03}
                 className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2"
               >
@@ -157,6 +159,10 @@ export function ProjectsShowcase({
                       aspect={idx < 2 ? "16/10" : "4/3"}
                       sizes="(max-width: 768px) 100vw, 50vw"
                       sharedLayout
+                      reveal={PROJECT_REVEALS[idx % PROJECT_REVEALS.length]}
+                      revealDelay={Math.min(idx * 0.08, 0.24)}
+                      revealTrigger={hasFiltered ? "mount" : "inView"}
+                      parallax
                       onSelect={setActiveProject}
                     />
                   </StaggerItem>

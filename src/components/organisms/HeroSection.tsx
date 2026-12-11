@@ -36,8 +36,8 @@ interface HeroSectionProps {
 const SLIDE_INTERVAL_MS = 5500;
 
 /**
- * Hero multi-capa con Parallax diferencial, Reveal por máscara + blur en titular,
- * TextMorph en obra destacada y selector direccional de diapositivas.
+ * Hero multi-capa con Parallax diferencial, Ken Burns en fotografía de portada,
+ * Reveal por máscara + blur en titular y TextMorph en obra destacada.
  */
 export function HeroSection({
   variant,
@@ -89,7 +89,7 @@ export function HeroSection({
           : "min-h-[54svh] py-14 sm:py-20",
       )}
     >
-      {/* Fondo fotográfico con Parallax y zoom sutil */}
+      {/* Fondo fotográfico con Parallax y Ken Burns sutil */}
       <motion.div
         style={reduceMotion ? undefined : { y: bgY }}
         className="pointer-events-none absolute inset-x-0 -top-[14%] bottom-0 will-change-transform"
@@ -97,12 +97,25 @@ export function HeroSection({
         {mediaList.map((item, idx) => {
           const isCurrent = idx === activeSlide;
           return (
-            <div
+            <motion.div
               key={item.src}
-              className={cx(
-                "absolute inset-0 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                isCurrent ? "opacity-100 scale-100" : "opacity-0 scale-[1.06]",
-              )}
+              initial={false}
+              animate={
+                reduceMotion
+                  ? { opacity: isCurrent ? 1 : 0, scale: 1.03 }
+                  : {
+                      opacity: isCurrent ? 1 : 0,
+                      scale: isCurrent ? 1.08 : 1.02,
+                    }
+              }
+              transition={{
+                opacity: { duration: 0.9, ease: ARCHITECTURAL_EASE },
+                scale: {
+                  duration: isCurrent ? SLIDE_INTERVAL_MS / 1000 : 0.8,
+                  ease: "linear",
+                },
+              }}
+              className="absolute inset-0 will-change-transform"
             >
               <Photo
                 src={item.src}
@@ -113,7 +126,7 @@ export function HeroSection({
                 surface="ink"
                 className="h-full w-full"
               />
-            </div>
+            </motion.div>
           );
         })}
       </motion.div>

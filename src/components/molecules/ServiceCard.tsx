@@ -5,7 +5,7 @@ import { cx } from "@/lib/cx";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
 import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
-import { Photo } from "@/components/atoms/Photo";
+import { Photo, type PhotoReveal } from "@/components/atoms/Photo";
 import { Text } from "@/components/atoms/Text";
 import { TACTILE_SPRING } from "@/lib/motion/presets";
 import type { ServiceItem } from "@/types/content";
@@ -14,18 +14,24 @@ interface ServiceCardProps {
   service: ServiceItem;
   tone?: "light" | "dark";
   sharedLayout?: boolean;
+  reveal?: PhotoReveal;
+  revealDelay?: number;
+  parallax?: boolean;
   onSelect?: (service: ServiceItem) => void;
   className?: string;
 }
 
 /**
- * Tarjeta de especialidad técnica con trazado CAD, Shared element transition
- * opcional hacia el modal de alcances y feedback resorte.
+ * Tarjeta de especialidad técnica con trazado CAD, Reveal de máscara + Parallax
+ * en la fotografía, Shared element transition opcional y feedback resorte.
  */
 export function ServiceCard({
   service,
   tone = "light",
   sharedLayout = false,
+  reveal = "up",
+  revealDelay = 0,
+  parallax = true,
   onSelect,
   className,
 }: ServiceCardProps) {
@@ -34,7 +40,7 @@ export function ServiceCard({
 
   const cardInner = (
     <>
-      <LineDrawingFrame tone={tone} className="w-full">
+      <LineDrawingFrame tone={tone} delay={0.08 + revealDelay} className="w-full">
         <motion.div
           layoutId={
             sharedLayout && !prefersReducedMotion
@@ -50,6 +56,9 @@ export function ServiceCard({
             aspect="16/10"
             sizes="(max-width: 768px) 100vw, 50vw"
             zoomOnHover
+            reveal={reveal}
+            revealDelay={revealDelay}
+            parallax={parallax}
             surface={isDark ? "ink" : "bone"}
             className="w-full"
           />

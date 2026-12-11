@@ -8,7 +8,7 @@ import { Container } from "@/components/atoms/Container";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
 import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
-import { Photo } from "@/components/atoms/Photo";
+import { Photo, type PhotoReveal } from "@/components/atoms/Photo";
 import { Reveal } from "@/components/atoms/Reveal";
 import { Section, type SectionTone } from "@/components/atoms/Section";
 import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
@@ -30,9 +30,11 @@ interface ServicesOverviewProps {
   ctaHref?: string;
 }
 
+const SERVICE_REVEALS: PhotoReveal[] = ["up", "left", "right", "up"];
+
 /**
  * Catálogo modular de especialidades técnicas y división COINGENYA SERV
- * con Shared element transition hacia el detalle de alcances.
+ * con Reveal alternado y Parallax en todas sus fotografías.
  */
 export function ServicesOverview({
   eyebrow,
@@ -79,6 +81,8 @@ export function ServicesOverview({
                     aspect="16/10"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     zoomOnHover
+                    reveal="left"
+                    parallax
                     surface={isDark ? "ink" : "bone"}
                   />
                 </motion.div>
@@ -129,13 +133,16 @@ export function ServicesOverview({
         : "grid-cols-1 md:grid-cols-2";
 
     return (
-      <StaggerGroup stagger={0.08} className={cx("grid gap-6", colsClass)}>
-        {services.map((service) => (
+      <StaggerGroup stagger={0.09} className={cx("grid gap-6", colsClass)}>
+        {services.map((service, idx) => (
           <StaggerItem key={service.slug} variant="blur-up" className="h-full">
             <ServiceCard
               service={service}
               tone={isDark ? "dark" : "light"}
               sharedLayout
+              reveal={SERVICE_REVEALS[idx % SERVICE_REVEALS.length]}
+              revealDelay={Math.min(idx * 0.08, 0.24)}
+              parallax
               onSelect={setSelected}
               className="h-full"
             />
