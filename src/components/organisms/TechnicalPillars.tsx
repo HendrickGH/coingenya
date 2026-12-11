@@ -56,7 +56,7 @@ export function TechnicalPillars({
             const reversed = idx % 2 === 1;
             return (
               <div
-                key={item.title}
+                key={`${item.title}-${idx}`}
                 className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12"
               >
                 <Reveal
@@ -85,7 +85,7 @@ export function TechnicalPillars({
                     className="space-y-2 pt-2"
                   >
                     {item.metrics.map((m, mIdx) => (
-                      <StaggerItem key={m}>
+                      <StaggerItem key={`${m}-${mIdx}`}>
                         <div className="flex items-start gap-2.5 text-sm text-ink">
                           <AnimatedCheck delay={0.05 * mIdx} className="mt-0.5" />
                           <span>{m}</span>

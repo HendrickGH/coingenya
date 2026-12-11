@@ -37,8 +37,8 @@ export function MetricsBand({
           stagger={0.09}
           className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {items.map((metric) => (
-            <StaggerItem key={metric.label} variant="pop" className="h-full">
+          {items.map((metric, idx) => (
+            <StaggerItem key={`${metric.label}-${idx}`} variant="pop" className="h-full">
               <StatItem
                 metric={metric}
                 tone={isDark ? "dark" : "light"}

@@ -56,8 +56,8 @@ export function FirmPhilosophyBand({
           stagger={0.08}
           className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {about.pillars.map((pillar) => (
-            <StaggerItem key={pillar.title} variant="pop" className="h-full">
+          {about.pillars.map((pillar, idx) => (
+            <StaggerItem key={`${pillar.title}-${idx}`} variant="pop" className="h-full">
               <div className="h-full bg-bone p-6">
                 <Heading as="h3" size="sm">
                   {pillar.title}

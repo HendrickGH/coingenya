@@ -22,7 +22,7 @@ interface ServiceCardProps {
 
 /**
  * Tarjeta de especialidad técnica con Reveal de máscara + Parallax en la fotografía,
- * Shared element transition opcional y feedback táctil sobrio.
+ * Shared element transition opcional y botón semántico estirado.
  */
 export function ServiceCard({
   service,
@@ -36,6 +36,10 @@ export function ServiceCard({
 }: ServiceCardProps) {
   const prefersReducedMotion = useReducedMotion();
   const isDark = tone === "dark";
+
+  const surfaceClass = isDark
+    ? "border border-white/10 bg-surface-elevated"
+    : "border border-bone-line bg-canvas";
 
   const cardInner = (
     <>
@@ -53,7 +57,7 @@ export function ServiceCard({
           alt={service.coverImage.alt}
           aspect="16/10"
           sizes="(max-width: 768px) 100vw, 50vw"
-          zoomOnHover
+          zoomOnHover={Boolean(onSelect)}
           reveal={reveal}
           revealDelay={revealDelay}
           parallax={parallax}
@@ -80,7 +84,17 @@ export function ServiceCard({
                 : "text-ink group-hover:text-brand-navy",
             )}
           >
-            {service.title}
+            {onSelect ? (
+              <button
+                type="button"
+                onClick={() => onSelect(service)}
+                className="text-left focus:outline-none after:absolute after:inset-0 after:z-10 cursor-pointer"
+              >
+                {service.title}
+              </button>
+            ) : (
+              service.title
+            )}
           </Heading>
           <Text
             variant="base"
@@ -92,6 +106,7 @@ export function ServiceCard({
 
         {onSelect ? (
           <span
+            aria-hidden="true"
             className={cx(
               "inline-flex min-h-[44px] items-center gap-2 font-display text-xs uppercase tracking-[0.12em] font-semibold",
               isDark ? "text-canvas" : "text-brand-navy",
@@ -108,24 +123,19 @@ export function ServiceCard({
     </>
   );
 
-  const surfaceClass = isDark
-    ? "border border-white/10 bg-surface-elevated"
-    : "border border-bone-line bg-canvas";
-
   if (onSelect) {
     return (
-      <article className={cx("group flex flex-col", surfaceClass, className)}>
-        <motion.button
-          type="button"
-          onClick={() => onSelect(service)}
-          whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-          whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
-          transition={TACTILE_SPRING}
-          className="flex h-full w-full flex-col text-left cursor-pointer"
-        >
-          {cardInner}
-        </motion.button>
-      </article>
+      <motion.article
+        whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+        transition={TACTILE_SPRING}
+        className={cx(
+          "group relative flex flex-col transition-transform active:scale-[0.985] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-navy has-[:focus-visible]:outline-offset-4",
+          surfaceClass,
+          className,
+        )}
+      >
+        {cardInner}
+      </motion.article>
     );
   }
 

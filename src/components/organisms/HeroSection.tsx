@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   LayoutGroup,
   motion,
@@ -51,6 +51,7 @@ export function HeroSection({
   secondaryCtaLabel,
   secondaryCtaHref,
 }: HeroSectionProps) {
+  const heroGroupId = useId();
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const [activeSlide, setActiveSlide] = useState(0);
@@ -98,7 +99,7 @@ export function HeroSection({
           const isCurrent = idx === activeSlide;
           return (
             <motion.div
-              key={item.src}
+              key={`${item.src}-${idx}`}
               initial={false}
               animate={
                 reduceMotion
@@ -198,13 +199,13 @@ export function HeroSection({
                     <TextMorph text={activeCaption} />
                   </div>
 
-                  <LayoutGroup id="hero-slide-dots">
+                  <LayoutGroup id={`hero-slide-dots-${heroGroupId}`}>
                     <div className="flex items-center gap-1.5">
                       {mediaList.map((item, idx) => {
                         const selected = idx === activeSlide;
                         return (
                           <button
-                            key={item.src}
+                            key={`${item.src}-${idx}`}
                             type="button"
                             onClick={() => setActiveSlide(idx)}
                             aria-label={`Mostrar obra ${idx + 1}: ${item.captionLabel || item.alt}`}
@@ -213,7 +214,7 @@ export function HeroSection({
                             {selected ? (
                               <>
                                 <motion.span
-                                  layoutId="hero-active-slide-bar"
+                                  layoutId={`hero-active-slide-bar-${heroGroupId}`}
                                   transition={TACTILE_SPRING}
                                   className="absolute inset-0 bg-brand-sand/35"
                                 />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   LayoutGroup,
   motion,
@@ -30,9 +30,9 @@ interface PinnedMethodologyProps {
 }
 
 /**
- * Bloque Pinned Scrollytelling ("Cómo trabajamos"): en desktop fija la fotografía
- * contextual con transición por máscara y zoom al cambiar de paso, riel vertical,
- * TextMorph y Accordion; en móvil revela cada fotografía con obturador y Parallax.
+ * Bloque Pinned Scrollytelling ("Cómo trabajamos"): en desktop (`lg+`) activa
+ * el paso visible al scrollear y fija la fotografía contextual con máscara/zoom;
+ * en móvil evita expandir acordeones automáticamente para no provocar saltos de scroll.
  */
 export function PinnedMethodology({
   eyebrow,
@@ -41,9 +41,14 @@ export function PinnedMethodology({
   steps,
   tone = "bone",
 }: PinnedMethodologyProps) {
+  const groupId = useId();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
   const stepRefs = useRef<Array<HTMLDivElement | null>>([]);
   const stepsColRef = useRef<HTMLDivElement>(null);
+  const lastObservedIndexRef = useRef(0);
+  const suppressObserverRef = useRef(false);
+  const suppressTimerRef = useRef<number | null>(null);
   const reduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -60,38 +65,76 @@ export function PinnedMethodology({
   useEffect(() => {
     if (steps.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const idx = Number(entry.target.getAttribute("data-step-index"));
-            if (!Number.isNaN(idx)) {
-              setActiveIndex(idx);
+    const mq = window.matchMedia("(min-width: 1024px)");
+    let observer: IntersectionObserver | null = null;
+
+    const setupObserver = () => {
+      observer?.disconnect();
+      observer = null;
+      if (!mq.matches) return;
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (suppressObserverRef.current) return;
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const idx = Number(entry.target.getAttribute("data-step-index"));
+              if (!Number.isNaN(idx) && idx !== lastObservedIndexRef.current) {
+                lastObservedIndexRef.current = idx;
+                setActiveIndex(idx);
+                setOpenIndex(idx);
+              }
             }
           }
-        }
-      },
-      {
-        rootMargin: "-38% 0px -42% 0px",
-        threshold: 0.05,
-      },
-    );
+        },
+        {
+          rootMargin: "-38% 0px -42% 0px",
+          threshold: 0.05,
+        },
+      );
 
-    for (const el of stepRefs.current) {
-      if (el) observer.observe(el);
-    }
+      for (const el of stepRefs.current) {
+        if (el) observer.observe(el);
+      }
+    };
 
-    return () => observer.disconnect();
+    setupObserver();
+    mq.addEventListener("change", setupObserver);
+
+    return () => {
+      mq.removeEventListener("change", setupObserver);
+      observer?.disconnect();
+      if (suppressTimerRef.current !== null) {
+        window.clearTimeout(suppressTimerRef.current);
+      }
+    };
   }, [steps.length]);
 
   const activeStep = steps[activeIndex] ?? steps[0];
 
-  const handleSelectStep = (idx: number) => {
+  const handleToggleStep = (idx: number) => {
+    lastObservedIndexRef.current = idx;
     setActiveIndex(idx);
-    stepRefs.current[idx]?.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-      block: "center",
-    });
+    const willOpen = openIndex !== idx;
+    setOpenIndex(willOpen ? idx : null);
+
+    if (
+      willOpen &&
+      typeof window !== "undefined" &&
+      window.matchMedia("(min-width: 1024px)").matches
+    ) {
+      suppressObserverRef.current = true;
+      if (suppressTimerRef.current !== null) {
+        window.clearTimeout(suppressTimerRef.current);
+      }
+      suppressTimerRef.current = window.setTimeout(() => {
+        suppressObserverRef.current = false;
+      }, 750);
+      stepRefs.current[idx]?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "center",
+      });
+    }
   };
 
   if (steps.length === 0) return null;
@@ -108,7 +151,7 @@ export function PinnedMethodology({
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           {/* Columna de pasos con riel de avance acoplado al scroll */}
-          <LayoutGroup id="methodology-steps">
+          <LayoutGroup id={`methodology-steps-${groupId}`}>
             <div
               ref={stepsColRef}
               className="relative lg:col-span-6 lg:pl-6"
@@ -129,7 +172,7 @@ export function PinnedMethodology({
               <div className="space-y-6 lg:space-y-8">
                 {steps.map((step, idx) => (
                   <div
-                    key={step.stepNumber}
+                    key={`${step.stepNumber}-${idx}`}
                     ref={(el) => {
                       stepRefs.current[idx] = el;
                     }}
@@ -138,8 +181,9 @@ export function PinnedMethodology({
                     <ProcessStepCard
                       step={step}
                       active={idx === activeIndex}
-                      layoutId="methodology-active-bar"
-                      onActivate={() => handleSelectStep(idx)}
+                      expanded={openIndex === idx}
+                      layoutId={`methodology-active-bar-${groupId}`}
+                      onToggle={() => handleToggleStep(idx)}
                     />
                     {/* Vista móvil: fotografía inline con Reveal + Parallax */}
                     <div className="mt-3 lg:hidden">
@@ -172,7 +216,7 @@ export function PinnedMethodology({
                         const isCurrent = idx === activeIndex;
                         return (
                           <motion.div
-                            key={step.stepNumber}
+                            key={`${step.stepNumber}-${idx}`}
                             aria-hidden={!isCurrent}
                             initial={false}
                             animate={

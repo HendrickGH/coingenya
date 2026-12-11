@@ -60,71 +60,81 @@ export function ServicesOverview({
         : "border border-bone-line bg-canvas";
       return (
         <Reveal variant="pop" duration={0.62}>
-          <article className={cx("group", surfaceClass)}>
-            <motion.button
-              type="button"
-              onClick={() => setSelected(featured)}
-              whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-              whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+          <motion.article
+            whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+            transition={TACTILE_SPRING}
+            className={cx(
+              "group relative grid w-full grid-cols-1 items-center text-left transition-transform active:scale-[0.99] lg:grid-cols-12 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-navy has-[:focus-visible]:outline-offset-4",
+              surfaceClass,
+            )}
+          >
+            <motion.div
+              layoutId={
+                prefersReducedMotion
+                  ? undefined
+                  : `service-cover-${featured.slug}`
+              }
               transition={TACTILE_SPRING}
-              className="grid w-full grid-cols-1 items-center text-left lg:grid-cols-12 cursor-pointer"
+              className="lg:col-span-6"
             >
-              <motion.div
-                layoutId={
-                  prefersReducedMotion
-                    ? undefined
-                    : `service-cover-${featured.slug}`
-                }
-                transition={TACTILE_SPRING}
-                className="lg:col-span-6"
-              >
-                <Photo
-                  src={featured.coverImage.src}
-                  alt={featured.coverImage.alt}
-                  aspect="16/10"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  zoomOnHover
-                  reveal="left"
-                  parallax
-                  surface={isDark ? "ink" : "bone"}
-                />
-              </motion.div>
+              <Photo
+                src={featured.coverImage.src}
+                alt={featured.coverImage.alt}
+                aspect="16/10"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                zoomOnHover
+                reveal="left"
+                parallax
+                surface={isDark ? "ink" : "bone"}
+              />
+            </motion.div>
 
-              <div className="space-y-4 p-6 sm:p-10 lg:col-span-6">
-                <Text
-                  variant="label"
-                  className={isDark ? "text-brand-sand" : "text-brand-navy"}
-                >
-                  {featured.eyebrow}
-                </Text>
-                <Heading
-                  as="h3"
-                  size="lg"
-                  className={isDark ? "text-canvas" : "text-ink"}
+            <div className="space-y-4 p-6 sm:p-10 lg:col-span-6">
+              <Text
+                variant="label"
+                className={isDark ? "text-brand-sand" : "text-brand-navy"}
+              >
+                {featured.eyebrow}
+              </Text>
+              <Heading
+                as="h3"
+                size="lg"
+                className={cx(
+                  "transition-colors",
+                  isDark
+                    ? "text-canvas group-hover:text-brand-sand"
+                    : "text-ink group-hover:text-brand-navy",
+                )}
+              >
+                <button
+                  type="button"
+                  onClick={() => setSelected(featured)}
+                  className="text-left focus:outline-none after:absolute after:inset-0 after:z-10 cursor-pointer"
                 >
                   {featured.title}
-                </Heading>
-                <Text
-                  variant="base"
-                  className={isDark ? "text-canvas/80" : "text-ink-muted"}
-                >
-                  {featured.details}
-                </Text>
-                <span
-                  className={cx(
-                    "inline-flex min-h-[44px] items-center gap-2 pt-2 font-display text-xs uppercase tracking-[0.12em] font-semibold",
-                    isDark ? "text-canvas" : "text-brand-navy",
-                  )}
-                >
-                  <span>Ver alcances</span>
-                  <Icon
-                    name="arrow-right"
-                    className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5"
-                  />
-                </span>
-              </div>
-            </motion.button>
-          </article>
+                </button>
+              </Heading>
+              <Text
+                variant="base"
+                className={isDark ? "text-canvas/80" : "text-ink-muted"}
+              >
+                {featured.details}
+              </Text>
+              <span
+                aria-hidden="true"
+                className={cx(
+                  "inline-flex min-h-[44px] items-center gap-2 pt-2 font-display text-xs uppercase tracking-[0.12em] font-semibold",
+                  isDark ? "text-canvas" : "text-brand-navy",
+                )}
+              >
+                <span>Ver alcances</span>
+                <Icon
+                  name="arrow-right"
+                  className="h-3.5 w-3.5 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5"
+                />
+              </span>
+            </div>
+          </motion.article>
         </Reveal>
       );
     }

@@ -22,7 +22,7 @@ interface GalleryTileProps {
 
 /**
  * Celda fotográfica limpia sin pies de foto superpuestos, con Reveal geométrico
- * y zoom pronunciado al hover para galerías dinámicas.
+ * y botón accesible estirado sin anidar bloques dentro de `<button>`.
  */
 export function GalleryTile({
   media,
@@ -37,11 +37,11 @@ export function GalleryTile({
 }: GalleryTileProps) {
   if (onSelect) {
     return (
-      <button
-        type="button"
-        onClick={() => onSelect(media)}
-        className={cx("group block w-full overflow-hidden text-left cursor-pointer", className)}
-        aria-label={`Ampliar fotografía: ${media.alt}`}
+      <div
+        className={cx(
+          "group relative block w-full overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-navy has-[:focus-visible]:outline-offset-4",
+          className,
+        )}
       >
         <Photo
           src={media.src}
@@ -55,7 +55,13 @@ export function GalleryTile({
           parallax={parallax}
           className="w-full"
         />
-      </button>
+        <button
+          type="button"
+          onClick={() => onSelect(media)}
+          aria-label={`Ampliar fotografía: ${media.alt}`}
+          className="absolute inset-0 z-10 cursor-pointer focus:outline-none"
+        />
+      </div>
     );
   }
 

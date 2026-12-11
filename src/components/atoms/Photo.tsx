@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode, type RefObject } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -63,6 +63,52 @@ const VISIBLE_SHUTTER = {
 };
 
 /**
+ * Aísla `useScroll` para que solo las fotografías con `parallax` activo
+ * suscriban observadores de desplazamiento en viewport.
+ */
+function ParallaxMediaLayer({
+  targetRef,
+  enableReveal,
+  isRevealed,
+  revealDelay,
+  children,
+}: {
+  targetRef: RefObject<HTMLDivElement | null>;
+  enableReveal: boolean;
+  isRevealed: boolean;
+  revealDelay: number;
+  children: ReactNode;
+}) {
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+    offset: ["start end", "end start"],
+  });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+
+  return (
+    <motion.div
+      initial={enableReveal ? { scale: 1.16 } : false}
+      animate={
+        enableReveal
+          ? isRevealed
+            ? { scale: 1 }
+            : { scale: 1.16 }
+          : undefined
+      }
+      transition={{
+        duration: 0.96,
+        delay: revealDelay,
+        ease: ARCHITECTURAL_EASE,
+      }}
+      style={{ y: parallaxY }}
+      className="absolute -inset-y-[8%] inset-x-0 will-change-transform"
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/**
  * Wrapper único sobre `next/image` con geometría ortogonal `0px`,
  * observación de intersección sobre el contenedor sin recorte (`containerRef`),
  * Reveal por máscara (`clipPath`), de-zoom óptico de entrada y Parallax vertical interno.
@@ -86,16 +132,26 @@ export function Photo({
   const prefersReducedMotion = useReducedMotion();
   const inView = useInView(containerRef, VIEWPORT_ONCE);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
-  const parallaxY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
-
   const enableReveal = reveal !== "none" && !prefersReducedMotion;
   const enableParallax = parallax && !prefersReducedMotion;
   const isRevealed = !enableReveal || revealTrigger === "mount" || inView;
   const initialShutter = getInitialShutter(reveal);
+
+  const imageNode = (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      sizes={sizes}
+      priority={priority}
+      className={cx(
+        "object-cover object-center",
+        zoomOnHover &&
+          "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]",
+        imgClassName,
+      )}
+    />
+  );
 
   return (
     <div
@@ -118,43 +174,35 @@ export function Photo({
         }}
         className="relative h-full w-full will-change-transform"
       >
-        {/* Capa interna de de-zoom óptico + Parallax vertical continuo al scrollear */}
-        <motion.div
-          initial={enableReveal ? { scale: 1.16 } : false}
-          animate={
-            enableReveal
-              ? isRevealed
-                ? { scale: 1 }
-                : { scale: 1.16 }
-              : undefined
-          }
-          transition={{
-            duration: 0.96,
-            delay: revealDelay,
-            ease: ARCHITECTURAL_EASE,
-          }}
-          style={enableParallax ? { y: parallaxY } : undefined}
-          className={cx(
-            "will-change-transform",
-            enableParallax
-              ? "absolute -inset-y-[8%] inset-x-0"
-              : "relative h-full w-full",
-          )}
-        >
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            sizes={sizes}
-            priority={priority}
-            className={cx(
-              "object-cover object-center",
-              zoomOnHover &&
-                "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]",
-              imgClassName,
-            )}
-          />
-        </motion.div>
+        {enableParallax ? (
+          <ParallaxMediaLayer
+            targetRef={containerRef}
+            enableReveal={enableReveal}
+            isRevealed={isRevealed}
+            revealDelay={revealDelay}
+          >
+            {imageNode}
+          </ParallaxMediaLayer>
+        ) : (
+          <motion.div
+            initial={enableReveal ? { scale: 1.16 } : false}
+            animate={
+              enableReveal
+                ? isRevealed
+                  ? { scale: 1 }
+                  : { scale: 1.16 }
+                : undefined
+            }
+            transition={{
+              duration: 0.96,
+              delay: revealDelay,
+              ease: ARCHITECTURAL_EASE,
+            }}
+            className="relative h-full w-full will-change-transform"
+          >
+            {imageNode}
+          </motion.div>
+        )}
 
         {zoomOnHover ? (
           <div

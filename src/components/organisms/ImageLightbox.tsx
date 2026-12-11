@@ -75,7 +75,7 @@ export function ImageLightbox({
           <div className="relative h-[70vh] w-full overflow-hidden bg-ink">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
-                key={current.src}
+                key={`${current.src}-${activeIndex}`}
                 custom={direction}
                 variants={prefersReducedMotion ? undefined : slideVariants}
                 initial={prefersReducedMotion ? false : "enter"}
