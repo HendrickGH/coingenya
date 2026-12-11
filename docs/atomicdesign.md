@@ -45,7 +45,6 @@ atoms  ──▶  molecules  ──▶  organisms  ──▶  templates  ──�
 - `MaskText.tsx` & `TextMorph.tsx`: Átomos tipográficos para revelado por máscara + blur y morfismo carácter por carácter en títulos activos.
 - `LineDrawingFrame.tsx` & `Rule.tsx`: Trazo vectorial SVG (`pathLength`) reservado a piezas focales (comparador 3D/Obra y visor de metodología) y separadores lineales animados.
 - `StaggerGrid.tsx`: Par de átomos (`StaggerGroup` + `StaggerItem`) para orquestar cascadas ordenadas en grillas y listas.
-- `ScrollParallaxBox.tsx`: Contenedor acoplado al `scrollYProgress` para escala/paneo continuo sin *layout thrashing*.
 - `Icon.tsx`, `Logo.tsx`.
 
 ### `molecules/`
