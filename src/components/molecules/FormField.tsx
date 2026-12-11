@@ -1,5 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cx } from "@/lib/cx";
+import { ARCHITECTURAL_EASE, SHAKE_WIGGLE_ANIMATE } from "@/lib/motion/presets";
 
 interface FormFieldProps {
   id: string;
@@ -11,7 +15,8 @@ interface FormFieldProps {
 }
 
 /**
- * Envoltorio accesible de campo de formulario con etiqueta visible y error por campo.
+ * Envoltorio accesible de campo de formulario con alerta animada
+ * (`Shake / Wiggle`) cuando hay error de validación.
  */
 export function FormField({
   id,
@@ -21,6 +26,8 @@ export function FormField({
   children,
   className,
 }: FormFieldProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div className={cx("space-y-2", className)}>
       <label
@@ -35,11 +42,25 @@ export function FormField({
         ) : null}
       </label>
       {children}
-      {error ? (
-        <p role="alert" className="text-xs font-medium text-red-700">
-          {error}
-        </p>
-      ) : null}
+      <AnimatePresence mode="wait">
+        {error ? (
+          <motion.p
+            key={error}
+            role="alert"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -4 }}
+            animate={
+              prefersReducedMotion
+                ? { opacity: 1 }
+                : { opacity: 1, y: 0, ...SHAKE_WIGGLE_ANIMATE }
+            }
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.22, ease: ARCHITECTURAL_EASE }}
+            className="text-xs font-medium text-red-700"
+          >
+            {error}
+          </motion.p>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }

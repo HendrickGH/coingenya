@@ -7,16 +7,18 @@ import {
   useReducedMotion,
   useScroll,
   useSpring,
+  useTransform,
 } from "motion/react";
 import { cx } from "@/lib/cx";
 import { Container } from "@/components/atoms/Container";
+import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import { Photo } from "@/components/atoms/Photo";
 import { Reveal } from "@/components/atoms/Reveal";
 import { Section, type SectionTone } from "@/components/atoms/Section";
 import { Text } from "@/components/atoms/Text";
+import { TextMorph } from "@/components/atoms/TextMorph";
 import { ProcessStepCard } from "@/components/molecules/ProcessStepCard";
 import { SectionHeading } from "@/components/molecules/SectionHeading";
-import { ARCHITECTURAL_EASE } from "@/lib/motion/presets";
 import type { MethodologyStep } from "@/types/content";
 
 interface PinnedMethodologyProps {
@@ -29,8 +31,8 @@ interface PinnedMethodologyProps {
 
 /**
  * Bloque Pinned Scrollytelling ("Cómo trabajamos"): en desktop fija la fotografía
- * contextual a la derecha mientras una línea de progreso vinculada al scroll
- * y un indicador `layoutId` acompañan los pasos `01..N`.
+ * contextual con zoom ligado al scroll, riel vertical, TextMorph en el título activo
+ * y Accordion por paso; en móvil despliega los pasos con Reveal geométrico.
  */
 export function PinnedMethodology({
   eyebrow,
@@ -53,6 +55,7 @@ export function PinnedMethodology({
     damping: 30,
     restDelta: 0.001,
   });
+  const previewScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.06, 1, 1.04]);
 
   useEffect(() => {
     if (steps.length === 0) return;
@@ -123,12 +126,12 @@ export function PinnedMethodology({
                 ) : null}
               </div>
 
-              <div className="space-y-6 lg:space-y-12">
+              <div className="space-y-6 lg:space-y-8">
                 {steps.map((step, idx) => (
                   <Reveal
                     key={step.stepNumber}
-                    variant="up"
-                    delay={Math.min(idx * 0.06, 0.24)}
+                    variant="blur-up"
+                    delay={Math.min(idx * 0.05, 0.2)}
                   >
                     <div
                       ref={(el) => {
@@ -158,56 +161,60 @@ export function PinnedMethodology({
             </div>
           </LayoutGroup>
 
-          {/* Columna sticky desktop */}
+          {/* Columna sticky desktop con zoom Scroll-driven, marco CAD y TextMorph */}
           <div className="hidden lg:col-span-6 lg:sticky lg:top-[calc(var(--chrome-h)+2rem)] lg:block">
-            <Reveal variant="scale" delay={0.1}>
-              <div className="bg-ink p-4 text-canvas">
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-elevated">
-                  {steps.map((step, idx) => (
-                    <div
-                      key={step.stepNumber}
-                      aria-hidden={idx !== activeIndex}
-                      className={cx(
-                        "absolute inset-0",
-                        reduceMotion
-                          ? idx === activeIndex
-                            ? "opacity-100"
-                            : "opacity-0"
-                          : "transition-opacity duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                        idx === activeIndex ? "opacity-100 z-10" : "opacity-0 z-0",
-                      )}
+            <Reveal variant="pop" delay={0.1}>
+              <LineDrawingFrame tone="dark">
+                <div className="bg-ink p-4 text-canvas">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-elevated">
+                    <motion.div
+                      style={reduceMotion ? undefined : { scale: previewScale }}
+                      className="relative h-full w-full will-change-transform"
                     >
-                      <Photo
-                        src={step.image.src}
-                        alt={step.image.alt}
-                        aspect="4/3"
-                        sizes="50vw"
-                        surface="ink"
-                      />
-                    </div>
-                  ))}
-                </div>
+                      {steps.map((step, idx) => (
+                        <div
+                          key={step.stepNumber}
+                          aria-hidden={idx !== activeIndex}
+                          className={cx(
+                            "absolute inset-0",
+                            reduceMotion
+                              ? idx === activeIndex
+                                ? "opacity-100"
+                                : "opacity-0"
+                              : "transition-opacity duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                            idx === activeIndex
+                              ? "opacity-100 z-10"
+                              : "opacity-0 z-0",
+                          )}
+                        >
+                          <Photo
+                            src={step.image.src}
+                            alt={step.image.alt}
+                            aspect="4/3"
+                            sizes="50vw"
+                            surface="ink"
+                          />
+                        </div>
+                      ))}
+                    </motion.div>
+                  </div>
 
-                <div className="flex items-center justify-between gap-4 px-2 pt-4 pb-1">
-                  <motion.div
-                    key={activeStep.stepNumber}
-                    initial={reduceMotion ? false : { opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.28, ease: ARCHITECTURAL_EASE }}
-                  >
-                    <Text variant="label" className="text-brand-sand">
-                      {activeStep.eyebrow}
-                    </Text>
-                    <p className="mt-1 font-display text-sm font-medium text-white">
-                      {activeStep.title}
-                    </p>
-                  </motion.div>
-                  <span className="font-display text-lg font-semibold tabular-nums text-brand-sand">
-                    {activeStep.stepNumber} /{" "}
-                    {String(steps.length).padStart(2, "0")}
-                  </span>
+                  <div className="flex items-center justify-between gap-4 px-2 pt-4 pb-1">
+                    <div className="min-w-0">
+                      <Text variant="label" className="text-brand-sand">
+                        {activeStep.eyebrow}
+                      </Text>
+                      <p className="mt-1 font-display text-sm font-medium text-white">
+                        <TextMorph text={activeStep.title} />
+                      </p>
+                    </div>
+                    <span className="shrink-0 font-display text-lg font-semibold tabular-nums text-brand-sand">
+                      {activeStep.stepNumber} /{" "}
+                      {String(steps.length).padStart(2, "0")}
+                    </span>
+                  </div>
                 </div>
-              </div>
+              </LineDrawingFrame>
             </Reveal>
           </div>
         </div>

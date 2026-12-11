@@ -1,8 +1,11 @@
+import { AnimatedCheck } from "@/components/atoms/AnimatedCheck";
 import { Container } from "@/components/atoms/Container";
 import { Heading } from "@/components/atoms/Heading";
-import { Icon } from "@/components/atoms/Icon";
+import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
+import { MaskText } from "@/components/atoms/MaskText";
 import { Photo } from "@/components/atoms/Photo";
 import { Reveal } from "@/components/atoms/Reveal";
+import { ScrollParallaxBox } from "@/components/atoms/ScrollParallaxBox";
 import { Section, type SectionTone } from "@/components/atoms/Section";
 import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
 import { Text } from "@/components/atoms/Text";
@@ -19,7 +22,7 @@ interface TechnicalPillarsProps {
 
 /**
  * Pilares alternados de enfoque técnico BIM, MEP, sustentabilidad y biofilia
- * con entradas horizontales alternadas y Reveal geométrico fotográfico.
+ * con Parallax ligado al scroll, MaskText, marcos CAD y checks trazados.
  */
 export function TechnicalPillars({
   eyebrow,
@@ -55,30 +58,33 @@ export function TechnicalPillars({
                   }
                 >
                   <div className="flex items-baseline gap-4">
-                    <span className="font-display text-2xl font-semibold tabular-nums text-brand-navy">
-                      {item.code}
-                    </span>
+                    <Reveal variant="pop">
+                      <span className="font-display text-2xl font-semibold tabular-nums text-brand-navy">
+                        {item.code}
+                      </span>
+                    </Reveal>
                     <Text variant="label" className="text-brand-navy">
                       {item.tag}
                     </Text>
                   </div>
 
                   <Heading as="h3" size="lg">
-                    {item.title}
+                    <MaskText text={item.title} />
                   </Heading>
 
                   <Text variant="base" className="text-ink-muted">
                     {item.description}
                   </Text>
 
-                  <StaggerGroup stagger={0.05} delayChildren={0.1} className="space-y-2 pt-2">
-                    {item.metrics.map((m) => (
+                  <StaggerGroup
+                    stagger={0.06}
+                    delayChildren={0.1}
+                    className="space-y-2 pt-2"
+                  >
+                    {item.metrics.map((m, mIdx) => (
                       <StaggerItem key={m}>
                         <div className="flex items-start gap-2.5 text-sm text-ink">
-                          <Icon
-                            name="check"
-                            className="mt-0.5 h-4 w-4 text-brand-navy"
-                          />
+                          <AnimatedCheck delay={0.05 * mIdx} className="mt-0.5" />
                           <span>{m}</span>
                         </div>
                       </StaggerItem>
@@ -88,18 +94,24 @@ export function TechnicalPillars({
 
                 <Reveal
                   variant="clip"
-                  delay={0.12}
+                  delay={0.1}
                   className={
-                    reversed ? "lg:order-1 lg:col-span-6" : "lg:col-span-6"
+                    reversed
+                      ? "overflow-hidden lg:order-1 lg:col-span-6"
+                      : "overflow-hidden lg:col-span-6"
                   }
                 >
-                  <Photo
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    aspect="4/3"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    zoomOnHover
-                  />
+                  <ScrollParallaxBox yRange={[18, -18]} scaleRange={[1.06, 1]}>
+                    <LineDrawingFrame delay={0.16}>
+                      <Photo
+                        src={item.image.src}
+                        alt={item.image.alt}
+                        aspect="4/3"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        zoomOnHover
+                      />
+                    </LineDrawingFrame>
+                  </ScrollParallaxBox>
                 </Reveal>
               </div>
             );

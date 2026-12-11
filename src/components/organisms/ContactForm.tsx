@@ -5,14 +5,17 @@ import {
   AnimatePresence,
   LayoutGroup,
   motion,
+  useAnimate,
   useReducedMotion,
 } from "motion/react";
 import { cx } from "@/lib/cx";
 import { sendContactEmail } from "@/lib/email/emailjs";
+import { AnimatedCheck } from "@/components/atoms/AnimatedCheck";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Heading } from "@/components/atoms/Heading";
 import { Icon } from "@/components/atoms/Icon";
+import { LineDrawingFrame } from "@/components/atoms/LineDrawingFrame";
 import { Reveal } from "@/components/atoms/Reveal";
 import { Section, type SectionTone } from "@/components/atoms/Section";
 import { StaggerGroup, StaggerItem } from "@/components/atoms/StaggerGrid";
@@ -44,8 +47,8 @@ interface FieldErrors {
 }
 
 /**
- * Formulario placeholder de contacto y evaluación técnica conectado a EmailJS
- * con chips animados (`layoutId`), cascada en fichas de socios y enlace dinámico a WhatsApp.
+ * Formulario placeholder de contacto y evaluación técnica con chips `layoutId`,
+ * trazado CAD y alerta `Shake / Wiggle` al fallar validación.
  */
 export function ContactForm({
   eyebrow,
@@ -62,6 +65,7 @@ export function ContactForm({
   compact = false,
 }: ContactFormProps) {
   const prefersReducedMotion = useReducedMotion();
+  const [formScope, animateForm] = useAnimate();
   const [segment, setSegment] = useState(clientSegments[0] ?? "");
   const [service, setService] = useState(serviceOptions[0] ?? "");
   const [timeline, setTimeline] = useState(timelineOptions[0] ?? "");
@@ -101,7 +105,16 @@ export function ContactForm({
     }
 
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    if (Object.keys(nextErrors).length > 0) {
+      if (!prefersReducedMotion && formScope.current) {
+        animateForm(
+          formScope.current,
+          { x: [0, -10, 9, -6, 4, 0] },
+          { duration: 0.42, ease: "easeInOut" },
+        );
+      }
+      return;
+    }
 
     setStatus("sending");
     setFeedback("");
@@ -132,7 +145,7 @@ export function ContactForm({
   };
 
   return (
-    <Section id="contacto" tone={tone}>
+    <Section id="contacto" tone={tone} className="overflow-x-clip">
       <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Información directa */}
@@ -143,7 +156,7 @@ export function ContactForm({
               body={description}
             />
 
-            <Reveal variant="up" delay={0.08}>
+            <Reveal variant="blur-up" delay={0.08}>
               <div className="bg-canvas p-5 text-xs leading-relaxed text-ink-muted">
                 <strong className="font-display uppercase tracking-[0.08em] text-brand-navy">
                   Nota sobre cotización:
@@ -159,24 +172,28 @@ export function ContactForm({
                     Atención Directa de Socios
                   </Text>
                 </StaggerItem>
-                {directors.map((dir) => (
-                  <StaggerItem key={dir.email}>
-                    <div className="bg-canvas p-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5">
-                      <Heading as="h3" size="sm">
-                        {dir.name}
-                      </Heading>
-                      <p className="mt-0.5 text-xs text-ink-muted">{dir.role}</p>
-                      <div className="mt-3 flex flex-col gap-1 text-xs tabular-nums text-ink">
-                        <span>{dir.phone}</span>
-                        <a
-                          href={`mailto:${dir.email}`}
-                          className="inline-flex items-center gap-1.5 text-brand-navy underline underline-offset-4"
-                        >
-                          <Icon name="mail" className="h-3.5 w-3.5" />
-                          <span>{dir.email}</span>
-                        </a>
+                {directors.map((dir, idx) => (
+                  <StaggerItem key={dir.email} variant="pop">
+                    <LineDrawingFrame delay={0.08 + idx * 0.05}>
+                      <div className="bg-canvas p-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5">
+                        <Heading as="h3" size="sm">
+                          {dir.name}
+                        </Heading>
+                        <p className="mt-0.5 text-xs text-ink-muted">
+                          {dir.role}
+                        </p>
+                        <div className="mt-3 flex flex-col gap-1 text-xs tabular-nums text-ink">
+                          <span>{dir.phone}</span>
+                          <a
+                            href={`mailto:${dir.email}`}
+                            className="inline-flex items-center gap-1.5 text-brand-navy underline underline-offset-4"
+                          >
+                            <Icon name="mail" className="h-3.5 w-3.5" />
+                            <span>{dir.email}</span>
+                          </a>
+                        </div>
                       </div>
-                    </div>
+                    </LineDrawingFrame>
                   </StaggerItem>
                 ))}
               </StaggerGroup>
@@ -184,222 +201,244 @@ export function ContactForm({
 
             <Reveal variant="fade" delay={0.14}>
               <div className="flex items-start gap-2.5 text-xs text-ink-muted">
-                <Icon name="map-pin" className="mt-0.5 h-4 w-4 text-brand-navy" />
+                <Icon
+                  name="map-pin"
+                  className="mt-0.5 h-4 w-4 text-brand-navy"
+                />
                 <span>{coverage}</span>
               </div>
             </Reveal>
           </div>
 
-          {/* Formulario EmailJS */}
-          <Reveal variant="up" delay={0.1} className="lg:col-span-7">
-            <div className="bg-canvas p-6 sm:p-10">
-              <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                {/* Selector de segmento */}
-                {clientSegments.length > 0 ? (
-                  <div className="space-y-2.5">
-                    <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
-                      Tipo de Cliente
-                    </span>
-                    <LayoutGroup id="contact-segments">
-                      <div className="flex flex-wrap gap-2">
-                        {clientSegments.map((item) => {
-                          const active = segment === item;
-                          return (
-                            <motion.button
-                              key={item}
-                              type="button"
-                              onClick={() => setSegment(item)}
-                              whileTap={
-                                prefersReducedMotion ? undefined : { scale: 0.96 }
-                              }
-                              className={cx(
-                                "relative min-h-[44px] px-4 py-2 text-xs font-medium transition-colors cursor-pointer",
-                                active
-                                  ? "font-semibold text-brand-navy"
-                                  : "bg-bone text-ink-muted hover:bg-bone-hover hover:text-ink",
-                              )}
-                            >
-                              {active ? (
-                                <motion.span
-                                  layoutId="contact-segment-active"
-                                  transition={TACTILE_SPRING}
-                                  aria-hidden="true"
-                                  className="absolute inset-0 bg-brand-navy-soft"
-                                />
-                              ) : null}
-                              <span className="relative z-10">{item}</span>
-                            </motion.button>
-                          );
-                        })}
-                      </div>
-                    </LayoutGroup>
-                  </div>
-                ) : null}
-
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <FormField
-                    id="contact-name"
-                    label="Nombre y Cargo"
-                    required
-                    error={errors.name}
-                  >
-                    <input
-                      id="contact-name"
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="Ej. Arq. Roberto Méndez"
-                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
-                    />
-                  </FormField>
-
-                  <FormField
-                    id="contact-email"
-                    label="Correo Electrónico"
-                    required
-                    error={errors.email}
-                  >
-                    <input
-                      id="contact-email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="nombre@empresa.com"
-                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
-                    />
-                  </FormField>
-                </div>
-
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <FormField id="contact-phone" label="Teléfono / WhatsApp">
-                    <input
-                      id="contact-phone"
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+52 55 ..."
-                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
-                    />
-                  </FormField>
-
-                  <FormField id="contact-service" label="Especialidad Requerida">
-                    <select
-                      id="contact-service"
-                      value={service}
-                      onChange={(e) => setService(e.target.value)}
-                      className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink transition-colors focus:bg-bone-hover/60"
-                    >
-                      {serviceOptions.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                  </FormField>
-                </div>
-
-                {!compact && timelineOptions.length > 0 ? (
-                  <div className="space-y-2.5">
-                    <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
-                      Plazo Proyectado
-                    </span>
-                    <LayoutGroup id="contact-timelines">
-                      <div className="flex flex-wrap gap-2">
-                        {timelineOptions.map((item) => {
-                          const active = timeline === item;
-                          return (
-                            <motion.button
-                              key={item}
-                              type="button"
-                              onClick={() => setTimeline(item)}
-                              whileTap={
-                                prefersReducedMotion ? undefined : { scale: 0.96 }
-                              }
-                              className={cx(
-                                "relative min-h-[44px] px-4 py-2 text-xs font-medium transition-colors cursor-pointer",
-                                active
-                                  ? "font-semibold text-brand-navy"
-                                  : "bg-bone text-ink-muted hover:bg-bone-hover hover:text-ink",
-                              )}
-                            >
-                              {active ? (
-                                <motion.span
-                                  layoutId="contact-timeline-active"
-                                  transition={TACTILE_SPRING}
-                                  aria-hidden="true"
-                                  className="absolute inset-0 bg-brand-navy-soft"
-                                />
-                              ) : null}
-                              <span className="relative z-10">{item}</span>
-                            </motion.button>
-                          );
-                        })}
-                      </div>
-                    </LayoutGroup>
-                  </div>
-                ) : null}
-
-                <FormField
-                  id="contact-message"
-                  label="Alcance y Ubicación del Proyecto"
-                  required
-                  error={errors.message}
+          {/* Formulario EmailJS con Shake/Wiggle y marco CAD */}
+          <Reveal variant="blur-up" delay={0.1} className="lg:col-span-7">
+            <LineDrawingFrame delay={0.16}>
+              <div className="bg-canvas p-6 sm:p-10">
+                <form
+                  ref={formScope}
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="space-y-6"
                 >
-                  <textarea
-                    id="contact-message"
-                    rows={compact ? 3 : 4}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Describe ubicación, metros cuadrados aproximados y objetivo del proyecto..."
-                    className="w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
-                  />
-                </FormField>
-
-                <AnimatePresence>
-                  {feedback ? (
-                    <motion.div
-                      role="status"
-                      initial={
-                        prefersReducedMotion ? false : { opacity: 0, y: 8 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={
-                        prefersReducedMotion ? undefined : { opacity: 0, y: -6 }
-                      }
-                      transition={{ duration: 0.24, ease: ARCHITECTURAL_EASE }}
-                      className={cx(
-                        "p-4 text-xs font-medium",
-                        status === "sent"
-                          ? "bg-brand-navy-soft text-brand-navy"
-                          : "bg-bone text-ink",
-                      )}
-                    >
-                      {feedback}
-                    </motion.div>
+                  {/* Selector de segmento */}
+                  {clientSegments.length > 0 ? (
+                    <div className="space-y-2.5">
+                      <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
+                        Tipo de Cliente
+                      </span>
+                      <LayoutGroup id="contact-segments">
+                        <div className="flex flex-wrap gap-2">
+                          {clientSegments.map((item) => {
+                            const active = segment === item;
+                            return (
+                              <motion.button
+                                key={item}
+                                type="button"
+                                onClick={() => setSegment(item)}
+                                whileTap={
+                                  prefersReducedMotion
+                                    ? undefined
+                                    : { scale: 0.95 }
+                                }
+                                className={cx(
+                                  "relative min-h-[44px] px-4 py-2 text-xs font-medium transition-colors cursor-pointer",
+                                  active
+                                    ? "font-semibold text-brand-navy"
+                                    : "bg-bone text-ink-muted hover:bg-bone-hover hover:text-ink",
+                                )}
+                              >
+                                {active ? (
+                                  <motion.span
+                                    layoutId="contact-segment-active"
+                                    transition={TACTILE_SPRING}
+                                    aria-hidden="true"
+                                    className="absolute inset-0 bg-brand-navy-soft"
+                                  />
+                                ) : null}
+                                <span className="relative z-10">{item}</span>
+                              </motion.button>
+                            );
+                          })}
+                        </div>
+                      </LayoutGroup>
+                    </div>
                   ) : null}
-                </AnimatePresence>
 
-                <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    disabled={status === "sending"}
-                    arrow
-                  >
-                    {status === "sending" ? "Enviando..." : "Enviar Solicitud"}
-                  </Button>
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <FormField
+                      id="contact-name"
+                      label="Nombre y Cargo"
+                      required
+                      error={errors.name}
+                    >
+                      <input
+                        id="contact-name"
+                        type="text"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Ej. Arq. Roberto Méndez"
+                        className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
+                      />
+                    </FormField>
 
-                  <Button
-                    href={whatsappUrl}
-                    external
-                    variant="secondary"
-                    arrow
+                    <FormField
+                      id="contact-email"
+                      label="Correo Electrónico"
+                      required
+                      error={errors.email}
+                    >
+                      <input
+                        id="contact-email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="nombre@empresa.com"
+                        className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
+                      />
+                    </FormField>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <FormField id="contact-phone" label="Teléfono / WhatsApp">
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="+52 55 ..."
+                        className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
+                      />
+                    </FormField>
+
+                    <FormField
+                      id="contact-service"
+                      label="Especialidad Requerida"
+                    >
+                      <select
+                        id="contact-service"
+                        value={service}
+                        onChange={(e) => setService(e.target.value)}
+                        className="min-h-[44px] w-full bg-bone px-4 py-3 text-sm text-ink transition-colors focus:bg-bone-hover/60"
+                      >
+                        {serviceOptions.map((opt) => (
+                          <option key={opt} value={opt}>
+                            {opt}
+                          </option>
+                        ))}
+                      </select>
+                    </FormField>
+                  </div>
+
+                  {!compact && timelineOptions.length > 0 ? (
+                    <div className="space-y-2.5">
+                      <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
+                        Plazo Proyectado
+                      </span>
+                      <LayoutGroup id="contact-timelines">
+                        <div className="flex flex-wrap gap-2">
+                          {timelineOptions.map((item) => {
+                            const active = timeline === item;
+                            return (
+                              <motion.button
+                                key={item}
+                                type="button"
+                                onClick={() => setTimeline(item)}
+                                whileTap={
+                                  prefersReducedMotion
+                                    ? undefined
+                                    : { scale: 0.95 }
+                                }
+                                className={cx(
+                                  "relative min-h-[44px] px-4 py-2 text-xs font-medium transition-colors cursor-pointer",
+                                  active
+                                    ? "font-semibold text-brand-navy"
+                                    : "bg-bone text-ink-muted hover:bg-bone-hover hover:text-ink",
+                                )}
+                              >
+                                {active ? (
+                                  <motion.span
+                                    layoutId="contact-timeline-active"
+                                    transition={TACTILE_SPRING}
+                                    aria-hidden="true"
+                                    className="absolute inset-0 bg-brand-navy-soft"
+                                  />
+                                ) : null}
+                                <span className="relative z-10">{item}</span>
+                              </motion.button>
+                            );
+                          })}
+                        </div>
+                      </LayoutGroup>
+                    </div>
+                  ) : null}
+
+                  <FormField
+                    id="contact-message"
+                    label="Alcance y Ubicación del Proyecto"
+                    required
+                    error={errors.message}
                   >
-                    Escribir por WhatsApp
-                  </Button>
-                </div>
-              </form>
-            </div>
+                    <textarea
+                      id="contact-message"
+                      rows={compact ? 3 : 4}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Describe ubicación, metros cuadrados aproximados y objetivo del proyecto..."
+                      className="w-full bg-bone px-4 py-3 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:bg-bone-hover/60"
+                    />
+                  </FormField>
+
+                  <AnimatePresence>
+                    {feedback ? (
+                      <motion.div
+                        role="status"
+                        initial={
+                          prefersReducedMotion
+                            ? false
+                            : { opacity: 0, y: 8, scale: 0.98 }
+                        }
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={
+                          prefersReducedMotion
+                            ? undefined
+                            : { opacity: 0, y: -6 }
+                        }
+                        transition={{ duration: 0.25, ease: ARCHITECTURAL_EASE }}
+                        className={cx(
+                          "flex items-center gap-2.5 p-4 text-xs font-medium",
+                          status === "sent"
+                            ? "bg-brand-navy-soft text-brand-navy"
+                            : "bg-bone text-ink",
+                        )}
+                      >
+                        {status === "sent" ? <AnimatedCheck /> : null}
+                        <span>{feedback}</span>
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
+
+                  <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      disabled={status === "sending"}
+                      arrow
+                    >
+                      {status === "sending" ? "Enviando..." : "Enviar Solicitud"}
+                    </Button>
+
+                    <Button
+                      href={whatsappUrl}
+                      external
+                      variant="secondary"
+                      arrow
+                    >
+                      Escribir por WhatsApp
+                    </Button>
+                  </div>
+                </form>
+              </div>
+            </LineDrawingFrame>
           </Reveal>
         </div>
       </Container>
