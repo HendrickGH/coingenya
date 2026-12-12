@@ -17,9 +17,7 @@ wetransfer_aire_2026-10-28_1453
 *.zip
 
 # Salidas sincronizadas en predev / prebuild
-/public/images/catalog/
 /public/admin/vendor/
-/src/lib/image/variants.generated.json
 
 # Sistema operativo
 .DS_Store
