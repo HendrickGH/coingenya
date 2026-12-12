@@ -5,20 +5,16 @@
     "primaryCtaHref": "/proyectos",
     "slides": [
       {
-        "src": "/images/catalog/hero/01-hero-corporativo-nielsen.avif",
-        "alt": "Planta operativa corporativa ejecutada por Coingenya para NielsenIQ"
+        "src": "/images/catalog/03-torre-playa-del-carmen/02-elevacion-nocturna-biofilia.avif",
+        "alt": "Fachada nocturna de torre residencial con balcones biofílicos en Playa del Carmen"
       },
       {
-        "src": "/images/catalog/hero/02-hero-biofilia-sabor.avif",
-        "alt": "Patio central comercial con muro verde monumental y piedra volcánica"
+        "src": "/images/catalog/01-corporativo-nielseniq/01-open-space-operaciones.avif",
+        "alt": "Planta operativa y estaciones de trabajo en oficinas corporativas NielsenIQ"
       },
       {
-        "src": "/images/catalog/hero/03-hero-residencial-granito.avif",
-        "alt": "Cocina residencial integral con península de granito y carpintería especializada"
-      },
-      {
-        "src": "/images/catalog/hero/04-hero-ingenieria-mep.avif",
-        "alt": "Ductería espiral galvanizada y coordinación MEP visible en plafón corporativo"
+        "src": "/images/catalog/alliances/01-abilia-haus-pedregal.avif",
+        "alt": "Fachada arquitectónica de desarrollo residencial vertical de alto nivel"
       }
     ]
   },
