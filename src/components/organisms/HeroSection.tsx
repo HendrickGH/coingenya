@@ -104,7 +104,7 @@ export function HeroSection({
       className={cx(
         "relative flex w-full items-end overflow-hidden bg-ink text-canvas",
         isHome
-          ? "min-h-[90vh] py-14 sm:py-18"
+          ? "min-h-[100svh] sm:min-h-[90vh] py-14 sm:py-18"
           : "min-h-[50vh] sm:min-h-[54vh] py-14 sm:py-20",
       )}
     >
@@ -177,10 +177,11 @@ export function HeroSection({
 
             <Heading
               as="h1"
-              size="page"
+              size={isHome ? "display" : "page"}
               tone="dark"
               className={cx(
                 "text-white",
+                isHome && "!text-2xl sm:!text-5xl lg:!text-6xl",
                 hasSubheadline ? "max-w-[19ch]" : "max-w-none",
               )}
             >
@@ -207,7 +208,7 @@ export function HeroSection({
             ) : null}
           </motion.div>
 
-          {hasSubheadline ? (
+          {hasSubheadline || mediaList.length > 1 ? (
             <motion.div
               style={
                 reduceMotion ? undefined : { y: fgRightY, opacity: fgOpacity }
@@ -219,7 +220,7 @@ export function HeroSection({
                   : "lg:col-span-4 lg:pl-4",
               )}
             >
-              {hasSubheadline ? (
+              {hasSubheadline || mediaList.length > 1 ? (
                 <Reveal trigger="mount" variant="blur-up" delay={0.18}>
                   <Text variant="base" className="text-white/90">
                     {subheadline}
@@ -228,6 +229,55 @@ export function HeroSection({
               ) : null}
 
               {hasSubheadline ? ctaGroup : null}
+
+              {mediaList.length > 1 ? (
+                <Reveal trigger="mount" variant="fade" delay={0.28}>
+                  <div
+                    aria-label="Selector de fotografía en portada"
+                    className="hidden pt-2 sm:block"
+                  >
+                    <LayoutGroup id={`hero-slide-dots-${heroGroupId}`}>
+                      <div className="flex items-center gap-1.5">
+                        {mediaList.map((item, idx) => {
+                          const selected = idx === activeSlide;
+                          return (
+                            <button
+                              key={`${item.src}-${idx}`}
+                              type="button"
+                              onClick={() => setActiveSlide(idx)}
+                              aria-label={`Mostrar fotografía ${idx + 1}: ${item.alt}`}
+                              className="relative h-1.5 flex-1 overflow-hidden bg-white/20 cursor-pointer"
+                            >
+                              {selected ? (
+                                <>
+                                  <motion.span
+                                    layoutId={`hero-active-slide-bar-${heroGroupId}`}
+                                    transition={TACTILE_SPRING}
+                                    className="absolute inset-0 bg-brand-sand/35"
+                                  />
+                                  {!reduceMotion ? (
+                                    <motion.span
+                                      key={activeSlide}
+                                      initial={{ scaleX: 0 }}
+                                      animate={{ scaleX: 1 }}
+                                      transition={{
+                                        duration: SLIDE_INTERVAL_MS / 1000,
+                                        ease: "linear",
+                                      }}
+                                      style={{ transformOrigin: "left" }}
+                                      className="absolute inset-0 bg-brand-sand"
+                                    />
+                                  ) : null}
+                                </>
+                              ) : null}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </LayoutGroup>
+                  </div>
+                </Reveal>
+              ) : null}
             </motion.div>
           ) : null}
         </div>
