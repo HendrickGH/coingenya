@@ -104,8 +104,8 @@ export function HeroSection({
       className={cx(
         "relative flex w-full items-end overflow-hidden bg-ink text-canvas",
         isHome
-          ? "min-h-[76svh] sm:min-h-[80svh] py-14 sm:py-18"
-          : "min-h-[50svh] sm:min-h-[54svh] py-14 sm:py-20",
+          ? "min-h-[90vh] py-14 sm:py-18"
+          : "min-h-[50vh] sm:min-h-[54vh] py-14 sm:py-20",
       )}
     >
       {/* Fondo fotográfico con Parallax y Ken Burns sutil */}

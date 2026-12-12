@@ -101,3 +101,121 @@
     display: none;
   }
 }
+
+/* --- Header chrome: transparente sobre hero, sólido al hacer scroll ---
+   Todo el cambio de superficie anima solo `opacity`, `transform` y `color`
+   (compositing, sin repaints de layout): el fondo blanco y el de la franja
+   superior viven en capas ::before que hacen crossfade, y el logotipo es un
+   crossfade entre las dos versiones oficiales (nunca un filtro, que pasa por
+   grises intermedios al interpolar). */
+.chrome-header {
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chrome-header--hidden {
+  transform: translate3d(0, -100%, 0);
+  transition-duration: 260ms;
+}
+
+.chrome-header::before,
+.chrome-topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chrome-header::before {
+  background-color: rgb(255 255 255 / 0.96);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgb(24 26 29 / 0.06);
+}
+
+.chrome-topbar::before {
+  background-color: var(--color-ink);
+  opacity: 1;
+}
+
+header[data-surface="page"]::before {
+  opacity: 1;
+}
+
+header[data-surface="hero"] .chrome-topbar::before {
+  opacity: 0;
+}
+
+.chrome-fg,
+.chrome-cta,
+.chrome-burger {
+  transition-property: color, background-color, transform;
+  transition-duration: 320ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chrome-logo-solid,
+.chrome-logo-hero {
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chrome-logo-solid {
+  opacity: 1;
+}
+
+.chrome-logo-hero {
+  opacity: 0;
+}
+
+header[data-surface="hero"] .chrome-logo-solid {
+  opacity: 0;
+}
+
+header[data-surface="hero"] .chrome-logo-hero {
+  opacity: 1;
+}
+
+header[data-surface="hero"] .chrome-fg {
+  color: var(--color-canvas);
+}
+
+header[data-surface="hero"] .chrome-fg:hover {
+  color: var(--color-bone);
+}
+
+header[data-surface="hero"] .chrome-fg > span[aria-hidden="true"] {
+  background-color: var(--color-brand-champagne);
+}
+
+header[data-surface="hero"] .chrome-cta {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+header[data-surface="hero"] .chrome-cta:hover {
+  background-color: var(--color-bone);
+}
+
+header[data-surface="hero"] .chrome-burger {
+  background-color: rgb(255 255 255 / 0.14);
+  color: var(--color-canvas);
+}
+
+header[data-surface="hero"] .chrome-burger:hover {
+  background-color: rgb(255 255 255 / 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome-header,
+  .chrome-header::before,
+  .chrome-topbar::before,
+  .chrome-fg,
+  .chrome-cta,
+  .chrome-burger,
+  .chrome-logo-solid,
+  .chrome-logo-hero {
+    transition-duration: 1ms;
+  }
+}

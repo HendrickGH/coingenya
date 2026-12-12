@@ -70,27 +70,51 @@ export function SiteHeader({ site }: SiteHeaderProps) {
   }, []);
 
   useEffect(() => {
+    // Scroll-linked state: `scrolled` flips the surface, `hidden` slides the bar.
+    // Direction is measured from an anchor that resets whenever the direction
+    // changes, so slow scrolling accumulates distance instead of being
+    // discarded frame by frame (a per-frame delta never reaches the threshold).
+    const HIDE_AFTER = 60;
+    const SOLID_AFTER = 200;
+    const HIDE_DELTA = 10;
+    const SHOW_DELTA = 6;
+
     let lastY = window.scrollY;
+    let anchorY = lastY;
+    let direction: "down" | "up" | null = null;
     let ticking = false;
 
     const onScroll = () => {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        const y = window.scrollY;
-        setScrolled(y > 24);
+        const y = Math.max(window.scrollY, 0);
+        setScrolled(y > SOLID_AFTER);
+
+        if (y !== lastY) {
+          const next = y > lastY ? "down" : "up";
+          if (next !== direction) {
+            direction = next;
+            anchorY = lastY;
+          }
+        }
+
         if (!mobileOpen) {
-          if (y > 140 && y > lastY + 8) {
+          if (y <= HIDE_AFTER) {
+            setHidden(false);
+          } else if (direction === "down" && y - anchorY > HIDE_DELTA) {
             setHidden(true);
-          } else if (y < lastY - 8 || y < 80) {
+          } else if (direction === "up" && anchorY - y > SHOW_DELTA) {
             setHidden(false);
           }
         }
+
         lastY = y;
         ticking = false;
       });
     };
 
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [mobileOpen]);
@@ -125,21 +149,20 @@ export function SiteHeader({ site }: SiteHeaderProps) {
   }, [mobileOpen]);
 
   const primaryPhone = site.directors[0]?.phone.split("·")[0]?.trim() ?? "";
+  const effectiveSurface = mobileOpen ? "page" : scrolled ? "page" : "hero";
 
   return (
     <>
       <header
         ref={headerRef}
+        data-surface={effectiveSurface}
         className={cx(
-          "sticky top-0 z-40 w-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          scrolled
-            ? "border-b border-bone-line bg-canvas/98 backdrop-blur-sm"
-            : "bg-canvas",
-          hidden && "-translate-y-full",
+          "chrome-header fixed top-0 left-0 right-0 z-40 w-full will-change-transform",
+          hidden && "chrome-header--hidden",
         )}
       >
       {/* Franja superior institucional */}
-      <div className="bg-ink text-canvas">
+      <div className="chrome-topbar relative isolate text-canvas">
         <Container className="flex h-10 items-center justify-between font-display text-xs tracking-[0.12em]">
           <span className="truncate uppercase text-brand-champagne">
             {site.tagline}
@@ -182,7 +205,20 @@ export function SiteHeader({ site }: SiteHeaderProps) {
             className="inline-flex min-h-[44px] items-center"
             aria-label={`${site.brandName} — Inicio`}
           >
-            <Logo src={site.logoLightGround} alt={site.brandName} priority />
+            <span className="inline-grid">
+              <Logo
+                src={site.logoLightGround}
+                alt={site.brandName}
+                className="chrome-logo-solid col-start-1 row-start-1"
+                priority
+              />
+              <Logo
+                src={site.logoDarkGround}
+                alt=""
+                className="chrome-logo-hero col-start-1 row-start-1"
+                priority
+              />
+            </span>
           </Link>
         </motion.div>
 
@@ -203,6 +239,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
                   label={item.label}
                   active={active}
                   layoutId="desktop-nav-underline"
+                  className="chrome-fg"
                 />
               );
             })}
@@ -215,7 +252,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
             onClick={() => setEstimatorOpen(true)}
             variant="primary"
             size="sm"
-            className="hidden sm:inline-flex"
+            className="chrome-cta hidden sm:inline-flex"
           >
             Cotizar Proyecto
           </Button>
@@ -228,7 +265,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
-            className="inline-flex h-11 w-11 items-center justify-center bg-bone text-ink hover:bg-bone-hover lg:hidden cursor-pointer"
+            className="chrome-burger inline-flex h-11 w-11 items-center justify-center bg-bone text-ink hover:bg-bone-hover lg:hidden cursor-pointer"
           >
             <Icon name={mobileOpen ? "close" : "menu"} className="h-5 w-5" />
           </motion.button>
