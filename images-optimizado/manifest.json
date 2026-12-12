@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T00:19:58.423Z",
+  "generatedAt": "2026-12-12T00:22:01.450Z",
   "images": {
     "01-corporativo-nielseniq/01-open-space-operaciones": {
       "width": 2000,
@@ -694,6 +694,24 @@
         [
           2000,
           "02-nielseniq-3g-office.avif"
+        ]
+      ]
+    },
+    "alliances/03-oyo-hsbc": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "03-oyo-hsbc-480.avif"
+        ],
+        [
+          960,
+          "03-oyo-hsbc-960.avif"
+        ],
+        [
+          2000,
+          "03-oyo-hsbc.avif"
         ]
       ]
     },
