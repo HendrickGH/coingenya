@@ -178,6 +178,13 @@ collections:
       - { name: name, label: Cliente o Alianza, widget: string }
       - { name: sector, label: Sector, widget: string }
       - { name: scope, label: Alcance Ejecutado, widget: text }
+      - name: image
+        label: Fotografía de Obra (Opcional)
+        widget: object
+        required: false
+        fields:
+          - { name: src, label: Imagen, widget: image }
+          - { name: alt, label: Texto Alternativo, widget: string }
       - { name: order, label: Orden, widget: number, value_type: int, default: 1 }
 
   - name: testimonials
@@ -249,7 +256,7 @@ collections:
             label: Portada Principal
             widget: object
             fields:
-              - { name: eyebrow, label: Kicker Superior, widget: string }
+              - { name: eyebrow, label: Kicker Superior (Opcional), widget: string, required: false }
               - { name: headline, label: Titular Principal (H1), widget: text, hint: "Opcional: usa saltos de línea para forzar renglones y *asteriscos* para destacar palabras en tipografía editorial." }
               - { name: subheadline, label: Subtítulo / Frase Clave (Opcional), widget: text, required: false }
               - { name: primaryCtaLabel, label: Botón Primario, widget: string, required: false }
@@ -263,7 +270,7 @@ collections:
                 fields:
                   - { name: src, label: Imagen, widget: image }
                   - { name: alt, label: Texto Alternativo, widget: string }
-                  - { name: captionLabel, label: Etiqueta Discreta de Obra, widget: string }
+                  - { name: captionLabel, label: Etiqueta Discreta de Obra (Opcional), widget: string, required: false }
           - name: aboutSummary
             label: Resumen Quiénes Somos
             widget: object

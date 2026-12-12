@@ -9,6 +9,7 @@ tsconfig.tsbuildinfo
 # Variables locales
 .env
 .env*.local
+.agents
 
 # Material fuente crudo (solo insumo local para pipeline)
 wetransfer_aire_2026-10-28_1453
