@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T00:54:54.511Z",
+  "generatedAt": "2026-12-12T01:55:06.309Z",
   "images": {
     "01-corporativo-nielseniq/01-open-space-operaciones": {
       "width": 2000,
@@ -403,6 +403,24 @@
         ]
       ]
     },
+    "02-restaurante-el-sabor/11-comedor-privado-muro-verde": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "11-comedor-privado-muro-verde-480.avif"
+        ],
+        [
+          960,
+          "11-comedor-privado-muro-verde-960.avif"
+        ],
+        [
+          2000,
+          "11-comedor-privado-muro-verde.avif"
+        ]
+      ]
+    },
     "03-torre-playa-del-carmen/01-fachada-volumetria-brutalista": {
       "width": 759,
       "height": 1023,
@@ -802,6 +820,42 @@
         [
           1600,
           "04-hero-ingenieria-mep.avif"
+        ]
+      ]
+    },
+    "hero/05-hero-comedor-corporativo-niq": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "05-hero-comedor-corporativo-niq-480.avif"
+        ],
+        [
+          960,
+          "05-hero-comedor-corporativo-niq-960.avif"
+        ],
+        [
+          2000,
+          "05-hero-comedor-corporativo-niq.avif"
+        ]
+      ]
+    },
+    "hero/06-hero-oficina-estaciones-trabajo": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "06-hero-oficina-estaciones-trabajo-480.avif"
+        ],
+        [
+          960,
+          "06-hero-oficina-estaciones-trabajo-960.avif"
+        ],
+        [
+          2000,
+          "06-hero-oficina-estaciones-trabajo.avif"
         ]
       ]
     }
