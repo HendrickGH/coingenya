@@ -108,6 +108,7 @@ const allianceSchema = z.object({
   name: z.string(),
   sector: z.string(),
   scope: z.string(),
+  image: mediaAssetSchema.optional(),
   order: z.number().default(1),
 });
 
@@ -149,7 +150,7 @@ const siteSchema = z.object({
 
 const homeSchema = z.object({
   hero: z.object({
-    eyebrow: z.string(),
+    eyebrow: z.string().optional(),
     headline: z.string(),
     subheadline: z.string().optional(),
     primaryCtaLabel: z.string().optional(),
@@ -160,7 +161,7 @@ const homeSchema = z.object({
     slides: z
       .array(
         mediaAssetSchema.extend({
-          captionLabel: z.string(),
+          captionLabel: z.string().optional(),
         }),
       )
       .default([]),

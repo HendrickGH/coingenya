@@ -16,13 +16,12 @@ import { MaskText } from "@/components/atoms/MaskText";
 import { Photo } from "@/components/atoms/Photo";
 import { Reveal } from "@/components/atoms/Reveal";
 import { Text } from "@/components/atoms/Text";
-import { TextMorph } from "@/components/atoms/TextMorph";
 import { ARCHITECTURAL_EASE, TACTILE_SPRING } from "@/lib/motion/presets";
 import type { HeroSlide, MediaAsset } from "@/types/content";
 
 interface HeroSectionProps {
   variant: "home" | "page";
-  eyebrow: string;
+  eyebrow?: string;
   headline: string;
   subheadline?: string;
   slides?: HeroSlide[];
@@ -80,8 +79,8 @@ export function HeroSection({
   }, [mediaList.length, reduceMotion]);
 
   const isHome = variant === "home";
+  const hasEyebrow = Boolean(eyebrow && eyebrow.trim().length > 0);
   const hasSubheadline = Boolean(subheadline && subheadline.trim().length > 0);
-  const activeCaption = mediaList[activeSlide]?.captionLabel ?? "";
 
   const ctaGroup =
     primaryCtaLabel && primaryCtaHref ? (
@@ -168,11 +167,13 @@ export function HeroSection({
                 : "space-y-6 lg:col-span-8",
             )}
           >
-            <Reveal trigger="mount" variant="left" delay={0.04}>
-              <Text as="p" variant="eyebrow" className="text-brand-sand">
-                {eyebrow}
-              </Text>
-            </Reveal>
+            {hasEyebrow ? (
+              <Reveal trigger="mount" variant="left" delay={0.04}>
+                <Text as="p" variant="eyebrow" className="text-brand-sand">
+                  {eyebrow}
+                </Text>
+              </Reveal>
+            ) : null}
 
             <Heading
               as="h1"
@@ -231,17 +232,9 @@ export function HeroSection({
               {mediaList.length > 1 ? (
                 <Reveal trigger="mount" variant="fade" delay={0.28}>
                   <div
-                    aria-label="Obra destacada en portada"
-                    className="space-y-3 pt-2"
+                    aria-label="Selector de fotografía en portada"
+                    className="pt-2"
                   >
-                    <div className="flex items-center justify-between gap-4 font-display text-xs uppercase tracking-[0.14em] text-white/85">
-                      <TextMorph text={activeCaption} />
-                      <span className="shrink-0 font-editorial italic text-sm normal-case tracking-normal tabular-nums text-brand-champagne">
-                        {String(activeSlide + 1).padStart(2, "0")} /{" "}
-                        {String(mediaList.length).padStart(2, "0")}
-                      </span>
-                    </div>
-
                     <LayoutGroup id={`hero-slide-dots-${heroGroupId}`}>
                       <div className="flex items-center gap-1.5">
                         {mediaList.map((item, idx) => {
@@ -251,7 +244,7 @@ export function HeroSection({
                               key={`${item.src}-${idx}`}
                               type="button"
                               onClick={() => setActiveSlide(idx)}
-                              aria-label={`Mostrar obra ${idx + 1}: ${item.captionLabel || item.alt}`}
+                              aria-label={`Mostrar fotografía ${idx + 1}: ${item.alt}`}
                               className="relative h-1.5 flex-1 overflow-hidden bg-white/20 cursor-pointer"
                             >
                               {selected ? (

@@ -86,13 +86,6 @@ export function ContactHub({
                 body={description}
               />
 
-              <div className="border-l-2 border-brand-bronze bg-canvas p-5 text-sm leading-relaxed text-ink-muted">
-                <strong className="font-display text-xs uppercase tracking-[0.12em] text-brand-navy">
-                  Nota sobre cotización:
-                </strong>{" "}
-                {estimatorNotice}
-              </div>
-
               {!compact && directors && directors.length > 0 ? (
                 <div className="space-y-4 pt-2">
                   <Text variant="label" className="text-brand-navy">

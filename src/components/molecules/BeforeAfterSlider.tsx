@@ -97,6 +97,7 @@ export function BeforeAfterSlider({
   };
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    e.preventDefault();
     stopTeaser();
     setDragging(true);
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -145,16 +146,19 @@ export function BeforeAfterSlider({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
+        onDragStart={(e) => e.preventDefault()}
         className="group relative select-none overflow-hidden rounded-none bg-surface-elevated touch-pan-y cursor-ew-resize"
       >
-        <Photo
-          src={after.src}
-          alt={after.alt}
-          aspect={aspect}
-          sizes={sizes}
-          surface="ink"
-          className="w-full"
-        />
+        <div className="pointer-events-none select-none">
+          <Photo
+            src={after.src}
+            alt={after.alt}
+            aspect={aspect}
+            sizes={sizes}
+            surface="ink"
+            className="w-full"
+          />
+        </div>
 
         <motion.div
           style={{ clipPath }}

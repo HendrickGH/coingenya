@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { buildWhatsAppUrl, normalizeHandle } from "@/lib/whatsapp";
-import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { EditorialText } from "@/components/atoms/EditorialText";
 import { Icon } from "@/components/atoms/Icon";
@@ -88,74 +87,71 @@ export function SiteFooter({ site }: SiteFooterProps) {
           {/* Contacto Directo */}
           <StaggerItem
             variant="pop"
-            className="border-t border-brand-champagne/40 bg-surface-elevated/55 px-6 pt-6 pb-6 md:col-span-3"
+            className="space-y-4 border-t border-white/15 pt-6 md:col-span-3"
           >
-            <div className="space-y-4">
-              <Text variant="label" className="text-brand-champagne">
-                Contacto Directo
-              </Text>
-              <div className="space-y-4 text-sm text-canvas/80">
-                {site.directors.slice(0, 2).map((dir, idx) => (
-                  <div key={`${dir.email}-${idx}`} className="space-y-1">
-                    <p className="font-display font-medium text-white">
-                      {dir.name}
-                    </p>
-                    <div className="flex flex-col text-xs tabular-nums text-canvas/75">
-                      {dir.phone
-                        .split("·")
-                        .map((part) => part.trim())
-                        .filter(Boolean)
-                        .map((phonePart, pIdx) => (
-                          <span
-                            key={`${phonePart}-${pIdx}`}
-                            className="whitespace-nowrap"
-                          >
-                            {phonePart}
-                          </span>
-                        ))}
-                    </div>
-                    <a
-                      href={`mailto:${dir.email}`}
-                      className="inline-block text-xs underline decoration-white/30 underline-offset-4 transition-colors hover:text-brand-champagne"
-                    >
-                      {dir.email}
-                    </a>
+            <Text variant="label" className="text-brand-sand">
+              Contacto Directo
+            </Text>
+            <div className="space-y-4 text-sm text-canvas/80">
+              {site.directors.slice(0, 2).map((dir, idx) => (
+                <div key={`${dir.email}-${idx}`} className="space-y-1">
+                  <p className="font-display font-medium text-white">
+                    {dir.name}
+                  </p>
+                  <div className="flex flex-col text-xs tabular-nums text-canvas/75">
+                    {dir.phone
+                      .split("·")
+                      .map((part) => part.trim())
+                      .filter(Boolean)
+                      .map((phonePart, pIdx) => (
+                        <span
+                          key={`${phonePart}-${pIdx}`}
+                          className="whitespace-nowrap"
+                        >
+                          {phonePart}
+                        </span>
+                      ))}
                   </div>
-                ))}
-                <div className="pt-1">
-                  <Button
-                    href={whatsappUrl}
-                    external
-                    variant="inverse"
-                    size="sm"
-                    arrow
-                    className="w-full sm:w-auto"
+                  <a
+                    href={`mailto:${dir.email}`}
+                    className="inline-block text-xs underline decoration-white/30 underline-offset-4 transition-colors hover:text-brand-champagne"
                   >
-                    WhatsApp Comercial
-                  </Button>
+                    {dir.email}
+                  </a>
                 </div>
-                <div className="flex flex-wrap gap-4 pt-1 text-xs text-canvas/75">
-                  {instagramHandle ? (
-                    <a
-                      href={`https://www.instagram.com/${instagramHandle}/`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-brand-champagne"
-                    >
-                      IG: @{instagramHandle}
-                    </a>
-                  ) : null}
-                  {tiktokHandle ? (
-                    <a
-                      href={`https://www.tiktok.com/@${tiktokHandle}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-brand-champagne"
-                    >
-                      TK: @{tiktokHandle}
-                    </a>
-                  ) : null}
-                </div>
+              ))}
+              <div className="flex items-center gap-4 pt-1">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp de Coingenya"
+                  className="inline-flex min-h-[36px] items-center text-canvas/80 transition-colors hover:text-brand-champagne"
+                >
+                  <Icon name="whatsapp" className="h-4 w-4" />
+                </a>
+                {instagramHandle ? (
+                  <a
+                    href={`https://www.instagram.com/${instagramHandle}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram de Coingenya"
+                    className="inline-flex min-h-[36px] items-center text-canvas/80 transition-colors hover:text-brand-champagne"
+                  >
+                    <Icon name="instagram" className="h-4 w-4" />
+                  </a>
+                ) : null}
+                {tiktokHandle ? (
+                  <a
+                    href={`https://www.tiktok.com/@${tiktokHandle}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="TikTok de Coingenya"
+                    className="inline-flex min-h-[36px] items-center text-canvas/80 transition-colors hover:text-brand-champagne"
+                  >
+                    <Icon name="tiktok" className="h-4 w-4" />
+                  </a>
+                ) : null}
               </div>
             </div>
           </StaggerItem>

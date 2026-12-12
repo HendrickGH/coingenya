@@ -1,7 +1,7 @@
 import { AboutSplitBand } from "@/components/organisms/AboutSplitBand";
 import { AlliancesBand } from "@/components/organisms/AlliancesBand";
 import { CapabilitiesStrip } from "@/components/organisms/CapabilitiesStrip";
-import { ContactHub } from "@/components/organisms/ContactHub";
+import { ContactForm } from "@/components/organisms/ContactForm";
 import { HeroSection } from "@/components/organisms/HeroSection";
 import { ProjectsShowcase } from "@/components/organisms/ProjectsShowcase";
 import type {
@@ -24,7 +24,7 @@ interface LandingTemplateProps {
 
 /**
  * Plantilla concisa de la página principal (`/`): 6 bloques diferenciados
- * (Hero 80svh, Qué hacemos + comparativa 3D/Obra, 4 capacidades tipográficas,
+ * (Hero 80svh, Qué hacemos + comparativa 3D/Obra, Carrusel manual de capacidades,
  * Portafolio destacado, Alianzas y Contacto directo).
  */
 export function LandingTemplate({
@@ -60,7 +60,7 @@ export function LandingTemplate({
         body={sectionsCopy.servicesBody}
         services={services}
         tone="bone"
-        ctaLabel="Ver detalle y alcances"
+        ctaLabel="Conoce nuestros servicios"
         ctaHref="/servicios"
       />
 
@@ -85,7 +85,7 @@ export function LandingTemplate({
         tone="ink"
       />
 
-      <ContactHub
+      <ContactForm
         eyebrow={sectionsCopy.contactEyebrow}
         heading={sectionsCopy.contactHeading}
         description={sectionsCopy.contactBody}
@@ -97,7 +97,6 @@ export function LandingTemplate({
         coverage={site.coverage}
         tone="bone"
         compact
-        defaultTab="estimator"
       />
     </>
   );

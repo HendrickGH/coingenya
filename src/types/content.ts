@@ -67,6 +67,7 @@ export interface AllianceItemData {
   name: string;
   sector: string;
   scope: string;
+  image?: MediaAsset;
   order: number;
 }
 
@@ -111,7 +112,7 @@ export interface SiteConfig {
 }
 
 export interface HeroSlide extends MediaAsset {
-  captionLabel: string;
+  captionLabel?: string;
 }
 
 export interface MetricItem {
@@ -147,7 +148,7 @@ export interface HomeSectionsCopy {
 
 export interface HomePageContent {
   hero: {
-    eyebrow: string;
+    eyebrow?: string;
     headline: string;
     subheadline?: string;
     primaryCtaLabel?: string;

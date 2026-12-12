@@ -69,7 +69,6 @@ export function ContactForm({
   eyebrow,
   heading,
   description,
-  estimatorNotice,
   clientSegments,
   serviceOptions,
   timelineOptions,
@@ -227,16 +226,7 @@ export function ContactForm({
               body={description}
             />
 
-            <Reveal variant="blur-up" delay={0.08}>
-              <div className="border-l-2 border-brand-bronze bg-canvas p-5 text-sm leading-relaxed text-ink-muted">
-                <strong className="font-display text-xs uppercase tracking-[0.12em] text-brand-navy">
-                  Nota sobre cotización:
-                </strong>{" "}
-                {estimatorNotice}
-              </div>
-            </Reveal>
-
-            <div className="border border-bone-line bg-canvas p-5 space-y-3">
+            <div className="border border-bone-line p-5 space-y-3">
               <span className="block font-display text-xs font-semibold uppercase tracking-[0.12em] text-brand-navy">
                 Qué pasa después de enviar
               </span>
