@@ -85,7 +85,7 @@ export function HeroSection({
   const ctaGroup =
     primaryCtaLabel && primaryCtaHref ? (
       <Reveal trigger="mount" variant="pop" delay={0.22}>
-        <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+        <div className="flex flex-col items-start gap-3 sm:flex-row lg:flex-col xl:flex-row">
           <Button href={primaryCtaHref} variant="primary" arrow>
             {primaryCtaLabel}
           </Button>
@@ -177,7 +177,7 @@ export function HeroSection({
 
             <Heading
               as="h1"
-              size={isHome ? "display" : "page"}
+              size="page"
               tone="dark"
               className={cx(
                 "text-white",
@@ -207,7 +207,7 @@ export function HeroSection({
             ) : null}
           </motion.div>
 
-          {hasSubheadline || mediaList.length > 1 ? (
+          {hasSubheadline ? (
             <motion.div
               style={
                 reduceMotion ? undefined : { y: fgRightY, opacity: fgOpacity }
@@ -228,55 +228,6 @@ export function HeroSection({
               ) : null}
 
               {hasSubheadline ? ctaGroup : null}
-
-              {mediaList.length > 1 ? (
-                <Reveal trigger="mount" variant="fade" delay={0.28}>
-                  <div
-                    aria-label="Selector de fotografía en portada"
-                    className="pt-2"
-                  >
-                    <LayoutGroup id={`hero-slide-dots-${heroGroupId}`}>
-                      <div className="flex items-center gap-1.5">
-                        {mediaList.map((item, idx) => {
-                          const selected = idx === activeSlide;
-                          return (
-                            <button
-                              key={`${item.src}-${idx}`}
-                              type="button"
-                              onClick={() => setActiveSlide(idx)}
-                              aria-label={`Mostrar fotografía ${idx + 1}: ${item.alt}`}
-                              className="relative h-1.5 flex-1 overflow-hidden bg-white/20 cursor-pointer"
-                            >
-                              {selected ? (
-                                <>
-                                  <motion.span
-                                    layoutId={`hero-active-slide-bar-${heroGroupId}`}
-                                    transition={TACTILE_SPRING}
-                                    className="absolute inset-0 bg-brand-sand/35"
-                                  />
-                                  {!reduceMotion ? (
-                                    <motion.span
-                                      key={activeSlide}
-                                      initial={{ scaleX: 0 }}
-                                      animate={{ scaleX: 1 }}
-                                      transition={{
-                                        duration: SLIDE_INTERVAL_MS / 1000,
-                                        ease: "linear",
-                                      }}
-                                      style={{ transformOrigin: "left" }}
-                                      className="absolute inset-0 bg-brand-sand"
-                                    />
-                                  ) : null}
-                                </>
-                              ) : null}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </LayoutGroup>
-                  </div>
-                </Reveal>
-              ) : null}
             </motion.div>
           ) : null}
         </div>

@@ -163,10 +163,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
       >
       {/* Franja superior institucional */}
       <div className="chrome-topbar relative isolate text-canvas">
-        <Container className="flex h-10 items-center justify-between font-display text-xs tracking-[0.12em]">
-          <span className="truncate uppercase text-brand-champagne">
-            {site.tagline}
-          </span>
+        <Container className="flex h-10 items-center justify-end font-display text-xs tracking-[0.12em]">
           <div className="hidden items-center gap-6 sm:flex">
             {primaryPhone ? (
               <a
