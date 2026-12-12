@@ -2,5 +2,9 @@
   "name": "NielsenIQ & 3g Office",
   "sector": "Corporativo Global",
   "scope": "Remodelación integral de oficinas corporativas, amenidades, adecuaciones nocturnas y mantenimiento de instalaciones.",
+  "image": {
+    "src": "/images/catalog/alliances/02-nielseniq-3g-office.avif",
+    "alt": "Oficinas corporativas NielsenIQ ejecutadas por Coingenya"
+  },
   "order": 2
 }

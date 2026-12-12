@@ -2,5 +2,9 @@
   "name": "OYO Rooms & HSBC",
   "sector": "Hospitality & Banca Retail",
   "scope": "Adecuación hotelera y habilitación de sucursales de banca retail bajo calendarios críticos multi-sitio.",
+  "image": {
+    "src": "/images/catalog/02-restaurante-el-sabor/01-muro-verde-terraza-piedra-comparativa.avif",
+    "alt": "Adecuación comercial y hospitality ejecutada llave en mano"
+  },
   "order": 3
 }

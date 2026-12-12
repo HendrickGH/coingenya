@@ -2,5 +2,9 @@
   "name": "Sinohydro y SOBSE CDMX",
   "sector": "Infraestructura & Vivienda",
   "scope": "Reconstrucción habitacional, control físico-financiero de estimaciones y cierre técnico documental.",
+  "image": {
+    "src": "/images/catalog/alliances/04-sinohydro-sobse.avif",
+    "alt": "Obra de infraestructura y vivienda multifamiliar"
+  },
   "order": 4
 }

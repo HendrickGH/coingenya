@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:38:09.196Z",
+  "generatedAt": "2026-12-12T00:17:18.892Z",
   "images": {
     "01-corporativo-nielseniq/01-open-space-operaciones": {
       "width": 1600,
@@ -181,6 +181,20 @@
         ]
       ]
     },
+    "02-restaurante-el-sabor/01-muro-verde-terraza-piedra-comparativa": {
+      "width": 1024,
+      "height": 768,
+      "variants": [
+        [
+          480,
+          "01-muro-verde-terraza-piedra-comparativa-480.avif"
+        ],
+        [
+          1024,
+          "01-muro-verde-terraza-piedra-comparativa.avif"
+        ]
+      ]
+    },
     "02-restaurante-el-sabor/01-muro-verde-terraza-piedra": {
       "width": 2000,
       "height": 1500,
@@ -214,6 +228,20 @@
         [
           2000,
           "02-comedor-privado-jardin.avif"
+        ]
+      ]
+    },
+    "02-restaurante-el-sabor/03-render-patio-doble-altura-comparativa": {
+      "width": 1024,
+      "height": 768,
+      "variants": [
+        [
+          480,
+          "03-render-patio-doble-altura-comparativa-480.avif"
+        ],
+        [
+          1024,
+          "03-render-patio-doble-altura-comparativa.avif"
         ]
       ]
     },
@@ -307,6 +335,20 @@
         ]
       ]
     },
+    "02-restaurante-el-sabor/08-render-salon-interior-16x9": {
+      "width": 1024,
+      "height": 576,
+      "variants": [
+        [
+          480,
+          "08-render-salon-interior-16x9-480.avif"
+        ],
+        [
+          1024,
+          "08-render-salon-interior-16x9.avif"
+        ]
+      ]
+    },
     "02-restaurante-el-sabor/08-render-salon-interior": {
       "width": 1600,
       "height": 1099,
@@ -376,15 +418,15 @@
       ]
     },
     "03-torre-playa-del-carmen/02-elevacion-nocturna-biofilia": {
-      "width": 729,
-      "height": 1019,
+      "width": 1024,
+      "height": 768,
       "variants": [
         [
-          343,
+          480,
           "02-elevacion-nocturna-biofilia-480.avif"
         ],
         [
-          729,
+          1024,
           "02-elevacion-nocturna-biofilia.avif"
         ]
       ]
@@ -616,6 +658,60 @@
         [
           2000,
           "06-montaje-mobiliario-obra.avif"
+        ]
+      ]
+    },
+    "alliances/01-abilia-haus-pedregal": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "01-abilia-haus-pedregal-480.avif"
+        ],
+        [
+          960,
+          "01-abilia-haus-pedregal-960.avif"
+        ],
+        [
+          2000,
+          "01-abilia-haus-pedregal.avif"
+        ]
+      ]
+    },
+    "alliances/02-nielseniq-3g-office": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "02-nielseniq-3g-office-480.avif"
+        ],
+        [
+          960,
+          "02-nielseniq-3g-office-960.avif"
+        ],
+        [
+          2000,
+          "02-nielseniq-3g-office.avif"
+        ]
+      ]
+    },
+    "alliances/04-sinohydro-sobse": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "04-sinohydro-sobse-480.avif"
+        ],
+        [
+          960,
+          "04-sinohydro-sobse-960.avif"
+        ],
+        [
+          2000,
+          "04-sinohydro-sobse.avif"
         ]
       ]
     },

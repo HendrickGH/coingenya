@@ -1,30 +1,24 @@
 {
   "hero": {
-    "eyebrow": "Construcción · Ingeniería · Arquitectura",
     "headline": "Diseñamos para *construir*,\npresupuestamos para *decidir*,\ngestionamos para *cumplir*.",
     "primaryCtaLabel": "Explorar Portafolio",
     "primaryCtaHref": "/proyectos",
-    "proofLine": "CDMX y Área Metropolitana · Corporativo, Comercial y Residencial · Llave en Mano",
     "slides": [
       {
         "src": "/images/catalog/hero/01-hero-corporativo-nielsen.avif",
-        "alt": "Planta operativa corporativa ejecutada por Coingenya para NielsenIQ",
-        "captionLabel": "Corporativo · NielsenIQ"
+        "alt": "Planta operativa corporativa ejecutada por Coingenya para NielsenIQ"
       },
       {
         "src": "/images/catalog/hero/02-hero-biofilia-sabor.avif",
-        "alt": "Patio central comercial con muro verde monumental y piedra volcánica",
-        "captionLabel": "Comercial & Biofilia · El Sabor"
+        "alt": "Patio central comercial con muro verde monumental y piedra volcánica"
       },
       {
         "src": "/images/catalog/hero/03-hero-residencial-granito.avif",
-        "alt": "Cocina residencial integral con península de granito y carpintería especializada",
-        "captionLabel": "Residencial Alta Gama · Interiores"
+        "alt": "Cocina residencial integral con península de granito y carpintería especializada"
       },
       {
         "src": "/images/catalog/hero/04-hero-ingenieria-mep.avif",
-        "alt": "Ductería espiral galvanizada y coordinación MEP visible en plafón corporativo",
-        "captionLabel": "Ingeniería MEP · Climatización"
+        "alt": "Ductería espiral galvanizada y coordinación MEP visible en plafón corporativo"
       }
     ]
   },
@@ -36,11 +30,11 @@
     "ctaLabel": "Cómo trabaja la firma",
     "ctaHref": "/nosotros",
     "leftImage": {
-      "src": "/images/catalog/02-restaurante-el-sabor/03-render-patio-doble-altura.avif",
+      "src": "/images/catalog/02-restaurante-el-sabor/03-render-patio-doble-altura-comparativa.avif",
       "alt": "Visualización digital previa en fase de preconstrucción y diseño"
     },
     "rightImage": {
-      "src": "/images/catalog/02-restaurante-el-sabor/01-muro-verde-terraza-piedra.avif",
+      "src": "/images/catalog/02-restaurante-el-sabor/01-muro-verde-terraza-piedra-comparativa.avif",
       "alt": "Obra física ejecutada con muro verde y acabados en piedra volcánica"
     }
   },

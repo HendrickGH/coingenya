@@ -2,5 +2,9 @@
   "name": "Abilia & Haus Pedregal",
   "sector": "Desarrollo Residencial Triple A",
   "scope": "Proyectos ejecutivos, preconstrucción y supervisión técnica en desarrollos residenciales verticales de alto nivel.",
+  "image": {
+    "src": "/images/catalog/alliances/01-abilia-haus-pedregal.avif",
+    "alt": "Desarrollo residencial vertical de alto nivel con fachada biofílica"
+  },
   "order": 1
 }
