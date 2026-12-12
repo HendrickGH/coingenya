@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T00:36:01.104Z",
+  "generatedAt": "2026-12-12T00:54:54.511Z",
   "images": {
     "01-corporativo-nielseniq/01-open-space-operaciones": {
       "width": 2000,
@@ -265,7 +265,7 @@
     },
     "02-restaurante-el-sabor/04-salon-principal-comercial": {
       "width": 2000,
-      "height": 1500,
+      "height": 1125,
       "variants": [
         [
           480,
