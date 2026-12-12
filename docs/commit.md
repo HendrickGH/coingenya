@@ -12,6 +12,7 @@ Cada commit debe representar **una sola unidad lógica coherente y verificable**
 2. **No dividir por tipo de archivo sin sentido funcional:** Evita commits separados de "solo tipos" o "solo estilos" si no aportan una unidad completa; mantén tipos, tests/validadores y documentación asociados al cambio que explican.
 3. **Prohibida la atribución de IA:** Nunca agregues `Co-Authored-By:` ni referencias a asistentes de IA en los mensajes de commit.
 4. **Tamaño saludable de revisión:** Procura mantener cada commit o slice de PR debajo de ~400 líneas de código editado (excluyendo archivos generados como `pnpm-lock.yaml` o `variants.generated.json`).
+5. **Registro inmediato tras cada cambio:** Cada cambio completado y verificado —por mínimo que sea (contenido JSON, imágenes optimizadas, documentación o ajustes puntuales)— debe commitearse de inmediato antes de pasar a otra tarea, evitando acumular archivos sin commitear en el working tree.
 
 ---
 
