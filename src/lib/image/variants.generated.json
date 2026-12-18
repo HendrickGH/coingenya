@@ -521,6 +521,90 @@
       "06-montaje-mobiliario-obra.avif"
     ]
   ],
+  "06-hsbc/01-fachada-sucursal-plaza-comercial": [
+    [
+      480,
+      "01-fachada-sucursal-plaza-comercial-480.avif"
+    ],
+    [
+      960,
+      "01-fachada-sucursal-plaza-comercial-960.avif"
+    ],
+    [
+      2000,
+      "01-fachada-sucursal-plaza-comercial.avif"
+    ]
+  ],
+  "06-hsbc/02-interior-doble-altura-cajas": [
+    [
+      480,
+      "02-interior-doble-altura-cajas-480.avif"
+    ],
+    [
+      960,
+      "02-interior-doble-altura-cajas-960.avif"
+    ],
+    [
+      2000,
+      "02-interior-doble-altura-cajas.avif"
+    ]
+  ],
+  "06-hsbc/03-area-atencion-ejecutivos": [
+    [
+      480,
+      "03-area-atencion-ejecutivos-480.avif"
+    ],
+    [
+      960,
+      "03-area-atencion-ejecutivos-960.avif"
+    ],
+    [
+      2000,
+      "03-area-atencion-ejecutivos.avif"
+    ]
+  ],
+  "06-hsbc/04-fachada-exterior-teja": [
+    [
+      480,
+      "04-fachada-exterior-teja-480.avif"
+    ],
+    [
+      960,
+      "04-fachada-exterior-teja-960.avif"
+    ],
+    [
+      2000,
+      "04-fachada-exterior-teja.avif"
+    ]
+  ],
+  "06-hsbc/05-fachada-exterior-esquina": [
+    [
+      480,
+      "05-fachada-exterior-esquina-480.avif"
+    ],
+    [
+      960,
+      "05-fachada-exterior-esquina-960.avif"
+    ],
+    [
+      2000,
+      "05-fachada-exterior-esquina.avif"
+    ]
+  ],
+  "06-hsbc/06-sala-juntas-corporativa": [
+    [
+      480,
+      "06-sala-juntas-corporativa-480.avif"
+    ],
+    [
+      960,
+      "06-sala-juntas-corporativa-960.avif"
+    ],
+    [
+      2000,
+      "06-sala-juntas-corporativa.avif"
+    ]
+  ],
   "alliances/01-abilia-haus-pedregal": [
     [
       480,
@@ -549,18 +633,18 @@
       "02-nielseniq-3g-office.avif"
     ]
   ],
-  "alliances/03-oyo-hsbc": [
+  "alliances/03-oyo-rooms": [
     [
       480,
-      "03-oyo-hsbc-480.avif"
+      "03-oyo-rooms-480.avif"
     ],
     [
       960,
-      "03-oyo-hsbc-960.avif"
+      "03-oyo-rooms-960.avif"
     ],
     [
       2000,
-      "03-oyo-hsbc.avif"
+      "03-oyo-rooms.avif"
     ]
   ],
   "alliances/04-sinohydro-sobse": [
@@ -575,6 +659,20 @@
     [
       2000,
       "04-sinohydro-sobse.avif"
+    ]
+  ],
+  "alliances/05-hsbc": [
+    [
+      480,
+      "05-hsbc-480.avif"
+    ],
+    [
+      960,
+      "05-hsbc-960.avif"
+    ],
+    [
+      2000,
+      "05-hsbc.avif"
     ]
   ],
   "hero/01-hero-corporativo-nielsen": [

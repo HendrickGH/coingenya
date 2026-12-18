@@ -1,0 +1,10 @@
+{
+  "name": "OYO Rooms",
+  "sector": "Hospitality",
+  "scope": "Adecuación hotelera y espacios de hospitalidad ejecutados bajo calendarios críticos multi-sitio.",
+  "image": {
+    "src": "/images/catalog/alliances/03-oyo-rooms.avif",
+    "alt": "Adecuación comercial y hospitality ejecutada llave en mano"
+  },
+  "order": 3
+}

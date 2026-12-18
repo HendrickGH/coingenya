@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T01:55:06.309Z",
+  "generatedAt": "2026-12-18T23:54:35.473Z",
   "images": {
     "01-corporativo-nielseniq/01-open-space-operaciones": {
       "width": 2000,
@@ -679,6 +679,114 @@
         ]
       ]
     },
+    "06-hsbc/01-fachada-sucursal-plaza-comercial": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "01-fachada-sucursal-plaza-comercial-480.avif"
+        ],
+        [
+          960,
+          "01-fachada-sucursal-plaza-comercial-960.avif"
+        ],
+        [
+          2000,
+          "01-fachada-sucursal-plaza-comercial.avif"
+        ]
+      ]
+    },
+    "06-hsbc/02-interior-doble-altura-cajas": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "02-interior-doble-altura-cajas-480.avif"
+        ],
+        [
+          960,
+          "02-interior-doble-altura-cajas-960.avif"
+        ],
+        [
+          2000,
+          "02-interior-doble-altura-cajas.avif"
+        ]
+      ]
+    },
+    "06-hsbc/03-area-atencion-ejecutivos": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "03-area-atencion-ejecutivos-480.avif"
+        ],
+        [
+          960,
+          "03-area-atencion-ejecutivos-960.avif"
+        ],
+        [
+          2000,
+          "03-area-atencion-ejecutivos.avif"
+        ]
+      ]
+    },
+    "06-hsbc/04-fachada-exterior-teja": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "04-fachada-exterior-teja-480.avif"
+        ],
+        [
+          960,
+          "04-fachada-exterior-teja-960.avif"
+        ],
+        [
+          2000,
+          "04-fachada-exterior-teja.avif"
+        ]
+      ]
+    },
+    "06-hsbc/05-fachada-exterior-esquina": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "05-fachada-exterior-esquina-480.avif"
+        ],
+        [
+          960,
+          "05-fachada-exterior-esquina-960.avif"
+        ],
+        [
+          2000,
+          "05-fachada-exterior-esquina.avif"
+        ]
+      ]
+    },
+    "06-hsbc/06-sala-juntas-corporativa": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "06-sala-juntas-corporativa-480.avif"
+        ],
+        [
+          960,
+          "06-sala-juntas-corporativa-960.avif"
+        ],
+        [
+          2000,
+          "06-sala-juntas-corporativa.avif"
+        ]
+      ]
+    },
     "alliances/01-abilia-haus-pedregal": {
       "width": 2000,
       "height": 1125,
@@ -715,21 +823,21 @@
         ]
       ]
     },
-    "alliances/03-oyo-hsbc": {
+    "alliances/03-oyo-rooms": {
       "width": 2000,
       "height": 1125,
       "variants": [
         [
           480,
-          "03-oyo-hsbc-480.avif"
+          "03-oyo-rooms-480.avif"
         ],
         [
           960,
-          "03-oyo-hsbc-960.avif"
+          "03-oyo-rooms-960.avif"
         ],
         [
           2000,
-          "03-oyo-hsbc.avif"
+          "03-oyo-rooms.avif"
         ]
       ]
     },
@@ -748,6 +856,24 @@
         [
           2000,
           "04-sinohydro-sobse.avif"
+        ]
+      ]
+    },
+    "alliances/05-hsbc": {
+      "width": 2000,
+      "height": 1125,
+      "variants": [
+        [
+          480,
+          "05-hsbc-480.avif"
+        ],
+        [
+          960,
+          "05-hsbc-960.avif"
+        ],
+        [
+          2000,
+          "05-hsbc.avif"
         ]
       ]
     },

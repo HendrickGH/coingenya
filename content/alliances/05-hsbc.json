@@ -1,0 +1,10 @@
+{
+  "name": "HSBC",
+  "sector": "Banca Retail",
+  "scope": "Adecuación y habilitación integral de sucursales bancarias bajo estándares corporativos y calendarios críticos multi-sitio.",
+  "image": {
+    "src": "/images/catalog/alliances/05-hsbc.avif",
+    "alt": "Fachada acristalada de sucursal bancaria HSBC en plaza comercial"
+  },
+  "order": 5
+}
