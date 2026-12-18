@@ -31,13 +31,14 @@ import type { SiteConfig } from "@/types/content";
 
 interface SiteHeaderProps {
   site: SiteConfig;
+  estimatorNotice?: string;
 }
 
 /**
  * Cabecera principal smart-sticky con subrayado compartido (`layoutId`), drawer móvil
  * Origin-aware cerrable por Swipe to dismiss y medición dinámica de altura.
  */
-export function SiteHeader({ site }: SiteHeaderProps) {
+export function SiteHeader({ site, estimatorNotice }: SiteHeaderProps) {
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
   const headerRef = useRef<HTMLElement>(null);
@@ -367,6 +368,7 @@ export function SiteHeader({ site }: SiteHeaderProps) {
         open={estimatorOpen}
         onClose={() => setEstimatorOpen(false)}
         whatsappNumber={site.whatsappNumber}
+        estimatorNotice={estimatorNotice}
       />
     </>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader, Space_Grotesk } from "next/font/google";
 import { SiteChrome } from "@/components/templates/SiteChrome";
-import { getSiteConfig } from "@/lib/content";
+import { getContactContent, getSiteConfig } from "@/lib/content";
 import { stripEditorialMarkup } from "@/lib/typography/editorial-spans";
 import { normalizeHandle } from "@/lib/whatsapp";
 import "./globals.css";
@@ -72,6 +72,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const site = getSiteConfig();
+  const contact = getContactContent();
   const instagramSlug = normalizeHandle(site.instagramHandle);
   const tiktokSlug = normalizeHandle(site.tiktokHandle);
   const sameAs = [
@@ -104,7 +105,9 @@ export default function RootLayout({
           Saltar al contenido principal
         </a>
 
-        <SiteChrome site={site}>{children}</SiteChrome>
+        <SiteChrome site={site} estimatorNotice={contact.estimatorNotice}>
+          {children}
+        </SiteChrome>
 
         <script
           type="application/ld+json"

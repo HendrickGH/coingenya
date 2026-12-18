@@ -9,17 +9,24 @@ import { cx } from "@/lib/cx";
 import { sendEstimatorEmail } from "@/lib/email/emailjs";
 import {
   ACCESS_LOGISTICS_OPTIONS,
+  BUDGET_STATUS_OPTIONS,
   COINGENYA_CONFIG,
+  DESIGN_PHASE_ORDER,
   FINISH_GRADE_OPTIONS,
   GEOTECH_ZONE_LABELS,
   INITIAL_QUOTE_STATE,
+  PERCENTAGE_EXTRA_ORDER,
   PLANS_STATUS_OPTIONS,
   SECTOR_OPTIONS,
   SITE_CONDITION_OPTIONS,
   TENURE_OPTIONS,
   TIMELINE_OPTIONS,
   URGENCY_OPTIONS,
+  getDefaultVariantForSubtype,
+  getFinishGradeLabel,
   getFirstSubtypeForSector,
+  isDesignPhaseId,
+  resolveBasePricing,
 } from "@/lib/estimator/config";
 import {
   buildEmailJSPayload,
@@ -32,6 +39,7 @@ import type {
   EstimateOutput,
   EstimatorStep,
   ExtraServiceId,
+  ProjectSubtypeId,
   QuoteFormState,
 } from "@/lib/estimator/types";
 
@@ -70,7 +78,16 @@ export function EstimatorWizard({
   const [state, setState] = useState<QuoteFormState>(INITIAL_QUOTE_STATE);
   const [errors, setErrors] = useState<string[]>([]);
   const [result, setResult] = useState<EstimateOutput | null>(null);
-  const [emailStatus, setEmailStatus] = useState<"idle" | "sent" | "skipped">("idle");
+  const [emailStatus, setEmailStatus] = useState<"idle" | "sent" | "skipped">(
+    "idle",
+  );
+
+  const subtypeCfg = COINGENYA_CONFIG.subtypes[state.subtype];
+  const usesGrades = subtypeCfg.pricingMode === "grades";
+  const activeEngineeringGrade = usesGrades
+    ? state.finishGrade
+    : state.engineeringGrade;
+  const hasSelectedDesignPhase = state.extras.some(isDesignPhaseId);
 
   const filteredSubtypes = useMemo(
     () =>
@@ -85,6 +102,11 @@ export function EstimatorWizard({
     [state.municipalityKey],
   );
 
+  const resolvedPricing = useMemo(
+    () => resolveBasePricing(state),
+    [state],
+  );
+
   const progressPct = result ? 100 : state.currentStep * 20;
 
   const updateField = <K extends keyof QuoteFormState>(
@@ -96,11 +118,22 @@ export function EstimatorWizard({
   };
 
   const handleSectorChange = (sector: QuoteFormState["sector"]) => {
+    const nextSubtype = getFirstSubtypeForSector(sector);
     setErrors([]);
     setState((prev) => ({
       ...prev,
       sector,
-      subtype: getFirstSubtypeForSector(sector),
+      subtype: nextSubtype,
+      subtypeVariant: getDefaultVariantForSubtype(nextSubtype),
+    }));
+  };
+
+  const handleSubtypeChange = (subtype: ProjectSubtypeId) => {
+    setErrors([]);
+    setState((prev) => ({
+      ...prev,
+      subtype,
+      subtypeVariant: getDefaultVariantForSubtype(subtype),
     }));
   };
 
@@ -167,6 +200,11 @@ export function EstimatorWizard({
     mode === "modal"
       ? "bg-canvas"
       : "border border-bone-line bg-canvas p-6 sm:p-8 lg:p-10";
+
+  const hasLocationAdjustment =
+    result &&
+    (result.detectedZone === "EDOMEX_CONURBADO" ||
+      result.breakdown.geotechAdjustment > 0);
 
   return (
     <div className={shellClass} id={`estimator-${uid}`}>
@@ -235,7 +273,7 @@ export function EstimatorWizard({
                 Inversión Paramétrica Referencial
               </span>
               <span className="border border-canvas/20 px-2.5 py-1 font-display text-xs uppercase tracking-[0.12em] text-brand-champagne">
-                Rango −20% / +25%
+                Rango −15% / +15% · Con IVA
               </span>
             </div>
 
@@ -243,13 +281,23 @@ export function EstimatorWizard({
               className="mt-4 font-display text-3xl font-medium tracking-tight tabular-nums sm:text-4xl"
               data-result-range
             >
-              {formatCurrencyMXN(result.rangeMin)} – {formatCurrencyMXN(result.rangeMax)} MXN
+              {formatCurrencyMXN(result.rangeMin)} –{" "}
+              {formatCurrencyMXN(result.rangeMax)} MXN
             </div>
+
+            <p className="mt-2 text-xs text-canvas/80 tabular-nums">
+              Equivalente sin IVA:{" "}
+              {formatCurrencyMXN(result.rangeMinSinIva)} –{" "}
+              {formatCurrencyMXN(result.rangeMaxSinIva)} MXN
+            </p>
 
             <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2 border-t border-canvas/15 pt-4 text-sm text-canvas/85">
               <span>
                 Plazo estimado:{" "}
-                <strong className="font-medium text-canvas tabular-nums" data-result-weeks>
+                <strong
+                  className="font-medium text-canvas tabular-nums"
+                  data-result-weeks
+                >
                   {result.estimatedWeeks} semanas
                 </strong>
               </span>
@@ -275,43 +323,133 @@ export function EstimatorWizard({
             </Text>
             <dl className="divide-y divide-bone-line border border-bone-line bg-bone/50 text-sm">
               <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-                <dt className="text-ink-muted">Construcción base ({state.areaM2} m²)</dt>
-                <dd className="font-medium text-ink tabular-nums">
+                <dt className="text-ink-muted">
+                  Construcción base ({state.areaM2} m² ×{" "}
+                  <span className="tabular-nums">
+                    {formatCurrencyMXN(result.appliedUnitRateM2)}/m²
+                  </span>
+                  )
+                </dt>
+                <dd className="shrink-0 font-medium text-ink tabular-nums">
                   {formatCurrencyMXN(result.breakdown.baseConstruction)}
                 </dd>
               </div>
+
+              {hasLocationAdjustment ? (
+                result.detectedZone === "EDOMEX_CONURBADO" ? (
+                  <div className="flex items-center justify-between gap-4 px-4 py-2.5">
+                    <dt className="text-ink-muted">
+                      Ajuste regional Edomex (+1% general)
+                    </dt>
+                    <dd className="shrink-0 font-medium text-ink tabular-nums">
+                      {formatCurrencyMXN(result.breakdown.edomexAdjustment)}
+                    </dd>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between gap-4 px-4 py-2.5">
+                    <dt className="text-ink-muted">
+                      Ajuste geotécnico CDMX (peso estructural{" "}
+                      <span className="tabular-nums">
+                        {Math.round(result.structuralWeightApplied * 100)}%
+                      </span>
+                      )
+                    </dt>
+                    <dd className="shrink-0 font-medium text-ink tabular-nums">
+                      {formatCurrencyMXN(result.breakdown.geotechAdjustment)}
+                    </dd>
+                  </div>
+                )
+              ) : null}
+
               <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-                <dt className="text-ink-muted">Ajuste geotécnico y cimentación</dt>
-                <dd className="font-medium text-ink tabular-nums">
-                  {formatCurrencyMXN(result.breakdown.geotechAdjustment)}
+                <dt className="text-ink-muted">
+                  {result.hasSiteDifficultyCap
+                    ? "Sitio (+8% único) y logística"
+                    : "Logística de acceso"}
+                </dt>
+                <dd className="shrink-0 font-medium text-ink tabular-nums">
+                  {formatCurrencyMXN(
+                    result.breakdown.siteAndLogisticsAdjustment,
+                  )}
                 </dd>
               </div>
-              <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-                <dt className="text-ink-muted">Niveles, sitio, logística y gama</dt>
-                <dd className="font-medium text-ink tabular-nums">
-                  {formatCurrencyMXN(result.breakdown.complexityAndAccess)}
+
+              {result.breakdown.designPhasesTotal > 0 ? (
+                <div className="flex items-center justify-between gap-4 px-4 py-2.5">
+                  <dt className="text-ink-muted">
+                    Diseño e ingenierías (
+                    {result.effectiveEngineeringGrade
+                      ? getFinishGradeLabel(result.effectiveEngineeringGrade)
+                      : ""}
+                    )
+                  </dt>
+                  <dd className="shrink-0 font-medium text-ink tabular-nums">
+                    {formatCurrencyMXN(result.breakdown.designPhasesTotal)}
+                  </dd>
+                </div>
+              ) : null}
+
+              {result.breakdown.percentageExtrasTotal > 0 ? (
+                <div className="flex items-center justify-between gap-4 px-4 py-2.5">
+                  <dt className="text-ink-muted">
+                    Permisos, DRO e instalaciones especiales
+                  </dt>
+                  <dd className="shrink-0 font-medium text-ink tabular-nums">
+                    {formatCurrencyMXN(result.breakdown.percentageExtrasTotal)}
+                  </dd>
+                </div>
+              ) : null}
+
+              {state.urgency === "fast_track" ? (
+                <div className="flex items-center justify-between gap-4 px-4 py-2.5">
+                  <dt className="text-ink-muted">
+                    Fast-Track (−20% en plazo · 0% recargo)
+                  </dt>
+                  <dd className="shrink-0 font-medium text-ink tabular-nums">
+                    {formatCurrencyMXN(result.breakdown.urgencyAdjustment)}
+                  </dd>
+                </div>
+              ) : null}
+
+              <div className="flex items-center justify-between gap-4 bg-canvas px-4 py-2.5">
+                <dt className="text-ink">Subtotal sin IVA</dt>
+                <dd className="shrink-0 font-medium text-ink tabular-nums">
+                  {formatCurrencyMXN(result.subtotalBeforeIva)} MXN
                 </dd>
               </div>
-              <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-                <dt className="text-ink-muted">Pre-construcción e instalaciones</dt>
-                <dd className="font-medium text-ink tabular-nums">
-                  {formatCurrencyMXN(result.breakdown.extrasTotal)}
+
+              <div className="flex items-center justify-between gap-4 bg-canvas px-4 py-2.5">
+                <dt className="text-ink-muted">IVA (16%)</dt>
+                <dd className="shrink-0 font-medium text-ink tabular-nums">
+                  {formatCurrencyMXN(result.ivaAmount)} MXN
                 </dd>
               </div>
-              <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-                <dt className="text-ink-muted">Ajuste por plazo Fast-Track</dt>
-                <dd className="font-medium text-ink tabular-nums">
-                  {formatCurrencyMXN(result.breakdown.urgencyAdjustment)}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-4 bg-canvas px-4 py-2.5 font-medium">
-                <dt className="text-brand-navy">Punto medio paramétrico (Beta)</dt>
-                <dd className="text-brand-navy tabular-nums">
-                  {formatCurrencyMXN(result.baseMidpoint)} MXN
+
+              <div className="flex items-center justify-between gap-4 bg-bone px-4 py-3 font-medium">
+                <dt className="text-brand-navy">
+                  Total estimado con IVA (punto medio)
+                </dt>
+                <dd className="shrink-0 text-brand-navy tabular-nums">
+                  {formatCurrencyMXN(result.totalWithIva)} MXN
                 </dd>
               </div>
             </dl>
           </div>
+
+          {result.ivaExemptionNote ? (
+            <div className="border-l-2 border-brand-navy bg-brand-navy-soft/45 p-4 text-xs leading-relaxed text-ink">
+              {result.ivaExemptionNote}
+            </div>
+          ) : null}
+
+          {result.scopeDisclaimer ? (
+            <div className="border-l-2 border-brand-bronze bg-bone p-4 text-xs leading-relaxed text-ink">
+              <strong className="font-display uppercase tracking-[0.1em] text-brand-navy">
+                Alcance de la tarifa:
+              </strong>{" "}
+              {result.scopeDisclaimer}
+            </div>
+          ) : null}
 
           {/* Nota transparente Beta */}
           <div className="border-l-2 border-brand-bronze bg-bone p-4 text-sm leading-relaxed text-ink-muted">
@@ -319,7 +457,7 @@ export function EstimatorWizard({
               Alcance preliminar (Versión Beta):
             </strong>{" "}
             {estimatorNotice ??
-              "Este cálculo sirve como filtro inicial de viabilidad e inversión; el presupuesto cerrado se emite tras visita técnica, levantamiento y revisión estructural en oficina."}
+              "Este cálculo sirve como filtro inicial de viabilidad e inversión (−15% / +15% + 16% IVA); el presupuesto cerrado se emite tras visita técnica, levantamiento y revisión estructural en oficina."}
             {emailStatus === "sent" ? (
               <span className="mt-2 block text-xs font-medium text-brand-navy">
                 Copia registrada para revisión de dirección técnica.
@@ -328,11 +466,7 @@ export function EstimatorWizard({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Button
-              href={result.whatsappUrl}
-              external
-              variant="primary"
-            >
+            <Button href={result.whatsappUrl} external variant="primary">
               <Icon name="whatsapp" className="h-4 w-4" />
               Solicitar revisión técnica por WhatsApp
             </Button>
@@ -350,7 +484,10 @@ export function EstimatorWizard({
               initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: "easeOut" }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.2,
+                ease: "easeOut",
+              }}
               className="space-y-6"
             >
               {state.currentStep === 1 ? (
@@ -359,7 +496,11 @@ export function EstimatorWizard({
                     1. Selecciona el sector y tipo de intervención
                   </legend>
 
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3" role="radiogroup" aria-label="Sector de construcción">
+                  <div
+                    className="grid grid-cols-1 gap-2 sm:grid-cols-3"
+                    role="radiogroup"
+                    aria-label="Sector de construcción"
+                  >
                     {SECTOR_OPTIONS.map((item) => {
                       const active = state.sector === item.id;
                       return (
@@ -396,7 +537,7 @@ export function EstimatorWizard({
                           type="button"
                           role="radio"
                           aria-checked={active}
-                          onClick={() => updateField("subtype", sub.id)}
+                          onClick={() => handleSubtypeChange(sub.id)}
                           className={cx(
                             "flex min-h-[84px] cursor-pointer items-start gap-3 border p-4 text-left transition-colors",
                             active
@@ -423,6 +564,70 @@ export function EstimatorWizard({
                       );
                     })}
                   </div>
+
+                  <AnimatePresence initial={false}>
+                    {subtypeCfg.pricingMode === "variants" ? (
+                      <motion.div
+                        key={subtypeCfg.id}
+                        initial={
+                          prefersReducedMotion ? false : { opacity: 0, y: 6 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={
+                          prefersReducedMotion
+                            ? undefined
+                            : { opacity: 0, y: -6 }
+                        }
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.18,
+                        }}
+                        className="space-y-3 border-t border-bone-line pt-5"
+                      >
+                        <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
+                          Modalidad de obra *
+                        </span>
+                        <div
+                          className="grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+                          role="radiogroup"
+                          aria-label="Modalidad de obra"
+                        >
+                          {subtypeCfg.variants.map((variant) => {
+                            const active = state.subtypeVariant === variant.id;
+                            return (
+                              <button
+                                key={variant.id}
+                                type="button"
+                                role="radio"
+                                aria-checked={active}
+                                onClick={() =>
+                                  updateField("subtypeVariant", variant.id)
+                                }
+                                className={cx(
+                                  "flex min-h-[68px] cursor-pointer flex-col justify-start border p-3.5 text-left transition-colors",
+                                  active
+                                    ? "border-brand-navy bg-brand-navy-soft/45"
+                                    : "border-bone-line bg-canvas hover:border-brand-navy/40",
+                                )}
+                              >
+                                <span className="font-display text-xs font-semibold text-ink">
+                                  {variant.label}
+                                </span>
+                                <span className="mt-1 text-xs leading-relaxed text-ink-muted">
+                                  {variant.description}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
+
+                  {resolvedPricing.scopeDisclaimer ? (
+                    <div className="border-l-2 border-brand-bronze bg-bone px-4 py-3 text-xs leading-relaxed text-ink">
+                      {resolvedPricing.scopeDisclaimer}
+                    </div>
+                  ) : null}
                 </fieldset>
               ) : null}
 
@@ -443,16 +648,18 @@ export function EstimatorWizard({
                       <select
                         id={`${uid}-municipality`}
                         value={state.municipalityKey}
-                        onChange={(e) => updateField("municipalityKey", e.target.value)}
+                        onChange={(e) =>
+                          updateField("municipalityKey", e.target.value)
+                        }
                         className={INPUT_CLASS}
                       >
-                        {Object.entries(COINGENYA_CONFIG.municipalitiesZMVM).map(
-                          ([key, info]) => (
-                            <option key={key} value={key}>
-                              {info.label}
-                            </option>
-                          ),
-                        )}
+                        {Object.entries(
+                          COINGENYA_CONFIG.municipalitiesZMVM,
+                        ).map(([key, info]) => (
+                          <option key={key} value={key}>
+                            {info.label}
+                          </option>
+                        ))}
                       </select>
                     </div>
 
@@ -471,21 +678,33 @@ export function EstimatorWizard({
                         placeholder="Ej. 03100"
                         value={state.postalCode}
                         onChange={(e) =>
-                          updateField("postalCode", e.target.value.replace(/\D/g, ""))
+                          updateField(
+                            "postalCode",
+                            e.target.value.replace(/\D/g, ""),
+                          )
                         }
                         className={INPUT_CLASS}
                       />
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 border-l-2 border-brand-bronze bg-bone px-4 py-3 text-xs text-ink">
-                    <Icon name="map-pin" className="h-4 w-4 shrink-0 text-brand-bronze" />
-                    <span>
-                      Zona Geotécnica detectada:{" "}
-                      <strong className="font-semibold text-brand-navy">
-                        {GEOTECH_ZONE_LABELS[geoInfo.zone]}
-                      </strong>
-                    </span>
+                  <div className="space-y-1 border-l-2 border-brand-bronze bg-bone px-4 py-3 text-xs text-ink">
+                    <div className="flex items-center gap-2.5">
+                      <Icon
+                        name="map-pin"
+                        className="h-4 w-4 shrink-0 text-brand-bronze"
+                      />
+                      <span>
+                        Zona Geotécnica detectada:{" "}
+                        <strong className="font-semibold text-brand-navy">
+                          {GEOTECH_ZONE_LABELS[geoInfo.zone]}
+                        </strong>
+                      </span>
+                    </div>
+                    <p className="pl-6 text-ink-muted">
+                      Regla aplicada: Lomas 0% · Transición +8% · Lacustre +16%
+                      sobre peso estructural · Edomex +1% general.
+                    </p>
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -542,22 +761,52 @@ export function EstimatorWizard({
                         step={1}
                         value={state.levels}
                         onChange={(e) =>
-                          updateField("levels", Math.max(1, Number(e.target.value || 1)))
+                          updateField(
+                            "levels",
+                            Math.max(1, Number(e.target.value || 1)),
+                          )
                         }
                         className={cx(INPUT_CLASS, "tabular-nums")}
                       />
+                      <p className="text-xs leading-snug text-ink-muted">
+                        Referencia técnica (0% recargo paramétrico por nivel).
+                      </p>
                     </div>
                   </div>
 
-                  <label className="flex min-h-[44px] cursor-pointer items-center gap-3 border border-bone-line bg-bone px-4 py-3 text-sm text-ink">
-                    <input
-                      type="checkbox"
-                      checked={state.hasBasement}
-                      onChange={(e) => updateField("hasBasement", e.target.checked)}
-                      className="h-4 w-4 accent-brand-navy"
-                    />
-                    <span>Incluye sótano o excavación profunda</span>
-                  </label>
+                  <div className="space-y-2.5">
+                    <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
+                      Excavación o topografía (+8% único si aplica una o más)
+                    </span>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <label className="flex min-h-[44px] cursor-pointer items-center gap-3 border border-bone-line bg-bone px-4 py-3 text-sm text-ink">
+                        <input
+                          type="checkbox"
+                          checked={state.hasBasement}
+                          onChange={(e) =>
+                            updateField("hasBasement", e.target.checked)
+                          }
+                          className="h-4 w-4 accent-brand-navy"
+                        />
+                        <span>Incluye sótano o excavación profunda</span>
+                      </label>
+                      <label className="flex min-h-[44px] cursor-pointer items-center gap-3 border border-bone-line bg-bone px-4 py-3 text-sm text-ink">
+                        <input
+                          type="checkbox"
+                          checked={state.hasSteepSlope}
+                          onChange={(e) =>
+                            updateField("hasSteepSlope", e.target.checked)
+                          }
+                          className="h-4 w-4 accent-brand-navy"
+                        />
+                        <span>Terreno con desnivel pronunciado</span>
+                      </label>
+                    </div>
+                    <p className="text-xs text-ink-muted">
+                      Sótano, desnivel pronunciado y demolición previa comparten
+                      un solo ajuste de +8% (no se acumulan entre sí).
+                    </p>
+                  </div>
                 </fieldset>
               ) : null}
 
@@ -571,22 +820,31 @@ export function EstimatorWizard({
                     <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
                       Estado actual del inmueble o terreno
                     </span>
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       {SITE_CONDITION_OPTIONS.map((item) => {
                         const active = state.siteCondition === item.id;
                         return (
                           <button
                             key={item.id}
                             type="button"
-                            onClick={() => updateField("siteCondition", item.id)}
+                            onClick={() =>
+                              updateField("siteCondition", item.id)
+                            }
                             className={cx(
-                              "min-h-[44px] cursor-pointer border px-4 py-2.5 text-left text-sm transition-colors",
+                              "flex min-h-[68px] cursor-pointer flex-col justify-start border px-4 py-3 text-left transition-colors",
                               active
-                                ? "border-brand-navy bg-brand-navy-soft/45 font-medium text-brand-navy"
-                                : "border-bone-line bg-canvas text-ink hover:border-brand-navy/40",
+                                ? "border-brand-navy bg-brand-navy-soft/45"
+                                : "border-bone-line bg-canvas hover:border-brand-navy/40",
                             )}
                           >
-                            {item.label}
+                            <span className="font-display text-xs font-semibold text-ink">
+                              {item.label}
+                            </span>
+                            {item.description ? (
+                              <span className="mt-1 text-xs leading-snug text-ink-muted">
+                                {item.description}
+                              </span>
+                            ) : null}
                           </button>
                         );
                       })}
@@ -597,58 +855,83 @@ export function EstimatorWizard({
                     <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
                       Acceso y horario de ejecución
                     </span>
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {ACCESS_LOGISTICS_OPTIONS.map((item) => {
                         const active = state.accessLogistics === item.id;
                         return (
                           <button
                             key={item.id}
                             type="button"
-                            onClick={() => updateField("accessLogistics", item.id)}
+                            onClick={() =>
+                              updateField("accessLogistics", item.id)
+                            }
                             className={cx(
-                              "min-h-[44px] cursor-pointer border px-4 py-2.5 text-left text-xs leading-snug transition-colors",
+                              "flex min-h-[68px] cursor-pointer flex-col justify-start border px-4 py-3 text-left transition-colors",
                               active
-                                ? "border-brand-navy bg-brand-navy-soft/45 font-semibold text-brand-navy"
-                                : "border-bone-line bg-canvas text-ink hover:border-brand-navy/40",
+                                ? "border-brand-navy bg-brand-navy-soft/45"
+                                : "border-bone-line bg-canvas hover:border-brand-navy/40",
                             )}
                           >
-                            {item.label}
+                            <span className="font-display text-xs font-semibold text-ink">
+                              {item.label}
+                            </span>
+                            {item.description ? (
+                              <span className="mt-1 text-xs leading-snug text-ink-muted">
+                                {item.description}
+                              </span>
+                            ) : null}
                           </button>
                         );
                       })}
                     </div>
                   </div>
 
-                  <div className="space-y-2.5">
-                    <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
-                      Gama de acabados
-                    </span>
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                      {FINISH_GRADE_OPTIONS.map((item) => {
-                        const active = state.finishGrade === item.id;
-                        return (
-                          <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => updateField("finishGrade", item.id)}
-                            className={cx(
-                              "flex min-h-[96px] cursor-pointer flex-col justify-start border p-4 text-left transition-colors",
-                              active
-                                ? "border-brand-navy bg-brand-navy-soft/45"
-                                : "border-bone-line bg-canvas hover:border-brand-navy/40",
-                            )}
-                          >
-                            <span className="font-display text-sm font-semibold text-ink">
-                              {item.label}
-                            </span>
-                            <span className="mt-1.5 text-xs leading-relaxed text-ink-muted">
-                              {item.description}
-                            </span>
-                          </button>
-                        );
-                      })}
+                  {usesGrades ? (
+                    <div className="space-y-2.5">
+                      <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
+                        Gama de acabados
+                      </span>
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        {FINISH_GRADE_OPTIONS.map((item) => {
+                          const active = state.finishGrade === item.id;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() =>
+                                updateField("finishGrade", item.id)
+                              }
+                              className={cx(
+                                "flex min-h-[96px] cursor-pointer flex-col justify-start border p-4 text-left transition-colors",
+                                active
+                                  ? "border-brand-navy bg-brand-navy-soft/45"
+                                  : "border-bone-line bg-canvas hover:border-brand-navy/40",
+                              )}
+                            >
+                              <span className="font-display text-sm font-semibold text-ink">
+                                {item.label}
+                              </span>
+                              <span className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                                {item.description}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="border-l-2 border-brand-bronze bg-bone px-4 py-3 text-xs leading-relaxed text-ink">
+                      <strong className="font-display uppercase tracking-[0.1em] text-brand-navy">
+                        Tarifa directa por modalidad:
+                      </strong>{" "}
+                      {resolvedPricing.effectiveSubtypeLabel} utiliza una tarifa
+                      unitaria referencial fija (
+                      <span className="font-semibold tabular-nums">
+                        {formatCurrencyMXN(resolvedPricing.unitRateM2)}/m²
+                      </span>
+                      ), por lo que no aplica multiplicador global de gama.
+                    </div>
+                  )}
                 </fieldset>
               ) : null}
 
@@ -659,48 +942,128 @@ export function EstimatorWizard({
                   </legend>
 
                   <div className="space-y-3">
-                    <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
-                      Partidas técnicas opcionales
-                    </span>
-                    {(
-                      Object.entries(COINGENYA_CONFIG.extras) as Array<
-                        [
-                          ExtraServiceId,
-                          (typeof COINGENYA_CONFIG.extras)[ExtraServiceId],
-                        ]
-                      >
-                    ).map(([key, cfg]) => {
-                      const checked = state.extras.includes(key);
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
+                        Diseño e ingenierías (costo por m²)
+                      </span>
+                      <span className="text-xs text-ink-muted">
+                        Gama aplicada:{" "}
+                        <strong className="font-medium text-brand-navy">
+                          {getFinishGradeLabel(activeEngineeringGrade)}
+                        </strong>
+                      </span>
+                    </div>
+
+                    {!usesGrades && hasSelectedDesignPhase ? (
+                      <div className="space-y-2 border border-bone-line bg-bone/60 p-3.5">
+                        <span className="block font-display text-xs font-medium uppercase tracking-[0.08em] text-ink">
+                          Nivel de especificación para diseño e ingenierías
+                        </span>
+                        <div className="grid grid-cols-3 gap-2">
+                          {FINISH_GRADE_OPTIONS.map((item) => {
+                            const active = state.engineeringGrade === item.id;
+                            return (
+                              <button
+                                key={item.id}
+                                type="button"
+                                onClick={() =>
+                                  updateField("engineeringGrade", item.id)
+                                }
+                                className={cx(
+                                  "min-h-[40px] cursor-pointer border px-3 py-2 font-display text-xs font-medium transition-colors",
+                                  active
+                                    ? "border-brand-navy bg-brand-navy text-canvas"
+                                    : "border-bone-line bg-canvas text-ink hover:border-brand-navy/40",
+                                )}
+                              >
+                                {item.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ) : null}
+
+                    {DESIGN_PHASE_ORDER.map((phaseId) => {
+                      const cfg = COINGENYA_CONFIG.designPhases[phaseId];
+                      const rate = cfg.ratesByGrade[activeEngineeringGrade];
+                      const checked = state.extras.includes(phaseId);
                       return (
                         <label
-                          key={key}
+                          key={phaseId}
                           className={cx(
-                            "flex min-h-[56px] cursor-pointer items-start gap-3 border p-4 transition-colors",
+                            "flex min-h-[60px] cursor-pointer items-start justify-between gap-3 border p-4 transition-colors",
                             checked
                               ? "border-brand-navy bg-brand-navy-soft/45"
                               : "border-bone-line bg-canvas hover:border-brand-navy/40",
                           )}
                         >
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            onChange={() => toggleExtra(key)}
-                            className="mt-1 h-4 w-4 accent-brand-navy"
-                          />
-                          <div>
-                            <div className="font-display text-sm font-semibold text-ink">
-                              {cfg.label}
-                            </div>
-                            <div className="text-xs leading-relaxed text-ink-muted">
-                              {cfg.description}
-                            </div>
-                          </div>
+                          <span className="flex items-start gap-3">
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => toggleExtra(phaseId)}
+                              className="mt-1 h-4 w-4 shrink-0 accent-brand-navy"
+                            />
+                            <span>
+                              <span className="block font-display text-sm font-semibold text-ink">
+                                {cfg.label}
+                              </span>
+                              <span className="block text-xs leading-relaxed text-ink-muted">
+                                {cfg.description}
+                              </span>
+                            </span>
+                          </span>
+                          <span className="shrink-0 font-display text-xs font-semibold text-brand-navy tabular-nums">
+                            {formatCurrencyMXN(rate)}/m²
+                          </span>
                         </label>
                       );
                     })}
                   </div>
 
-                  <div className="space-y-2.5">
+                  <div className="space-y-3 border-t border-bone-line pt-5">
+                    <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
+                      Permisos e instalaciones especiales (% sobre obra)
+                    </span>
+                    {PERCENTAGE_EXTRA_ORDER.map((extraId) => {
+                      const cfg = COINGENYA_CONFIG.extras[extraId];
+                      const checked = state.extras.includes(extraId);
+                      return (
+                        <label
+                          key={extraId}
+                          className={cx(
+                            "flex min-h-[56px] cursor-pointer items-start justify-between gap-3 border p-4 transition-colors",
+                            checked
+                              ? "border-brand-navy bg-brand-navy-soft/45"
+                              : "border-bone-line bg-canvas hover:border-brand-navy/40",
+                          )}
+                        >
+                          <span className="flex items-start gap-3">
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => toggleExtra(extraId)}
+                              className="mt-1 h-4 w-4 shrink-0 accent-brand-navy"
+                            />
+                            <span>
+                              <span className="block font-display text-sm font-semibold text-ink">
+                                {cfg.label}
+                              </span>
+                              <span className="block text-xs leading-relaxed text-ink-muted">
+                                {cfg.description}
+                              </span>
+                            </span>
+                          </span>
+                          <span className="shrink-0 font-display text-xs font-semibold text-brand-navy tabular-nums">
+                            +{Math.round(cfg.pct * 100)}%
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+
+                  <div className="space-y-2.5 border-t border-bone-line pt-5">
                     <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
                       Ritmo de ejecución requerido
                     </span>
@@ -713,13 +1076,25 @@ export function EstimatorWizard({
                             type="button"
                             onClick={() => updateField("urgency", item.id)}
                             className={cx(
-                              "min-h-[44px] cursor-pointer border px-4 py-3 text-left text-sm transition-colors",
+                              "flex min-h-[60px] cursor-pointer flex-col justify-start border px-4 py-3 text-left transition-colors",
                               active
                                 ? "border-brand-navy bg-brand-navy text-canvas"
                                 : "border-bone-line bg-bone text-ink hover:border-brand-navy/40",
                             )}
                           >
-                            {item.label}
+                            <span className="font-display text-sm font-medium">
+                              {item.label}
+                            </span>
+                            {item.description ? (
+                              <span
+                                className={cx(
+                                  "mt-1 text-xs leading-snug",
+                                  active ? "text-canvas/80" : "text-ink-muted",
+                                )}
+                              >
+                                {item.description}
+                              </span>
+                            ) : null}
                           </button>
                         );
                       })}
@@ -734,7 +1109,7 @@ export function EstimatorWizard({
                     5. Contexto del proyecto y datos para liberar tu estimado
                   </legend>
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                       <label
                         htmlFor={`${uid}-tenure`}
@@ -812,6 +1187,32 @@ export function EstimatorWizard({
                         ))}
                       </select>
                     </div>
+
+                    <div className="space-y-2">
+                      <label
+                        htmlFor={`${uid}-budget`}
+                        className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink"
+                      >
+                        Situación presupuestal
+                      </label>
+                      <select
+                        id={`${uid}-budget`}
+                        value={state.budgetStatus}
+                        onChange={(e) =>
+                          updateField(
+                            "budgetStatus",
+                            e.target.value as QuoteFormState["budgetStatus"],
+                          )
+                        }
+                        className={INPUT_CLASS}
+                      >
+                        {BUDGET_STATUS_OPTIONS.map((item) => (
+                          <option key={item.id} value={item.id}>
+                            {item.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 gap-4 border-t border-bone-line pt-5 sm:grid-cols-3">
@@ -825,10 +1226,13 @@ export function EstimatorWizard({
                       <input
                         id={`${uid}-fullname`}
                         type="text"
+                        required
                         autoComplete="name"
                         placeholder="Ej. Arq. Roberto Méndez"
                         value={state.fullName}
-                        onChange={(e) => updateField("fullName", e.target.value)}
+                        onChange={(e) =>
+                          updateField("fullName", e.target.value)
+                        }
                         className={INPUT_CLASS}
                       />
                     </div>
@@ -843,6 +1247,7 @@ export function EstimatorWizard({
                       <input
                         id={`${uid}-phone`}
                         type="tel"
+                        required
                         maxLength={10}
                         inputMode="tel"
                         placeholder="5512345678"
@@ -859,11 +1264,12 @@ export function EstimatorWizard({
                         htmlFor={`${uid}-email`}
                         className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink"
                       >
-                        Correo electrónico
+                        Correo electrónico *
                       </label>
                       <input
                         id={`${uid}-email`}
                         type="email"
+                        required
                         autoComplete="email"
                         placeholder="correo@empresa.com"
                         value={state.email}
@@ -871,6 +1277,23 @@ export function EstimatorWizard({
                         className={INPUT_CLASS}
                       />
                     </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label
+                      htmlFor={`${uid}-notes`}
+                      className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink"
+                    >
+                      Notas adicionales (opcional)
+                    </label>
+                    <textarea
+                      id={`${uid}-notes`}
+                      rows={2}
+                      placeholder="Restricciones del inmueble, fecha objetivo o comentarios para nuestros socios."
+                      value={state.notes ?? ""}
+                      onChange={(e) => updateField("notes", e.target.value)}
+                      className={cx(INPUT_CLASS, "min-h-[72px] resize-y")}
+                    />
                   </div>
                 </fieldset>
               ) : null}
@@ -906,7 +1329,12 @@ export function EstimatorWizard({
 
             <div>
               {state.currentStep < 5 ? (
-                <Button type="button" variant="primary" arrow onClick={handleNext}>
+                <Button
+                  type="button"
+                  variant="primary"
+                  arrow
+                  onClick={handleNext}
+                >
                   Siguiente paso
                 </Button>
               ) : (

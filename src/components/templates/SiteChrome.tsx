@@ -8,18 +8,23 @@ import type { SiteConfig } from "@/types/content";
 
 interface SiteChromeProps {
   site: SiteConfig;
+  estimatorNotice?: string;
   children: ReactNode;
 }
 
 /**
  * Marco global de navegación, barra de progreso al scroll, pie de página y acceso rápido por WhatsApp.
  */
-export function SiteChrome({ site, children }: SiteChromeProps) {
+export function SiteChrome({
+  site,
+  estimatorNotice,
+  children,
+}: SiteChromeProps) {
   return (
     <MotionProvider>
       <div className="flex min-h-screen flex-col">
         <ScrollProgress />
-        <SiteHeader site={site} />
+        <SiteHeader site={site} estimatorNotice={estimatorNotice} />
         <main id="main-content" className="flex-1">
           {children}
         </main>
