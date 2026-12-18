@@ -1,12 +1,13 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/atoms/Button";
 import { Icon } from "@/components/atoms/Icon";
 import { Text } from "@/components/atoms/Text";
 import { cx } from "@/lib/cx";
 import { sendEstimatorEmail } from "@/lib/email/emailjs";
+import { ARCHITECTURAL_EASE } from "@/lib/motion/presets";
 import {
   ACCESS_LOGISTICS_OPTIONS,
   BUDGET_STATUS_OPTIONS,
@@ -61,6 +62,51 @@ const AREA_PRESETS = [120, 240, 450, 1000] as const;
 
 const INPUT_CLASS =
   "min-h-[44px] w-full border border-bone-line bg-canvas px-4 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 transition-colors hover:border-brand-navy/40 focus:border-brand-navy focus:outline-none";
+
+/**
+ * Contenedor con altura animada por `ResizeObserver` para evitar saltos bruscos
+ * al alternar subtipos con distinto número de modalidades en el Paso 1.
+ */
+function SmoothHeightPanel({
+  active,
+  reducedMotion,
+  children,
+}: {
+  active: boolean;
+  reducedMotion: boolean;
+  children: React.ReactNode;
+}) {
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    const node = innerRef.current;
+    if (!node) return;
+    const observer = new ResizeObserver((entries) => {
+      const next = entries[0]?.borderBoxSize?.[0]?.blockSize ?? node.offsetHeight;
+      setHeight(next);
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <motion.div
+      initial={false}
+      animate={{ height: active ? height : 0, opacity: active ? 1 : 0 }}
+      transition={{
+        duration: reducedMotion ? 0 : 0.24,
+        ease: ARCHITECTURAL_EASE,
+      }}
+      className="overflow-hidden"
+      aria-hidden={!active}
+    >
+      <div ref={innerRef} className="pt-1">
+        {children}
+      </div>
+    </motion.div>
+  );
+}
 
 /**
  * Cotizador Paramétrico de Obra Coingenya (5 pasos).
@@ -202,7 +248,7 @@ export function EstimatorWizard({
   return (
     <div className={shellClass} id={`estimator-${uid}`}>
       {/* Header de progreso */}
-      <div className="space-y-4 border-b border-bone-line pb-6">
+      <div className="space-y-4 pb-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Icon name="calculator" className="h-4 w-4 text-brand-bronze" />
@@ -541,69 +587,98 @@ export function EstimatorWizard({
                     })}
                   </div>
 
-                  <AnimatePresence initial={false}>
-                    {subtypeCfg.pricingMode === "variants" ? (
-                      <motion.div
-                        key={subtypeCfg.id}
-                        initial={
-                          prefersReducedMotion ? false : { opacity: 0, y: 6 }
-                        }
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={
-                          prefersReducedMotion
-                            ? undefined
-                            : { opacity: 0, y: -6 }
-                        }
-                        transition={{
-                          duration: prefersReducedMotion ? 0 : 0.18,
-                        }}
-                        className="space-y-3 border-t border-bone-line pt-5"
-                      >
-                        <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
-                          Modalidad de obra *
-                        </span>
-                        <div
-                          className="grid grid-cols-1 gap-2.5 sm:grid-cols-2"
-                          role="radiogroup"
-                          aria-label="Modalidad de obra"
+                  <SmoothHeightPanel
+                    active={
+                      subtypeCfg.pricingMode === "variants" ||
+                      Boolean(resolvedPricing.scopeDisclaimer)
+                    }
+                    reducedMotion={Boolean(prefersReducedMotion)}
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      {subtypeCfg.pricingMode === "variants" ? (
+                        <motion.div
+                          key={subtypeCfg.id}
+                          initial={
+                            prefersReducedMotion ? false : { opacity: 0, y: 6 }
+                          }
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={
+                            prefersReducedMotion
+                              ? undefined
+                              : { opacity: 0, y: -4 }
+                          }
+                          transition={{
+                            duration: prefersReducedMotion ? 0 : 0.14,
+                            ease: ARCHITECTURAL_EASE,
+                          }}
+                          className="space-y-3"
                         >
-                          {subtypeCfg.variants.map((variant) => {
-                            const active = state.subtypeVariant === variant.id;
-                            return (
-                              <button
-                                key={variant.id}
-                                type="button"
-                                role="radio"
-                                aria-checked={active}
-                                onClick={() =>
-                                  updateField("subtypeVariant", variant.id)
-                                }
-                                className={cx(
-                                  "flex min-h-[68px] cursor-pointer flex-col justify-start border p-3.5 text-left transition-colors",
-                                  active
-                                    ? "border-brand-navy bg-brand-navy-soft/45"
-                                    : "border-bone-line bg-canvas hover:border-brand-navy/40",
-                                )}
-                              >
-                                <span className="font-display text-xs font-semibold text-ink">
-                                  {variant.label}
-                                </span>
-                                <span className="mt-1 text-xs leading-relaxed text-ink-muted">
-                                  {variant.description}
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </motion.div>
-                    ) : null}
-                  </AnimatePresence>
-
-                  {resolvedPricing.scopeDisclaimer ? (
-                    <div className="border-l-2 border-brand-bronze bg-bone px-4 py-3 text-xs leading-relaxed text-ink">
-                      {resolvedPricing.scopeDisclaimer}
-                    </div>
-                  ) : null}
+                          <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
+                            Modalidad de obra *
+                          </span>
+                          <div
+                            className="grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+                            role="radiogroup"
+                            aria-label="Modalidad de obra"
+                          >
+                            {subtypeCfg.variants.map((variant) => {
+                              const active =
+                                state.subtypeVariant === variant.id;
+                              return (
+                                <button
+                                  key={variant.id}
+                                  type="button"
+                                  role="radio"
+                                  aria-checked={active}
+                                  onClick={() =>
+                                    updateField("subtypeVariant", variant.id)
+                                  }
+                                  className={cx(
+                                    "flex min-h-[68px] cursor-pointer flex-col justify-start border p-3.5 text-left transition-colors",
+                                    active
+                                      ? "border-brand-navy bg-brand-navy-soft/45"
+                                      : "border-bone-line bg-canvas hover:border-brand-navy/40",
+                                  )}
+                                >
+                                  <span className="font-display text-xs font-semibold text-ink">
+                                    {variant.label}
+                                  </span>
+                                  <span className="mt-1 text-xs leading-relaxed text-ink-muted">
+                                    {variant.description}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {resolvedPricing.scopeDisclaimer ? (
+                            <div className="border-l-2 border-brand-bronze bg-bone px-4 py-3 text-xs leading-relaxed text-ink">
+                              {resolvedPricing.scopeDisclaimer}
+                            </div>
+                          ) : null}
+                        </motion.div>
+                      ) : resolvedPricing.scopeDisclaimer ? (
+                        <motion.div
+                          key={`${subtypeCfg.id}-disclaimer`}
+                          initial={
+                            prefersReducedMotion ? false : { opacity: 0, y: 6 }
+                          }
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={
+                            prefersReducedMotion
+                              ? undefined
+                              : { opacity: 0, y: -4 }
+                          }
+                          transition={{
+                            duration: prefersReducedMotion ? 0 : 0.14,
+                            ease: ARCHITECTURAL_EASE,
+                          }}
+                          className="border-l-2 border-brand-bronze bg-bone px-4 py-3 text-xs leading-relaxed text-ink"
+                        >
+                          {resolvedPricing.scopeDisclaimer}
+                        </motion.div>
+                      ) : null}
+                    </AnimatePresence>
+                  </SmoothHeightPanel>
                 </fieldset>
               ) : null}
 
@@ -734,7 +809,7 @@ export function EstimatorWizard({
                     </div>
                   </div>
 
-                  <div className="space-y-2.5 border-t border-bone-line pt-5">
+                  <div className="space-y-2.5 pt-1">
                     <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
                       Excavación o topografía
                     </span>
@@ -980,7 +1055,7 @@ export function EstimatorWizard({
                     })}
                   </div>
 
-                  <div className="space-y-3 border-t border-bone-line pt-5">
+                  <div className="space-y-3 pt-2">
                     <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
                       Permisos e instalaciones especiales
                     </span>
@@ -1016,7 +1091,7 @@ export function EstimatorWizard({
                     })}
                   </div>
 
-                  <div className="space-y-2.5 border-t border-bone-line pt-5">
+                  <div className="space-y-2.5 pt-2">
                     <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
                       Ritmo de ejecución requerido
                     </span>
@@ -1168,7 +1243,7 @@ export function EstimatorWizard({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 border-t border-bone-line pt-5 sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-3">
                     <div className="space-y-2">
                       <label
                         htmlFor={`${uid}-fullname`}
@@ -1262,7 +1337,7 @@ export function EstimatorWizard({
             </div>
           ) : null}
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-bone-line pt-5">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 pt-2">
             <div className="flex items-center gap-3">
               {state.currentStep > 1 ? (
                 <Button type="button" variant="secondary" onClick={handlePrev}>
