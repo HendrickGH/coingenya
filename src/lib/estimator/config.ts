@@ -90,17 +90,17 @@ export const SITE_CONDITION_OPTIONS: OptionMeta<SiteCondition>[] = [
   {
     id: "terreno_plano",
     label: "Terreno plano / libre",
-    description: "Sin demoliciones previas ni descuentos adicionales.",
+    description: "Sin demoliciones previas.",
   },
   {
     id: "obra_gris",
     label: "Obra gris existente",
-    description: "Dato de referencia (0% ajuste sobre tarifa base).",
+    description: "Inmueble en obra gris o estructura existente.",
   },
   {
     id: "demolicion_parcial",
     label: "Requiere demolición previa",
-    description: "Comparte el tope único de +8% con sótano y desnivel.",
+    description: "Incluye retiro de muros, pisos o estructuras existentes.",
   },
 ];
 
@@ -112,7 +112,7 @@ export const ACCESS_LOGISTICS_OPTIONS: OptionMeta<AccessLogistics>[] = [
   },
   {
     id: "restringido",
-    label: "Logística restringida (+20%)",
+    label: "Logística restringida",
     description:
       "Torre corporativa, plaza comercial, horario nocturno o callejón sin acceso de camión.",
   },
@@ -147,7 +147,7 @@ export const URGENCY_OPTIONS: OptionMeta<UrgencyLevel>[] = [
   {
     id: "fast_track",
     label: "Ejecución acelerada (Fast-Track)",
-    description: "Prioriza calendario (−20% en semanas estimadas, 0% recargo paramétrico).",
+    description: "Prioriza el calendario para reducir el plazo estimado de obra.",
   },
 ];
 
@@ -510,13 +510,13 @@ export const COINGENYA_CONFIG = {
     gestoria_dro: {
       label: "Gestoría, Licencias y Firma de DRO",
       description:
-        "Trámite de Manifestación de Construcción / Aviso y responsiva técnica (3% sobre obra).",
+        "Trámite de Manifestación de Construcción / Aviso y responsiva técnica.",
       pct: 0.03,
     },
     instalaciones_especiales: {
       label: "Instalaciones Especiales",
       description:
-        "Aire acondicionado (HVAC), sistema contra incendios o extracción comercial (12% sobre obra).",
+        "Aire acondicionado (HVAC), sistema contra incendios o extracción comercial.",
       pct: 0.12,
     },
   } satisfies Record<

@@ -44,8 +44,8 @@ Paso 5: 4 Señales + Lead Gate Obligatorio  ◀──  Paso 4: Diseño/Ingenier�
 | Multiplicadores globales de gama | **Eliminados.** Cada subtipo residencial define tarifas directas `Estándar` / `Plus` / `Premium`. | CSV col. 13 y 14 (`n/a (ya esta explicado anteriormente)`). |
 | Etiquetas en `res_remodelacion_parcial` | Se muestran como **`Estándar` (`$3,500`)**, **`Plus` (`$5,000`)** y **`Premium` (`$6,500`)**. | Confirmado por propietario. |
 | Tarifas altas confirmadas | `res_remodelacion_integral` Premium: **`$47,000/m²`** · `corp_oficinas`: tarifa única **`$45,000/m²`**. | Confirmado por propietario (sin multiplicar por gama). |
-| **Niveles sobre banqueta (`extraLevelPenalty`)** | **`0%` recargo paramétrico** por nivel adicional arriba de 2. El input `levels` se conserva como referencia técnica en EmailJS/WhatsApp. | Decisión confirmada el `2026-12-18` (visible también en Paso 2 de la UI). |
-| **Zonas geotécnicas CDMX** | `ZONA_I_LOMAS`: **`0%`** · `ZONA_II_TRANSICION`: **`+8%`** · `ZONA_III_LACUSTRE`: **`+16%`**, **ponderados por `structuralWeight`** (`1 + (mult - 1) × structuralWeight`). | Decisión confirmada el `2026-12-18` (visible también en Paso 2 de la UI y en el desglose del resultado). |
+| **Niveles sobre banqueta (`extraLevelPenalty`)** | **`0%` recargo paramétrico** por nivel adicional arriba de 2. El input `levels` se conserva como referencia técnica en EmailJS/WhatsApp. | Decisión confirmada el `2026-12-18`. |
+| **Zonas geotécnicas CDMX** | `ZONA_I_LOMAS`: **`0%`** · `ZONA_II_TRANSICION`: **`+8%`** · `ZONA_III_LACUSTRE`: **`+16%`**, **ponderados por `structuralWeight`** (`1 + (mult - 1) × structuralWeight`). | Decisión confirmada el `2026-12-18` (reflejada solo en el desglose del resultado tras liberar datos). |
 | **Edomex conurbado** | **`+1%` general** sobre la obra base (independiente de `structuralWeight`; aplica incluso cuando `structuralWeight === 0`). | CSV col. 16 (`Naucalpan`, `Huixquilucan`, `Tlalnepantla`, `Atizapán`). |
 | **Condición de sitio (tope único)** | **`+8%` una sola vez** si aplica **una o más** de: `demolicion_parcial`, `hasBasement` (sótano/excavación) o `hasSteepSlope` (desnivel pronunciado). | Confirmado el `2026-12-18`. No se acumula (`max = +8%`). |
 | Retiro de `inmueble_operacion` y descuento `obra_gris` | `inmueble_operacion` (`+18%`) fue **eliminado**; `obra_gris` se conserva solo como contexto informativo con **`0%`** ajuste (sin el `-8%` anterior). | Confirmado el `2026-12-18` para evitar descuentos dobles en obra gris y alinear con el CSV. |
@@ -54,6 +54,7 @@ Paso 5: 4 Señales + Lead Gate Obligatorio  ◀──  Paso 4: Diseño/Ingenier�
 | **Montos mínimos en adicionales** | **Eliminados** (`minAmount` retirado). `gestoria_dro` = **`3%` exacto** e `instalaciones_especiales` = **`12%` exacto** sobre obra ajustada. | Confirmado el `2026-12-18` para respetar estrictamente el CSV. |
 | **IVA y nota fiscal** | Mostrar **Subtotal sin IVA + IVA `16%` + Total con IVA**. En `res_nueva` se incluye nota aclaratoria sobre posible exención de IVA en casa habitación nueva. | CSV col. 23. |
 | **Rango final** | **Simétrico `-15% / +15%`** alrededor del punto medio (mostrado con IVA y su equivalente sin IVA). | CSV col. 24. |
+| **Visibilidad de precios y porcentajes** | Ningún paso (`1`–`5`) muestra montos en MXN, porcentajes, recargos ni zona geotécnica antes de enviar el Lead Gate del Paso 5; todo el desglose se libera únicamente en la pantalla de resultado. | Regla UX confirmada el `2026-12-18`. |
 | **Correo electrónico** | **Obligatorio** junto con nombre completo y WhatsApp de 10 dígitos. | CSV col. 26. |
 
 ---

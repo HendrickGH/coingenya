@@ -32,7 +32,6 @@ import {
   buildEmailJSPayload,
   calculateEstimate,
   formatCurrencyMXN,
-  getZoneInfoForMunicipality,
   validateStep,
 } from "@/lib/estimator/engine";
 import type {
@@ -61,7 +60,7 @@ const STEP_META: Array<{ step: EstimatorStep; label: string }> = [
 const AREA_PRESETS = [120, 240, 450, 1000] as const;
 
 const INPUT_CLASS =
-  "min-h-[44px] w-full border border-bone-line bg-bone px-4 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:border-brand-navy focus:bg-canvas";
+  "min-h-[44px] w-full border border-bone-line bg-canvas px-4 py-2.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 transition-colors hover:border-brand-navy/40 focus:border-brand-navy focus:outline-none";
 
 /**
  * Cotizador Paramétrico de Obra Coingenya (5 pasos).
@@ -97,17 +96,10 @@ export function EstimatorWizard({
     [state.sector],
   );
 
-  const geoInfo = useMemo(
-    () => getZoneInfoForMunicipality(state.municipalityKey),
-    [state.municipalityKey],
-  );
-
   const resolvedPricing = useMemo(
     () => resolveBasePricing(state),
     [state],
   );
-
-  const progressPct = result ? 100 : state.currentStep * 20;
 
   const updateField = <K extends keyof QuoteFormState>(
     key: K,
@@ -173,6 +165,7 @@ export function EstimatorWizard({
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (state.currentStep !== 5) return;
     const validation = validateStep(5, state);
     if (!validation.valid) {
       setErrors(validation.errors);
@@ -217,28 +210,11 @@ export function EstimatorWizard({
               Cotizador Paramétrico ZMVM · Beta
             </span>
           </div>
-          {!result ? (
-            <span className="font-display text-xs uppercase tracking-[0.12em] text-ink-muted tabular-nums">
-              Paso {state.currentStep} de 5
-            </span>
-          ) : (
+          {result ? (
             <span className="font-display text-xs uppercase tracking-[0.12em] text-brand-bronze">
               Estimación generada
             </span>
-          )}
-        </div>
-
-        <div
-          className="h-1 w-full bg-bone-line"
-          role="progressbar"
-          aria-valuemin={1}
-          aria-valuemax={5}
-          aria-valuenow={state.currentStep}
-        >
-          <div
-            className="h-full bg-brand-navy transition-all duration-300"
-            style={{ width: `${progressPct}%` }}
-          />
+          ) : null}
         </div>
 
         <ol className="grid grid-cols-5 gap-1.5 sm:gap-2">
@@ -688,27 +664,8 @@ export function EstimatorWizard({
                     </div>
                   </div>
 
-                  <div className="space-y-1 border-l-2 border-brand-bronze bg-bone px-4 py-3 text-xs text-ink">
-                    <div className="flex items-center gap-2.5">
-                      <Icon
-                        name="map-pin"
-                        className="h-4 w-4 shrink-0 text-brand-bronze"
-                      />
-                      <span>
-                        Zona Geotécnica detectada:{" "}
-                        <strong className="font-semibold text-brand-navy">
-                          {GEOTECH_ZONE_LABELS[geoInfo.zone]}
-                        </strong>
-                      </span>
-                    </div>
-                    <p className="pl-6 text-ink-muted">
-                      Regla aplicada: Lomas 0% · Transición +8% · Lacustre +16%
-                      sobre peso estructural · Edomex +1% general.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    <div className="space-y-2 sm:col-span-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-2">
                       <label
                         htmlFor={`${uid}-area`}
                         className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink"
@@ -727,23 +684,6 @@ export function EstimatorWizard({
                         }
                         className={cx(INPUT_CLASS, "tabular-nums")}
                       />
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {AREA_PRESETS.map((preset) => (
-                          <button
-                            key={preset}
-                            type="button"
-                            onClick={() => updateField("areaM2", preset)}
-                            className={cx(
-                              "min-h-[36px] cursor-pointer border px-3 py-1 font-display text-xs tabular-nums transition-colors",
-                              state.areaM2 === preset
-                                ? "border-brand-navy bg-brand-navy text-canvas"
-                                : "border-bone-line bg-bone text-ink-muted hover:text-ink",
-                            )}
-                          >
-                            {preset} m²
-                          </button>
-                        ))}
-                      </div>
                     </div>
 
                     <div className="space-y-2">
@@ -768,44 +708,74 @@ export function EstimatorWizard({
                         }
                         className={cx(INPUT_CLASS, "tabular-nums")}
                       />
-                      <p className="text-xs leading-snug text-ink-muted">
-                        Referencia técnica (0% recargo paramétrico por nivel).
-                      </p>
                     </div>
                   </div>
 
-                  <div className="space-y-2.5">
+                  <div className="space-y-2">
                     <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
-                      Excavación o topografía (+8% único si aplica una o más)
+                      Superficie sugerida
+                    </span>
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {AREA_PRESETS.map((preset) => (
+                        <button
+                          key={preset}
+                          type="button"
+                          onClick={() => updateField("areaM2", preset)}
+                          className={cx(
+                            "min-h-[44px] cursor-pointer border px-3 py-2 font-display text-xs font-medium tabular-nums transition-colors",
+                            state.areaM2 === preset
+                              ? "border-brand-navy bg-brand-navy-soft/45 text-brand-navy"
+                              : "border-bone-line bg-canvas text-ink hover:border-brand-navy/40",
+                          )}
+                        >
+                          {preset} m²
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5 border-t border-bone-line pt-5">
+                    <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
+                      Excavación o topografía
                     </span>
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      <label className="flex min-h-[44px] cursor-pointer items-center gap-3 border border-bone-line bg-bone px-4 py-3 text-sm text-ink">
+                      <label
+                        className={cx(
+                          "flex min-h-[56px] cursor-pointer items-center gap-3 border px-4 py-3 text-sm text-ink transition-colors",
+                          state.hasBasement
+                            ? "border-brand-navy bg-brand-navy-soft/45"
+                            : "border-bone-line bg-canvas hover:border-brand-navy/40",
+                        )}
+                      >
                         <input
                           type="checkbox"
                           checked={state.hasBasement}
                           onChange={(e) =>
                             updateField("hasBasement", e.target.checked)
                           }
-                          className="h-4 w-4 accent-brand-navy"
+                          className="h-4 w-4 shrink-0 accent-brand-navy"
                         />
                         <span>Incluye sótano o excavación profunda</span>
                       </label>
-                      <label className="flex min-h-[44px] cursor-pointer items-center gap-3 border border-bone-line bg-bone px-4 py-3 text-sm text-ink">
+                      <label
+                        className={cx(
+                          "flex min-h-[56px] cursor-pointer items-center gap-3 border px-4 py-3 text-sm text-ink transition-colors",
+                          state.hasSteepSlope
+                            ? "border-brand-navy bg-brand-navy-soft/45"
+                            : "border-bone-line bg-canvas hover:border-brand-navy/40",
+                        )}
+                      >
                         <input
                           type="checkbox"
                           checked={state.hasSteepSlope}
                           onChange={(e) =>
                             updateField("hasSteepSlope", e.target.checked)
                           }
-                          className="h-4 w-4 accent-brand-navy"
+                          className="h-4 w-4 shrink-0 accent-brand-navy"
                         />
                         <span>Terreno con desnivel pronunciado</span>
                       </label>
                     </div>
-                    <p className="text-xs text-ink-muted">
-                      Sótano, desnivel pronunciado y demolición previa comparten
-                      un solo ajuste de +8% (no se acumulan entre sí).
-                    </p>
                   </div>
                 </fieldset>
               ) : null}
@@ -921,15 +891,9 @@ export function EstimatorWizard({
                     </div>
                   ) : (
                     <div className="border-l-2 border-brand-bronze bg-bone px-4 py-3 text-xs leading-relaxed text-ink">
-                      <strong className="font-display uppercase tracking-[0.1em] text-brand-navy">
-                        Tarifa directa por modalidad:
-                      </strong>{" "}
-                      {resolvedPricing.effectiveSubtypeLabel} utiliza una tarifa
-                      unitaria referencial fija (
-                      <span className="font-semibold tabular-nums">
-                        {formatCurrencyMXN(resolvedPricing.unitRateM2)}/m²
-                      </span>
-                      ), por lo que no aplica multiplicador global de gama.
+                      La modalidad seleccionada ya define su especificación
+                      constructiva base, por lo que no requiere elegir gama de
+                      acabados en este paso.
                     </div>
                   )}
                 </fieldset>
@@ -944,7 +908,7 @@ export function EstimatorWizard({
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
-                        Diseño e ingenierías (costo por m²)
+                        Diseño e ingenierías
                       </span>
                       <span className="text-xs text-ink-muted">
                         Gama aplicada:{" "}
@@ -986,36 +950,30 @@ export function EstimatorWizard({
 
                     {DESIGN_PHASE_ORDER.map((phaseId) => {
                       const cfg = COINGENYA_CONFIG.designPhases[phaseId];
-                      const rate = cfg.ratesByGrade[activeEngineeringGrade];
                       const checked = state.extras.includes(phaseId);
                       return (
                         <label
                           key={phaseId}
                           className={cx(
-                            "flex min-h-[60px] cursor-pointer items-start justify-between gap-3 border p-4 transition-colors",
+                            "flex min-h-[60px] cursor-pointer items-start gap-3 border p-4 transition-colors",
                             checked
                               ? "border-brand-navy bg-brand-navy-soft/45"
                               : "border-bone-line bg-canvas hover:border-brand-navy/40",
                           )}
                         >
-                          <span className="flex items-start gap-3">
-                            <input
-                              type="checkbox"
-                              checked={checked}
-                              onChange={() => toggleExtra(phaseId)}
-                              className="mt-1 h-4 w-4 shrink-0 accent-brand-navy"
-                            />
-                            <span>
-                              <span className="block font-display text-sm font-semibold text-ink">
-                                {cfg.label}
-                              </span>
-                              <span className="block text-xs leading-relaxed text-ink-muted">
-                                {cfg.description}
-                              </span>
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleExtra(phaseId)}
+                            className="mt-1 h-4 w-4 shrink-0 accent-brand-navy"
+                          />
+                          <span>
+                            <span className="block font-display text-sm font-semibold text-ink">
+                              {cfg.label}
                             </span>
-                          </span>
-                          <span className="shrink-0 font-display text-xs font-semibold text-brand-navy tabular-nums">
-                            {formatCurrencyMXN(rate)}/m²
+                            <span className="block text-xs leading-relaxed text-ink-muted">
+                              {cfg.description}
+                            </span>
                           </span>
                         </label>
                       );
@@ -1024,7 +982,7 @@ export function EstimatorWizard({
 
                   <div className="space-y-3 border-t border-bone-line pt-5">
                     <span className="block font-display text-xs font-medium uppercase tracking-[0.1em] text-ink">
-                      Permisos e instalaciones especiales (% sobre obra)
+                      Permisos e instalaciones especiales
                     </span>
                     {PERCENTAGE_EXTRA_ORDER.map((extraId) => {
                       const cfg = COINGENYA_CONFIG.extras[extraId];
@@ -1033,30 +991,25 @@ export function EstimatorWizard({
                         <label
                           key={extraId}
                           className={cx(
-                            "flex min-h-[56px] cursor-pointer items-start justify-between gap-3 border p-4 transition-colors",
+                            "flex min-h-[56px] cursor-pointer items-start gap-3 border p-4 transition-colors",
                             checked
                               ? "border-brand-navy bg-brand-navy-soft/45"
                               : "border-bone-line bg-canvas hover:border-brand-navy/40",
                           )}
                         >
-                          <span className="flex items-start gap-3">
-                            <input
-                              type="checkbox"
-                              checked={checked}
-                              onChange={() => toggleExtra(extraId)}
-                              className="mt-1 h-4 w-4 shrink-0 accent-brand-navy"
-                            />
-                            <span>
-                              <span className="block font-display text-sm font-semibold text-ink">
-                                {cfg.label}
-                              </span>
-                              <span className="block text-xs leading-relaxed text-ink-muted">
-                                {cfg.description}
-                              </span>
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleExtra(extraId)}
+                            className="mt-1 h-4 w-4 shrink-0 accent-brand-navy"
+                          />
+                          <span>
+                            <span className="block font-display text-sm font-semibold text-ink">
+                              {cfg.label}
                             </span>
-                          </span>
-                          <span className="shrink-0 font-display text-xs font-semibold text-brand-navy tabular-nums">
-                            +{Math.round(cfg.pct * 100)}%
+                            <span className="block text-xs leading-relaxed text-ink-muted">
+                              {cfg.description}
+                            </span>
                           </span>
                         </label>
                       );
@@ -1079,7 +1032,7 @@ export function EstimatorWizard({
                               "flex min-h-[60px] cursor-pointer flex-col justify-start border px-4 py-3 text-left transition-colors",
                               active
                                 ? "border-brand-navy bg-brand-navy text-canvas"
-                                : "border-bone-line bg-bone text-ink hover:border-brand-navy/40",
+                                : "border-bone-line bg-canvas text-ink hover:border-brand-navy/40",
                             )}
                           >
                             <span className="font-display text-sm font-medium">
@@ -1330,6 +1283,7 @@ export function EstimatorWizard({
             <div>
               {state.currentStep < 5 ? (
                 <Button
+                  key="btn-next"
                   type="button"
                   variant="primary"
                   arrow
@@ -1338,7 +1292,7 @@ export function EstimatorWizard({
                   Siguiente paso
                 </Button>
               ) : (
-                <Button type="submit" variant="primary">
+                <Button key="btn-submit" type="submit" variant="primary">
                   <Icon name="calculator" className="h-4 w-4" />
                   Ver estimado inmediato
                 </Button>
