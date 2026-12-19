@@ -11,6 +11,7 @@ import type { MediaAsset } from "@/types/content";
 interface GalleryTileProps {
   media: MediaAsset;
   aspect?: PhotoAspect;
+  fill?: boolean;
   sizes?: string;
   reveal?: PhotoReveal;
   revealDelay?: number;
@@ -27,6 +28,7 @@ interface GalleryTileProps {
 export function GalleryTile({
   media,
   aspect = "4/3",
+  fill = false,
   sizes = "(max-width: 768px) 100vw, 33vw",
   reveal = "up",
   revealDelay = 0,
@@ -35,25 +37,29 @@ export function GalleryTile({
   onSelect,
   className,
 }: GalleryTileProps) {
+  const resolvedAspect: PhotoAspect = fill ? "auto" : aspect;
+  const photoSizeClass = fill ? "h-full w-full" : "w-full";
+
   if (onSelect) {
     return (
       <div
         className={cx(
-          "group relative block w-full overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-navy has-[:focus-visible]:outline-offset-4",
+          "group overflow-hidden has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-navy has-[:focus-visible]:outline-offset-4",
+          fill ? "absolute inset-0" : "relative block w-full",
           className,
         )}
       >
         <Photo
           src={media.src}
           alt={media.alt}
-          aspect={aspect}
+          aspect={resolvedAspect}
           sizes={sizes}
           zoomOnHover
           reveal={reveal}
           revealDelay={revealDelay}
           revealTrigger={revealTrigger}
           parallax={parallax}
-          className="w-full"
+          className={photoSizeClass}
         />
         <button
           type="button"
@@ -69,13 +75,16 @@ export function GalleryTile({
     <Photo
       src={media.src}
       alt={media.alt}
-      aspect={aspect}
+      aspect={resolvedAspect}
       sizes={sizes}
       reveal={reveal}
       revealDelay={revealDelay}
       revealTrigger={revealTrigger}
       parallax={parallax}
-      className={cx("w-full", className)}
+      className={cx(
+        fill ? "absolute inset-0 h-full w-full" : "w-full",
+        className,
+      )}
     />
   );
 }
