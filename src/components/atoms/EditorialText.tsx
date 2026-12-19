@@ -6,6 +6,7 @@ export interface EditorialTextProps {
   tone?: "light" | "dark";
   className?: string;
   emphasisClassName?: string;
+  nowrapLines?: boolean;
 }
 
 /**
@@ -18,6 +19,7 @@ export function EditorialText({
   tone = "light",
   className,
   emphasisClassName,
+  nowrapLines = false,
 }: EditorialTextProps) {
   const lines = text.split(/\r?\n/);
 
@@ -47,7 +49,10 @@ export function EditorialText({
         }
 
         return (
-          <span key={lineIdx} className="block">
+          <span
+            key={lineIdx}
+            className={cx("block", nowrapLines && "whitespace-nowrap")}
+          >
             {content}
           </span>
         );

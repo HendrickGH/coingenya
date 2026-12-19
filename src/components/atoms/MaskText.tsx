@@ -16,6 +16,7 @@ export interface MaskTextProps {
   delay?: number;
   stagger?: number;
   className?: string;
+  nowrapLines?: boolean;
 }
 
 interface MaskWord {
@@ -77,6 +78,7 @@ export function MaskText({
   delay = 0,
   stagger = 0.032,
   className,
+  nowrapLines = false,
 }: MaskTextProps) {
   const prefersReducedMotion = useReducedMotion();
   const lines = text
@@ -86,7 +88,14 @@ export function MaskText({
     .filter(Boolean);
 
   if (prefersReducedMotion) {
-    return <EditorialText text={text} tone={tone} className={className} />;
+    return (
+      <EditorialText
+        text={text}
+        tone={tone}
+        className={className}
+        nowrapLines={nowrapLines}
+      />
+    );
   }
 
   return (
@@ -143,7 +152,10 @@ export function MaskText({
         }
 
         return (
-          <span key={lineIdx} className="block">
+          <span
+            key={lineIdx}
+            className={cx("block", nowrapLines && "whitespace-nowrap")}
+          >
             {renderedWords}
           </span>
         );

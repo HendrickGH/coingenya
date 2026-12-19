@@ -164,7 +164,7 @@ export function HeroSection({
               "will-change-transform",
               hasSubheadline
                 ? "space-y-4 lg:col-span-7"
-                : "space-y-6 lg:col-span-8",
+                : "space-y-6 lg:col-span-9",
             )}
           >
             {hasEyebrow ? (
@@ -181,7 +181,7 @@ export function HeroSection({
               tone="dark"
               className={cx(
                 "text-white",
-                isHome && "!text-2xl sm:!text-5xl lg:!text-6xl",
+                isHome && "!text-[clamp(1.375rem,4.1vw,3.375rem)]",
                 hasSubheadline ? "max-w-[19ch]" : "max-w-none",
               )}
             >
@@ -191,6 +191,7 @@ export function HeroSection({
                 trigger="mount"
                 delay={0.08}
                 stagger={0.032}
+                nowrapLines={isHome}
               />
             </Heading>
 
@@ -217,7 +218,7 @@ export function HeroSection({
                 "space-y-6 will-change-transform",
                 hasSubheadline
                   ? "border-t border-white/15 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:border-white/15 lg:pt-0 lg:pl-8"
-                  : "lg:col-span-4 lg:pl-4",
+                  : "lg:col-span-3 lg:pl-4",
               )}
             >
               {hasSubheadline || mediaList.length > 1 ? (
