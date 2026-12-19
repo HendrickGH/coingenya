@@ -6,6 +6,7 @@ import {
   Calculator,
   Check,
   ChevronDown,
+  Download,
   Hammer,
   HardHat,
   HelpCircle,
@@ -32,6 +33,7 @@ export type IconName =
   | "calculator"
   | "check"
   | "chevron-down"
+  | "download"
   | "hammer"
   | "hard-hat"
   | "help-circle"
@@ -64,6 +66,7 @@ const ICONS = {
   calculator: Calculator,
   check: Check,
   "chevron-down": ChevronDown,
+  download: Download,
   hammer: Hammer,
   "hard-hat": HardHat,
   "help-circle": HelpCircle,

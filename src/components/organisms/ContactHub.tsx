@@ -12,6 +12,7 @@ import { Tabs, type TabOption } from "@/components/molecules/Tabs";
 import { ContactForm } from "@/components/organisms/ContactForm";
 import { EstimatorWizard } from "@/components/organisms/EstimatorWizard";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import type { QuotePdfBrandInfo } from "@/lib/estimator/types";
 import type { DirectorContact } from "@/types/content";
 
 type ContactHubMode = "estimator" | "direct";
@@ -26,6 +27,7 @@ interface ContactHubProps {
   timelineOptions: string[];
   whatsappNumber: string;
   coverage: string;
+  brandInfo?: QuotePdfBrandInfo;
   directors?: DirectorContact[];
   tone?: SectionTone;
   compact?: boolean;
@@ -51,6 +53,7 @@ export function ContactHub({
   timelineOptions,
   whatsappNumber,
   coverage,
+  brandInfo,
   directors,
   tone = "bone",
   compact = false,
@@ -148,6 +151,7 @@ export function ContactHub({
               <EstimatorWizard
                 whatsappNumber={whatsappNumber}
                 estimatorNotice={estimatorNotice}
+                brandInfo={brandInfo}
                 mode="embedded"
                 onSwitchToDirect={() => setMode("direct")}
               />

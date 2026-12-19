@@ -1,5 +1,8 @@
 packages:
   - "."
 
+allowBuilds:
+  core-js: false
+
 minimumReleaseAgeExclude:
   - '@sveltia/cms@5.7.1'

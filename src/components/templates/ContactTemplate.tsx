@@ -12,6 +12,15 @@ interface ContactTemplateProps {
  * Plantilla de `/contacto`: concentrador de cotización/solicitud, directorio de socios y FAQ comercial.
  */
 export function ContactTemplate({ site, contact }: ContactTemplateProps) {
+  const brandInfo = {
+    brandName: site.brandName,
+    tagline: site.tagline,
+    logoPath: site.logoLightGround,
+    coverage: site.coverage,
+    phoneDisplay: site.directors[0]?.phone.split("·")[0]?.trim() || undefined,
+    email: site.directors[0]?.email,
+  };
+
   return (
     <>
       <HeroSection
@@ -32,6 +41,7 @@ export function ContactTemplate({ site, contact }: ContactTemplateProps) {
         timelineOptions={contact.timelineOptions}
         whatsappNumber={site.whatsappNumber}
         coverage={site.coverage}
+        brandInfo={brandInfo}
         directors={site.directors}
         tone="bone"
         defaultTab="estimator"

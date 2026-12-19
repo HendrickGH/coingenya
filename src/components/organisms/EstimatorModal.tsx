@@ -2,12 +2,14 @@
 
 import { ModalShell } from "@/components/molecules/ModalShell";
 import { EstimatorWizard } from "@/components/organisms/EstimatorWizard";
+import type { QuotePdfBrandInfo } from "@/lib/estimator/types";
 
 interface EstimatorModalProps {
   open: boolean;
   onClose: () => void;
   whatsappNumber: string;
   estimatorNotice?: string;
+  brandInfo?: QuotePdfBrandInfo;
 }
 
 /**
@@ -19,6 +21,7 @@ export function EstimatorModal({
   onClose,
   whatsappNumber,
   estimatorNotice,
+  brandInfo,
 }: EstimatorModalProps) {
   return (
     <ModalShell
@@ -33,6 +36,7 @@ export function EstimatorModal({
         <EstimatorWizard
           whatsappNumber={whatsappNumber}
           estimatorNotice={estimatorNotice}
+          brandInfo={brandInfo}
           mode="modal"
         />
       </div>

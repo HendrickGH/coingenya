@@ -139,3 +139,12 @@ export interface EstimateOutput {
   };
   whatsappUrl: string;
 }
+
+export interface QuotePdfBrandInfo {
+  brandName: string;
+  tagline: string;
+  logoPath?: string;
+  coverage: string;
+  phoneDisplay?: string;
+  email?: string;
+}

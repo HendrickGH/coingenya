@@ -29,6 +29,7 @@ Paso 5: 4 Señales + Lead Gate Obligatorio  ◀──  Paso 4: Diseño/Ingenier�
 - **`src/lib/estimator/types.ts`**: Contratos estrictos (`QuoteFormState`, `EstimateOutput`, `SubtypeVariantId`, `DesignPhaseId`, `PercentageExtraId`, `BudgetStatus`, etc.).
 - **`src/lib/estimator/config.ts`**: Única fuente de verdad de tarifas por m², factores, reglas de negocio y helpers (`resolveBasePricing`, `getDefaultVariantForSubtype`).
 - **`src/lib/estimator/engine.ts`**: Funciones puras (`validateStep`, `calculateEstimate`, `calculateLeadScore`, `buildEmailJSPayload`).
+- **`src/lib/estimator/pdf.ts`**: Generador vectorial de PDF tamaño carta (`createQuotePdfDocument` / `downloadQuotePdf`) con carga bajo demanda de `jspdf` al descargar desde la pantalla de resultado.
 - **`src/components/organisms/EstimatorWizard.tsx`**: Interfaz interactiva reutilizada en tres puntos:
   - Modal global disparado desde **"Cotizar Proyecto"** en el Header (`EstimatorModal.tsx`, recibiendo `estimatorNotice` desde `layout.tsx` → `SiteChrome` → `SiteHeader`).
   - Sección de cierre en Landing Page (`/` vía `ContactHub.tsx`).
@@ -131,7 +132,8 @@ Cada fase se selecciona de forma independiente en el Paso 4 y se multiplica por 
 
 ---
 
-## 6. Integración EmailJS y WhatsApp Comercial
+## 6. Integración EmailJS, PDF y WhatsApp Comercial
 
+- **Descarga de Cotización PDF (`src/lib/estimator/pdf.ts`):** Al completar el Paso 5, el botón *"Descargar cotización (PDF)"* importa `jspdf` bajo demanda y descarga un documento tamaño carta con folio determinista (`CGY-YYYYMMDD-XXXX`), logotipo institucional (vía `brandInfo` desde `SiteConfig`), rango `−15% / +15%` con y sin IVA, parámetros del proyecto, desglose partida por partida, notas del cliente y avisos fiscales/alcance/Beta (sin exponer el scoring interno de lead).
 - **EmailJS (`src/lib/email/emailjs.ts`):** Se envía en segundo plano sin bloquear el estimado en pantalla, usando `NEXT_PUBLIC_EMAILJS_SERVICE_ID`, `NEXT_PUBLIC_EMAILJS_ESTIMATOR_TEMPLATE_ID` (fallback a `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID`) y `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY`. Incluye campos nuevos (`subtype_variant`, `has_steep_slope`, `site_difficulty_applied`, `budget_status`, `engineering_grade`, `applied_rate_m2`, `estimate_subtotal_sin_iva`, `estimate_iva`, `estimate_total_con_iva`, `estimate_range_sin_iva`).
 - **WhatsApp Comercial (`src/lib/whatsapp.ts`):** El botón *"Solicitar revisión técnica por WhatsApp"* apunta a `site.whatsappNumber` con modalidad/gama, rango con IVA (`±15%`), equivalente sin IVA, semanas estimadas y mención de exención de IVA cuando es `res_nueva`.

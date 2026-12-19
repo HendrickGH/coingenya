@@ -35,17 +35,20 @@ import {
   formatCurrencyMXN,
   validateStep,
 } from "@/lib/estimator/engine";
+import { downloadQuotePdf } from "@/lib/estimator/pdf";
 import type {
   EstimateOutput,
   EstimatorStep,
   ExtraServiceId,
   ProjectSubtypeId,
   QuoteFormState,
+  QuotePdfBrandInfo,
 } from "@/lib/estimator/types";
 
 interface EstimatorWizardProps {
   whatsappNumber: string;
   estimatorNotice?: string;
+  brandInfo?: QuotePdfBrandInfo;
   mode?: "modal" | "embedded";
   onSwitchToDirect?: () => void;
 }
@@ -115,6 +118,7 @@ function SmoothHeightPanel({
 export function EstimatorWizard({
   whatsappNumber,
   estimatorNotice,
+  brandInfo,
   mode = "embedded",
   onSwitchToDirect,
 }: EstimatorWizardProps) {
@@ -126,6 +130,8 @@ export function EstimatorWizard({
   const [emailStatus, setEmailStatus] = useState<"idle" | "sent" | "skipped">(
     "idle",
   );
+  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+  const [pdfError, setPdfError] = useState<string | null>(null);
 
   const subtypeCfg = COINGENYA_CONFIG.subtypes[state.subtype];
   const usesGrades = subtypeCfg.pricingMode === "grades";
@@ -232,7 +238,26 @@ export function EstimatorWizard({
     setResult(null);
     setErrors([]);
     setEmailStatus("idle");
+    setPdfError(null);
     setState(INITIAL_QUOTE_STATE);
+  };
+
+  const handleDownloadPdf = async () => {
+    if (!result || isGeneratingPdf) return;
+    setPdfError(null);
+    setIsGeneratingPdf(true);
+    try {
+      await downloadQuotePdf(state, result, {
+        brand: brandInfo,
+        estimatorNotice,
+      });
+    } catch {
+      setPdfError(
+        "No fue posible generar el PDF en este momento. Intenta nuevamente.",
+      );
+    } finally {
+      setIsGeneratingPdf(false);
+    }
   };
 
   const shellClass =
@@ -487,10 +512,31 @@ export function EstimatorWizard({
             ) : null}
           </div>
 
+          {pdfError ? (
+            <div
+              role="alert"
+              className="border border-red-800/30 bg-red-50 px-4 py-3 text-sm text-red-900"
+            >
+              {pdfError}
+            </div>
+          ) : null}
+
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Button href={result.whatsappUrl} external variant="primary">
               <Icon name="whatsapp" className="h-4 w-4" />
               Solicitar revisión técnica por WhatsApp
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={isGeneratingPdf}
+              onClick={handleDownloadPdf}
+              className="border border-brand-navy/25"
+            >
+              <Icon name="download" className="h-4 w-4" />
+              {isGeneratingPdf
+                ? "Generando PDF..."
+                : "Descargar cotización (PDF)"}
             </Button>
             <Button type="button" variant="secondary" onClick={handleReset}>
               <Icon name="rotate-ccw" className="h-4 w-4" />

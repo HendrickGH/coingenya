@@ -18,6 +18,7 @@
   "dependencies": {
     "@emailjs/browser": "^5.0.3",
     "@sveltia/cms": "^5.7.1",
+    "jspdf": "^4.2.1",
     "lucide-react": "^1.89.0",
     "motion": "^15.0.2",
     "next": "16.5.1",

@@ -150,6 +150,14 @@ export function SiteHeader({ site, estimatorNotice }: SiteHeaderProps) {
   }, [mobileOpen]);
 
   const primaryPhone = site.directors[0]?.phone.split("·")[0]?.trim() ?? "";
+  const brandInfo = {
+    brandName: site.brandName,
+    tagline: site.tagline,
+    logoPath: site.logoLightGround,
+    coverage: site.coverage,
+    phoneDisplay: primaryPhone || undefined,
+    email: site.directors[0]?.email,
+  };
   const effectiveSurface = mobileOpen ? "page" : scrolled ? "page" : "hero";
 
   return (
@@ -369,6 +377,7 @@ export function SiteHeader({ site, estimatorNotice }: SiteHeaderProps) {
         onClose={() => setEstimatorOpen(false)}
         whatsappNumber={site.whatsappNumber}
         estimatorNotice={estimatorNotice}
+        brandInfo={brandInfo}
       />
     </>
   );
