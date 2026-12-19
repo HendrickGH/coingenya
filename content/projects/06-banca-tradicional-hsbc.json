@@ -1,0 +1,63 @@
+{
+  "slug": "banca-tradicional-hsbc",
+  "title": "Banca tradicional",
+  "category": "comercial",
+  "categoryLabel": "Banca Retail & Sucursales",
+  "sector": "Banca Retail",
+  "location": "Multi-sitio, México",
+  "year": "Multi-sitio",
+  "areaM2": "Pendiente de validación cliente",
+  "featured": true,
+  "order": 4,
+  "coverImage": {
+    "src": "/images/catalog/06-hsbc/01-fachada-sucursal-plaza-comercial.avif",
+    "alt": "Fachada acristalada de sucursal bancaria HSBC en plaza comercial"
+  },
+  "wideCoverImage": {
+    "src": "/images/catalog/06-hsbc/01-fachada-sucursal-plaza-comercial.avif",
+    "alt": "Vista frontal de fachada acristalada y señalización luminosa de sucursal HSBC"
+  },
+  "summary": "Adecuación y habilitación integral de sucursales bancarias HSBC, incluyendo fachadas, áreas de cajas, módulos de atención ejecutiva y salas corporativas bajo estándares de marca.",
+  "challenge": "Ejecutar remodelaciones y aperturas de sucursales bancarias en plazas comerciales y predios independientes cumpliendo lineamientos estrictos de imagen corporativa, seguridad y operación continua.",
+  "solution": "Coordinación integral de obra civil, cancelería acristalada, plafones registrables con iluminación LED, mobiliario modular, señalización institucional y salas de juntas con mamparas acústicas.",
+  "outcome": "Sucursales y espacios corporativos HSBC habilitados con acabados estandarizados, accesibilidad exterior y funcionalidad operativa lista para atención al público.",
+  "descriptiveMemory": "Programa multi-sitio de adecuación y habilitación de sucursales de banca retail HSBC. Comprende intervención de fachadas interiores en centros comerciales y exteriores en esquina o con cubierta de teja, habilitación de accesos y estacionamiento accesible, construcción de áreas de cajas y atención a clientes con mamparas de cristal, salas de espera con mobiliario institucional y salas de juntas corporativas con iluminación LED, gráficos murales y cancelería acústica.",
+  "technicalSpecs": [
+    { "label": "Modalidad", "value": "Adecuación integral multi-sitio" },
+    { "label": "Tipología", "value": "Sucursales en plaza comercial, esquina y salas corporativas" },
+    { "label": "Alcance interior", "value": "Cajas, atención ejecutiva, cancelería e iluminación LED" },
+    { "label": "Exterior y accesos", "value": "Fachadas, señalización luminosa y accesibilidad universal" }
+  ],
+  "gallery": [
+    {
+      "src": "/images/catalog/06-hsbc/01-fachada-sucursal-plaza-comercial.avif",
+      "alt": "Fachada acristalada de sucursal bancaria HSBC en plaza comercial con señalización luminosa",
+      "stage": "Fachada comercial"
+    },
+    {
+      "src": "/images/catalog/06-hsbc/02-interior-doble-altura-cajas.avif",
+      "alt": "Interior a doble altura con área de cajas, mural institucional y módulos de atención HSBC",
+      "stage": "Área de cajas"
+    },
+    {
+      "src": "/images/catalog/06-hsbc/03-area-atencion-ejecutivos.avif",
+      "alt": "Zona de atención ejecutiva y sala de espera con plafón de madera e iluminación indirecta",
+      "stage": "Atención ejecutiva"
+    },
+    {
+      "src": "/images/catalog/06-hsbc/04-fachada-exterior-teja.avif",
+      "alt": "Fachada exterior de sucursal HSBC con marquesina de teja, jardineras y estacionamiento",
+      "stage": "Fachada exterior"
+    },
+    {
+      "src": "/images/catalog/06-hsbc/05-fachada-exterior-esquina.avif",
+      "alt": "Fachada exterior curva en esquina de sucursal HSBC con rampa y cajón accesible",
+      "stage": "Exterior y accesos"
+    },
+    {
+      "src": "/images/catalog/06-hsbc/06-sala-juntas-corporativa.avif",
+      "alt": "Sala de juntas corporativa HSBC con mampara de cristal, muro gráfico e iluminación LED",
+      "stage": "Sala corporativa"
+    }
+  ]
+}
