@@ -1,10 +1,10 @@
 {
-  "name": "OYO Rooms",
-  "sector": "Hospitality",
-  "scope": "Adecuación hotelera y espacios de hospitalidad ejecutados bajo calendarios críticos multi-sitio.",
+  "name": "Restaurante \"El Sabor\"",
+  "sector": "Restaurantes & Retail",
+  "scope": "Remodelación comercial completa desde previsualización 3D hasta entrega llave en mano con jardín vertical monumental, piedra volcánica e iluminación indirecta.",
   "image": {
     "src": "/images/catalog/alliances/03-oyo-rooms.avif",
-    "alt": "Adecuación comercial y hospitality ejecutada llave en mano"
+    "alt": "Terraza comercial con muro verde y piedra volcánica en Restaurante El Sabor"
   },
-  "order": 3
+  "order": 4
 }
