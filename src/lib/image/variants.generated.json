@@ -605,6 +605,34 @@
       "06-sala-juntas-corporativa.avif"
     ]
   ],
+  "07-bosque-6060/01-vista-aerea-torres-bosque-6060": [
+    [
+      480,
+      "01-vista-aerea-torres-bosque-6060-480.avif"
+    ],
+    [
+      960,
+      "01-vista-aerea-torres-bosque-6060-960.avif"
+    ],
+    [
+      2000,
+      "01-vista-aerea-torres-bosque-6060.avif"
+    ]
+  ],
+  "07-bosque-6060/02-fachada-vertical-balcones": [
+    [
+      480,
+      "02-fachada-vertical-balcones-480.avif"
+    ],
+    [
+      960,
+      "02-fachada-vertical-balcones-960.avif"
+    ],
+    [
+      2000,
+      "02-fachada-vertical-balcones.avif"
+    ]
+  ],
   "alliances/01-abilia-haus-pedregal": [
     [
       480,
@@ -673,6 +701,20 @@
     [
       2000,
       "05-hsbc.avif"
+    ]
+  ],
+  "alliances/06-bosque-6060": [
+    [
+      480,
+      "06-bosque-6060-480.avif"
+    ],
+    [
+      960,
+      "06-bosque-6060-960.avif"
+    ],
+    [
+      2000,
+      "06-bosque-6060.avif"
     ]
   ],
   "hero/01-hero-corporativo-nielsen": [

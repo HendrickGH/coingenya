@@ -1,0 +1,43 @@
+{
+  "slug": "bosque-6060",
+  "title": "Bosque 6060",
+  "category": "residencial",
+  "categoryLabel": "Residencial Vertical",
+  "sector": "Desarrollo Residencial Vertical",
+  "location": "Pendiente de validación cliente",
+  "year": "Pendiente de validación cliente",
+  "areaM2": "Pendiente de validación cliente",
+  "featured": true,
+  "order": 7,
+  "coverImage": {
+    "src": "/images/catalog/07-bosque-6060/01-vista-aerea-torres-bosque-6060.avif",
+    "alt": "Vista aérea del complejo residencial de torres gemelas Bosque 6060"
+  },
+  "wideCoverImage": {
+    "src": "/images/catalog/07-bosque-6060/01-vista-aerea-torres-bosque-6060.avif",
+    "alt": "Panorámica aérea de las torres residenciales Bosque 6060 y sus accesos vehiculares"
+  },
+  "summary": "Desarrollo residencial vertical de torres gemelas con fachadas de recubrimiento pétreo, cancelería de gran formato, balcones escalonados y áreas verdes integradas.",
+  "challenge": "Pendiente de validación cliente",
+  "solution": "Pendiente de validación cliente",
+  "outcome": "Pendiente de validación cliente",
+  "descriptiveMemory": "Conjunto habitacional vertical conformado por dos torres de gran altura con fachadas en tonos piedra, elementos contrastantes de cristal oscuro, terrazas y balcones con herrería perimetral, muros de contención de piedra volcánica y accesos vehiculares arbolados. Los datos específicos de ubicación, superficie y alcance definitivo permanecen pendientes de validación con el cliente.",
+  "technicalSpecs": [
+    { "label": "Tipología", "value": "Desarrollo residencial vertical de torres gemelas" },
+    { "label": "Fachada", "value": "Recubrimiento en tono piedra y cancelería de gran formato" },
+    { "label": "Basamento", "value": "Muros de piedra volcánica y accesos arbolados" },
+    { "label": "Estatus de ficha", "value": "Pendiente de validación cliente" }
+  ],
+  "gallery": [
+    {
+      "src": "/images/catalog/07-bosque-6060/01-vista-aerea-torres-bosque-6060.avif",
+      "alt": "Vista aérea frontal del complejo residencial Bosque 6060 y su acceso arbolado",
+      "stage": "Vista aérea"
+    },
+    {
+      "src": "/images/catalog/07-bosque-6060/02-fachada-vertical-balcones.avif",
+      "alt": "Toma en contrapicado de fachada vertical con balcones, concreto aparente y muro de piedra",
+      "stage": "Fachada y balcones"
+    }
+  ]
+}
